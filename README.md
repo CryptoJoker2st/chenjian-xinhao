@@ -39,7 +39,7 @@ GEMINI_API_KEY=你的 Gemini API Key
 可选的仓库 Variables：
 
 ```text
-GEMINI_MODEL=gemini-2.5-flash
+GEMINI_MODEL=gemini-3.5-flash-lite
 FEIYU_VOICE=zh-CN-YunxiNeural
 XIAOYUE_VOICE=zh-CN-XiaoxiaoNeural
 NEWS_FEEDS=名称|RSS地址;名称|RSS地址
