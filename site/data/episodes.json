@@ -1,1 +1,160 @@
-[]
+[
+  {
+    "id": "2026-12-15",
+    "date": "2026-12-15",
+    "title": "AI全面加速落地与科学边界探索",
+    "summary": "欢迎收看2026年12月15日的《晨间信号》。今天我们精选了六条重磅前沿资讯，涵盖AI企业应用、桌面级Agent、生物分子AI研究以及智能电网优化等。 OpenAI最新报告显示，企业级AI使用量在2026年翻倍，而名为Skydive的新工具能让ChatGPT实时操作Mac。同时，在科学和基础设施领域，DeepMind利用AI缓解电网拥堵，AlphaFold Kinome则成功绘制细胞内部信号传输图谱。我们还将探讨AI在网络安全漏洞挖掘中的亮眼表现，以及人类如何保持对技术的理解与控制。这是一场关于技术加速与人机协作的深度对话。",
+    "topics": [
+      {
+        "title": "企业AI应用加速与Agent普及",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/enterprise-ai-in-2027"
+      },
+      {
+        "title": "Skydive让ChatGPT实时操作Mac",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/meet-skydive"
+      },
+      {
+        "title": "Mozilla利用GPT-6 Cyber发现百余漏洞",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+      },
+      {
+        "title": "AlphaFold Kinome绘制细胞内部 wiring",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+      },
+      {
+        "title": "DeepMind用AI缓解电网拥堵",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
+      },
+      {
+        "title": "人类如何保持对超级智能的理解",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/preserving-human-understanding"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "xiaoyue",
+        "text": "嗨，早安！今天是二零二六年十二月十五日，星期二。欢迎收听今天的《晨间信号》，我是小月。",
+        "startSec": 0.0
+      },
+      {
+        "speaker": "feiyu",
+        "text": "小月早，大家好，我是飞雨。今天我们来看看昨天到今天，科技圈又有哪些新鲜的信号。",
+        "startSec": 9.6
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "飞雨，我注意到OpenAI最近发布了一份报告，说企业里用AI的规模翻了一倍还多？",
+        "startSec": 17.9
+      },
+      {
+        "speaker": "feiyu",
+        "text": "对，根据这份最新报告，二零二六年企业级AI的使用量比去年翻倍不止，各种Agent也就是智能代理开始在各行各业铺开。那些走在前沿的公司正在积极调整，准备迎接全面代理化的二零二七年。",
+        "startSec": 25.9
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "这说明AI已经从尝鲜走向真正干活了。对普通人来说，这意味着身边的职场环境可能正在发生剧烈变化。",
+        "startSec": 43.5
+      },
+      {
+        "speaker": "feiyu",
+        "text": "确实。说到干活，OpenAI还推出了一款叫Skydive的新工具，听名字像跳伞，但功能可厉害了。",
+        "startSec": 54.2
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "Skydive？它能干嘛呀，难道能帮我写PPT吗？",
+        "startSec": 63.6
+      },
+      {
+        "speaker": "feiyu",
+        "text": "它能让ChatGPT直接看到并实时操作你的Mac电脑。你可以通过打字或者语音给它下达指令，然后在它工作的时候在一旁引导它。",
+        "startSec": 68.6
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "哇，这就像是给电脑配了一个真人助理，直接在屏幕上帮你点鼠标、干活，听起来很科幻啊！",
+        "startSec": 80.2
+      },
+      {
+        "speaker": "feiyu",
+        "text": "确实很直观。除了桌面操作，AI在专业领域特别是安全漏洞挖掘上也展现了惊人的实力。比如Mozilla利用GPT-6 Cyber，在大约三周的测试里找到了高达一百四十六个火狐浏览器的漏洞。",
+        "startSec": 88.6
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "三周找了一百多个漏洞？这效率太高了吧，简直是安全工程师的超级外挂。",
+        "startSec": 106.5
+      },
+      {
+        "speaker": "feiyu",
+        "text": "对，当然这些发现最终还是需要浏览器的工程师们进行评估和修复，确保没问题后才会推给用户。这也是人机协作的一个好例子。",
+        "startSec": 113.7
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "说起科学研究，DeepMind那边也有不少新进展吧？我看到他们发布了AlphaFold Kinome。",
+        "startSec": 125.2
+      },
+      {
+        "speaker": "feiyu",
+        "text": "对的，AlphaFold Kinome利用三维蛋白质结构，成功绘制了六个物种中细胞内部信号是如何传递的，这就像是画出了细胞内部的复杂电路图。",
+        "startSec": 133.2
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "这对于理解疾病和生物学研究来说，肯定是个巨大的突破。生物界的底层密码被一步步解开了。",
+        "startSec": 145.0
+      },
+      {
+        "speaker": "feiyu",
+        "text": "不仅是生物，DeepMind在现实基础设施上也用了AI。他们的新技术可以帮助电网运营人员在毫秒级内缓解电力电网的拥堵。",
+        "startSec": 153.9
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "毫秒级！这对于保障日常用电安全、减少能源浪费太重要了，科技真的在悄悄改变我们的基础设施。",
+        "startSec": 165.4
+      },
+      {
+        "speaker": "feiyu",
+        "text": "不过，随着AI越来越强大，大家也很关心安全和控制问题。OpenAI最近就撰文探讨了如何在超级智能时代保持人类的理解。",
+        "startSec": 175.2
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "哦？他们具体是怎么规划的？",
+        "startSec": 187.5
+      },
+      {
+        "speaker": "feiyu",
+        "text": "他们概述了如何让AI研究继续在人类的指导下进行，并且明确表示不会追求完全的递归自我改进，以此来确保技术不会脱离人类的掌控。",
+        "startSec": 191.1
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "这一点让人挺安心的，毕竟技术的边界需要有理性的刹车片。好了，今天的六条信号就聊到这里，感谢大家的收听。",
+        "startSec": 203.9
+      },
+      {
+        "speaker": "feiyu",
+        "text": "没错，保持对新技术的关注，但也要保持清醒的思考。我是飞雨。",
+        "startSec": 214.8
+      },
+      {
+        "speaker": "xiaoyue",
+        "text": "我是小月，我们明天早上再见，拜拜！",
+        "startSec": 221.4
+      }
+    ],
+    "audioUrl": "audio/2026-12-15.mp3",
+    "durationSec": 225.2,
+    "createdAt": "2026-12-15T23:04:34.299973+08:00"
+  }
+]
