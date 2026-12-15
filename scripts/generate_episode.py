@@ -2,7 +2,7 @@
 """Generate one daily episode of 《晨间信号》.
 
 Pipeline:
-  RSS candidates -> Groq selection/script -> edge-tts -> ffmpeg concat
+  RSS candidates -> Gemini selection/script -> edge-tts -> ffmpeg concat
   -> optional Cloudflare R2 upload -> atomic episodes.json update
 
 The script is intentionally deterministic around the model call: it validates
@@ -206,11 +206,11 @@ def recent_topics(episodes: list[dict], count: int = 3) -> list[str]:
     return titles
 
 
-def call_groq(candidates: list[Candidate], recent: list[str], date: str) -> dict:
-    api_key = os.getenv("GROQ_API_KEY", "").strip()
+def call_gemini(candidates: list[Candidate], recent: list[str], date: str) -> dict:
+    api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
-        raise RuntimeError("缺少 GROQ_API_KEY。请在 GitHub Secrets 或本地 .env 中配置")
-    model = os.getenv("GROQ_MODEL", "").strip() or "llama-3.3-70b-versatile"
+        raise RuntimeError("缺少 GEMINI_API_KEY。请在 GitHub Secrets 或本地 .env 中配置")
+    model = os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite"
     weekday = "一二三四五六日"[datetime.fromisoformat(date).weekday()]
     candidate_json = json.dumps(
         [asdict(candidate) for candidate in candidates], ensure_ascii=False, indent=2
@@ -249,25 +249,20 @@ def call_groq(candidates: list[Candidate], recent: list[str], date: str) -> dict
 """.strip()
 
     payload = {
-        "model": model,
-        "messages": [
-            {
-                "role": "system",
-                "content": "你是中文播客编辑。只输出符合用户要求的 JSON 对象，不要输出 Markdown。",
-            },
-            {"role": "user", "content": prompt},
-        ],
-        "temperature": 0.65,
-        "max_completion_tokens": 6000,
-        "response_format": {"type": "json_object"},
-    }
-    request = urllib.request.Request(
-        "https://api.groq.com/openai/v1/chat/completions",
-        data=json.dumps(payload).encode("utf-8"),
-        headers={
-            "Content-Type": "application/json",
-            "Authorization": f"Bearer {api_key}",
+        "contents": [{"parts": [{"text": prompt}]}],
+        "generationConfig": {
+            "temperature": 0.65,
+            "responseMimeType": "application/json",
         },
+    }
+    url = (
+        "https://generativelanguage.googleapis.com/v1beta/models/"
+        f"{model}:generateContent"
+    )
+    request = urllib.request.Request(
+        url,
+        data=json.dumps(payload).encode("utf-8"),
+        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
         method="POST",
     )
     try:
@@ -275,12 +270,12 @@ def call_groq(candidates: list[Candidate], recent: list[str], date: str) -> dict
             result = json.loads(response.read().decode("utf-8"))
     except urllib.error.HTTPError as exc:
         detail = exc.read().decode("utf-8", errors="replace")[:1000]
-        raise RuntimeError(f"Groq API 调用失败（HTTP {exc.code}）：{detail}") from exc
+        raise RuntimeError(f"Gemini API 调用失败（HTTP {exc.code}）：{detail}") from exc
 
     try:
-        text = result["choices"][0]["message"]["content"]
+        text = result["candidates"][0]["content"]["parts"][0]["text"]
     except (KeyError, IndexError, TypeError) as exc:
-        raise RuntimeError(f"Groq 返回结构异常：{json.dumps(result)[:1000]}") from exc
+        raise RuntimeError(f"Gemini 返回结构异常：{json.dumps(result)[:1000]}") from exc
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
     return json.loads(text)
 
@@ -586,7 +581,7 @@ def main() -> int:
     recent = recent_topics(episodes, 3)
     candidates = dedupe_candidates(fetch_candidates(), recent)
     print(f"抓取并去重后得到 {len(candidates)} 条候选新闻。")
-    draft = validate_draft(call_groq(candidates, recent, date), candidates)
+    draft = validate_draft(call_gemini(candidates, recent, date), candidates)
     print(f"文字稿已生成：《{draft['title']}》")
     if args.dry_run:
         print(json.dumps(draft, ensure_ascii=False, indent=2))
