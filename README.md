@@ -6,7 +6,7 @@
 GitHub Actions 每天 08:47（Asia/Taipei）启动
   → 抓取 RSS 新闻
   → 对照最近 3 期话题去重
-  → Groq 选 6 条并写飞雨 / 小月双人稿
+  → Gemini 选 6 条并写飞雨 / 小月双人稿
   → edge-tts 双人合成
   → ffmpeg 拼接 MP3 并生成时间戳
   → 上传 Cloudflare R2（可选）或保存到 site/audio/
@@ -22,7 +22,7 @@ Antigravity 在这套方案里负责开发和维护代码；真正每天准时�
 
 把整个项目推送到 GitHub 的默认分支。定时工作流必须位于默认分支的 `.github/workflows/daily.yml`。
 
-### 2. 配置 Groq API Key
+### 2. 配置 Gemini API Key
 
 在 GitHub 仓库中打开：
 
@@ -31,7 +31,7 @@ Antigravity 在这套方案里负责开发和维护代码；真正每天准时�
 新增：
 
 ```text
-GROQ_API_KEY=你的 Groq API Key
+GEMINI_API_KEY=你的 Gemini API Key
 ```
 
 不要把 API Key 写进代码，也不要提交 `.env`。
@@ -39,7 +39,7 @@ GROQ_API_KEY=你的 Groq API Key
 可选的仓库 Variables：
 
 ```text
-GROQ_MODEL=llama-3.3-70b-versatile
+GEMINI_MODEL=gemini-3.5-flash-lite
 FEIYU_VOICE=zh-CN-YunxiNeural
 XIAOYUE_VOICE=zh-CN-XiaoxiaoNeural
 NEWS_FEEDS=名称|RSS地址;名称|RSS地址
@@ -107,7 +107,7 @@ python -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 cp .env.example .env
-# 编辑 .env，至少填 GROQ_API_KEY
+# 编辑 .env，至少填 GEMINI_API_KEY
 
 python scripts/generate_episode.py --self-test
 python scripts/generate_episode.py --dry-run
@@ -163,7 +163,7 @@ python scripts/generate_episode.py --fixture --force
 
 先看仓库里有没有新的 episode 提交；有提交再看 Actions 中 Daily podcast 的 Deploy to GitHub Pages 步骤，以及 Settings → Pages 的 Source 是否为 GitHub Actions。
 
-### 提示缺少 GROQ_API_KEY
+### 提示缺少 GEMINI_API_KEY
 
 确认 Secret 建在当前仓库的 Actions Secrets 中，名字完全一致。Variables 不能代替 Secret 保存密钥。
 
