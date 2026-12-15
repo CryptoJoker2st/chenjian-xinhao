@@ -1,76 +1,576 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="晨间信号：每天一期 AI、科技与自我成长播客，飞雨与小月陪你听。">
-  <title>晨间信号</title>
-  <link rel="icon" href="assets/cover.webp">
-  <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>晨间信号 · 每天 4 分钟，小声聊完 AI、科技与自我成长</title>
+  <meta name="description" content="每天早上 8 点，陈默和林清用 4 分钟，把今天最值得知道的 AI、科技与自我成长信号轻声讲给你听：发生了什么、为什么重要、跟你有什么关系。" />
+  <link rel="alternate" type="application/rss+xml" title="晨间信号 RSS" href="./feed.xml" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Silkscreen:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles/theme.css" />
+  <link rel="stylesheet" href="./styles/main.css" />
+  <link rel="stylesheet" href="./styles/motion.css" />
+  <script>
+    (function () {
+      try {
+        const saved = localStorage.getItem('signal_theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else if (saved === 'light') {
+          document.documentElement.classList.remove('dark');
+        } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) {
+          document.documentElement.classList.add('dark');
+        }
+      } catch (_) {}
+    })();
+  </script>
 </head>
 <body>
-  <main class="shell">
-    <header class="hero">
-      <img class="cover" src="assets/cover.webp" alt="晨间信号封面">
-      <div class="hero-copy">
-        <div class="eyebrow">每日播客 · 每天 08:47 更新</div>
-        <h1>晨间<span>信号</span></h1>
-        <p>AI、科技与自我成长。飞雨讲解，小月追问，把新信号聊成能听懂的话。</p>
-        <button id="play-latest" class="play-latest" type="button">▶ 播放最新一期</button>
-        <div class="stats">
-          <div><strong id="episode-count">–</strong><span>期节目</span></div>
-          <div><strong id="total-minutes">–</strong><span>累计分钟</span></div>
-          <div><strong>08:47</strong><span>每日更新</span></div>
+  <div class="glow" aria-hidden="true"></div>
+
+  <!-- Sticky Header -->
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#top" aria-label="晨间信号">
+        <span class="brand-ico" aria-hidden="true">
+          <!-- 8x8 Pixel Signal Equalizer Mark -->
+          <svg viewBox="0 0 8 8" shape-rendering="crispEdges">
+            <rect x="1" y="4" width="1" height="3" fill="#EA580C" />
+            <rect x="3" y="2" width="1" height="5" fill="#F97316" />
+            <rect x="5" y="1" width="1" height="6" fill="#FDE047" />
+            <rect x="7" y="3" width="1" height="4" fill="#22D3EE" />
+          </svg>
+        </span>
+        <span class="brand-name">SIGNAL</span>
+        <span class="brand-tag" data-i18n="brandTag">晨间信号</span>
+      </a>
+
+      <nav class="top-nav" aria-label="主导航">
+        <a class="toplink opt" href="#archive" data-i18n="navArchive">往期</a>
+        <button class="toplink opt" type="button" id="navVoiceStudio" data-i18n="navVoice">声线工坊</button>
+        <a class="toplink opt" href="#about" data-i18n="navAbout">关于</a>
+        <a class="toplink rss" href="./feed.xml" target="_blank" rel="noopener">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="square">
+            <path d="M4 11a9 9 0 0 1 9 9"></path>
+            <path d="M4 4a16 16 0 0 1 16 16"></path>
+            <circle cx="5" cy="19" r="1.5" fill="currentColor"></circle>
+          </svg>
+          <span>RSS</span>
+        </a>
+        <span class="lang-wrap">
+          <select class="mk-lang" id="langSelect" aria-label="切换语言">
+            <option value="zh-CN">简体中文</option>
+            <option value="zh-TW">繁體中文</option>
+            <option value="en">English</option>
+            <option value="ja">日本語</option>
+          </select>
+        </span>
+        <button class="theme-btn" id="themeToggle" type="button" aria-label="切换深浅色主题" title="切换深浅色主题">
+          <svg id="themeIconSun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="themeIconMoon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+          </svg>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap" id="top">
+    <!-- Hero Section -->
+    <section class="hero">
+      <div class="cover-frame">
+        <div class="cover-clip">
+          <img src="./assets/cover.jpg" alt="晨间信号播客封面" width="600" height="600" />
+          <div class="cover-badge-overlay">
+            <div class="cover-top-meta">
+              <span>PODCAST</span>
+              <span>DAILY · 4 MIN</span>
+            </div>
+            <div class="cover-bot-meta">
+              <span class="tag-zh" data-i18n="coverSubZh">晨间信号</span>
+              <span class="px" style="font-size:9px;opacity:.78">AI · TECH</span>
+            </div>
+          </div>
         </div>
       </div>
-    </header>
 
-    <section id="latest" class="episode-card" aria-live="polite">
-      <div class="loading">正在加载最新一期…</div>
+      <div class="hero-copy">
+        <div class="eyebrow" id="heroEyebrow" data-text="MORNING SIGNAL · DAILY 08:00">MORNING SIGNAL · DAILY 08:00</div>
+        <h1>
+          <span data-i18n="heroTitlePre">晨间</span>
+          <span class="grad" data-i18n="heroTitleAccent">信号</span>
+        </h1>
+        <p class="lede" data-i18n="heroLede">
+          每天早上 8 点，陈默和林清用 4 分钟，把今天最值得知道的 AI、科技与自我成长消息轻声讲给你听：发生了什么、为什么重要、跟你有什么关系。
+        </p>
+
+        <div class="hero-ctas">
+          <button class="btn btn-primary" type="button" id="heroPlayBtn">
+            <svg width="14" height="14" viewBox="0 0 16 16" fill="currentColor"><path d="M3 2.5v11l10-5.5z"/></svg>
+            <span data-i18n="ctaListenLatest">听最新一期</span>
+          </button>
+          <button class="btn btn-secondary" type="button" id="heroSubBtn">
+            <span>+</span>
+            <span data-i18n="ctaSubscribe">订阅节目</span>
+          </button>
+          <button class="btn btn-ghost" type="button" id="heroVoiceBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            <span data-i18n="ctaVoiceStudio">声线工坊</span>
+          </button>
+        </div>
+
+        <div class="platforms-row">
+          <button class="plat-pill" type="button" data-open-sub>
+            <i class="dot-sq" style="background:#A855F7"></i>
+            <span data-i18n="platApple">苹果播客</span>
+          </button>
+          <button class="plat-pill" type="button" data-open-sub>
+            <i class="dot-sq" style="background:#22C55E"></i>
+            <span data-i18n="platXiaoyuzhou">小宇宙</span>
+          </button>
+          <button class="plat-pill" type="button" data-open-sub>
+            <i class="dot-sq" style="background:#1DB954"></i>
+            <span>Spotify</span>
+          </button>
+          <button class="plat-pill" type="button" data-open-sub>
+            <i class="dot-sq" style="background:#F43E37"></i>
+            <span>Pocket Casts</span>
+          </button>
+        </div>
+
+        <div class="stats">
+          <div>
+            <div class="stat-val" id="statEpisodes">6</div>
+            <div class="stat-lbl" data-i18n="statEpLbl">期节目</div>
+          </div>
+          <div>
+            <div class="stat-val" id="statMinutes">27</div>
+            <div class="stat-lbl" data-i18n="statMinLbl">分钟可听</div>
+          </div>
+          <div>
+            <div class="stat-val">08:00</div>
+            <div class="stat-lbl" data-i18n="statDailyLbl">每天更新</div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="archive">
-      <div class="section-head"><h2>往期节目</h2><span>点击切换播放</span></div>
-      <div id="episode-list" class="episode-list"></div>
+    <!-- Now Playing Section -->
+    <section class="sec now mm-rv" id="nowPlaying">
+      <div class="panel">
+        <div class="now-grid">
+          <!-- Left: Meta, Summary, Play Bar, Topics -->
+          <div>
+            <div class="ep-meta">
+              <span class="ep-num" id="npNum">EP 06</span>
+              <span id="npDate">2026 年 12 月 12 日 · 星期六</span>
+              <span class="mono" id="npDur">4:36</span>
+            </div>
+
+            <h3 id="npTitle">加载中...</h3>
+            <p class="now-summary" id="npSummary"></p>
+
+            <button class="bigplay" type="button" id="bigPlayBtn" aria-label="播放或暂停当前节目">
+              <span class="bigplay-btn" id="bigPlayIcon">
+                <svg width="20" height="20" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg>
+              </span>
+              <span class="bigplay-info">
+                <span class="bigplay-title" id="bigPlayLabel">播放这一期</span>
+                <span class="bigplay-sub">
+                  <span data-i18n="hostsPair">陈默 × 林清 · AI 配音</span>
+                  <span class="mode-pill" id="audioModeBadge">演示配音</span>
+                </span>
+              </span>
+              <span class="wave" aria-hidden="true">
+                <i></i><i></i><i></i><i></i><i></i>
+              </span>
+            </button>
+
+            <div class="topics-hd" data-i18n="topicsHd">本期聊到（点任意一条，直达该段对话）</div>
+            <ul class="topics" id="npTopics"></ul>
+
+            <div class="now-actions">
+              <button class="btn btn-secondary" type="button" id="openDigestBtn" data-i18n="btnDigest">看今日晨报要点</button>
+              <button class="btn btn-secondary" type="button" id="shareEpBtn" data-i18n="btnShare">分享这一期</button>
+              <button class="btn btn-ghost" type="button" id="openVoiceFromEpBtn" data-i18n="btnImportAudio">导入音频文件</button>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Synchronized Transcript -->
+          <div>
+            <div class="tr-hd">
+              <div class="tr-title">
+                <span style="font-weight:800;color:var(--ink);margin:0;font-size:13px" data-i18n="trTitle">文字稿</span>
+                <span data-i18n="trHint">点任意一句，从那里开始听</span>
+              </div>
+              <label class="autoscroll-lbl">
+                <input type="checkbox" id="autoScrollChk" checked />
+                <span data-i18n="autoScroll">跟着声音滚动</span>
+              </label>
+            </div>
+            <div class="tr" id="transcriptBox" role="list" aria-label="逐句对话文字稿"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
-    <section class="about">
-      <div class="section-head"><h2>关于节目</h2></div>
-      <div class="hosts">
-        <article class="host">
-          <img src="assets/host-feiyu.webp" alt="飞雨">
-          <div><h3>飞雨</h3><p>讲解者。负责把复杂变化拆开，讲清事实、影响和边界。</p></div>
-        </article>
-        <article class="host">
-          <img src="assets/host-xiaoyue.webp" alt="小月">
-          <div><h3>小月</h3><p>提问者。负责追问“这跟我有什么关系”，也负责把气氛聊活。</p></div>
-        </article>
+    <!-- Archive Section -->
+    <section class="sec mm-rv" id="archive">
+      <div class="sec-hd">
+        <div class="sec-hd-l">
+          <span class="sec-tag">ARCHIVE</span>
+          <h2 data-i18n="secArchive">往期节目</h2>
+        </div>
+        <span class="mono" style="font-size:12px;color:var(--muted)" id="archiveCount">6 EPISODES</span>
       </div>
-      <div class="about-grid">
-        <article><h3>怎么制作</h3><p>每天抓取 AI、科技与自我成长信息，对照最近 3 期去重，选 6 条写成双人对话，再逐句合成音频并自动发布。</p></article>
-        <article><h3>收听方式</h3><p>点任意一句文字稿即可跳到对应位置；底部播放条可以快退、快进和调倍速。</p></article>
+      <div class="eps" id="episodeList"></div>
+    </section>
+
+    <!-- About Section -->
+    <section class="sec mm-rv" id="about">
+      <div class="sec-hd">
+        <div class="sec-hd-l">
+          <span class="sec-tag">ABOUT</span>
+          <h2 data-i18n="secAbout">关于节目</h2>
+        </div>
       </div>
+
+      <div class="grid3">
+        <!-- Box 1: Hosts (Clean geometric pixel signal emblems, no anime characters) -->
+        <div class="box">
+          <div class="box-tag">HOSTS</div>
+          <h3 data-i18n="aboutHostsTitle">两位主播</h3>
+
+          <div class="host-row">
+            <div class="host-av" aria-hidden="true">
+              <!-- 8x8 Minimal Geometric Orange Waveform Avatar -->
+              <svg viewBox="0 0 8 8" shape-rendering="crispEdges">
+                <rect width="8" height="8" fill="#171A24" />
+                <rect x="1" y="4" width="1" height="2" fill="#EA580C" />
+                <rect x="2" y="3" width="1" height="4" fill="#F97316" />
+                <rect x="3" y="2" width="2" height="5" fill="#F97316" />
+                <rect x="5" y="3" width="1" height="4" fill="#FB8A3C" />
+                <rect x="6" y="4" width="1" height="2" fill="#FDE047" />
+              </svg>
+            </div>
+            <div>
+              <div class="host-name">
+                <span style="color:var(--flame)" data-i18n="hostMaleName">陈默</span>
+                <span class="host-role" data-i18n="hostMaleRole">男声 · 沉稳理性</span>
+              </div>
+              <div class="host-desc" data-i18n="hostMaleDesc">
+                负责拆解技术脉络与工程本质。声线低沉克制、语速不疾不徐，习惯剥离噪音、直击核心逻辑。
+              </div>
+            </div>
+          </div>
+
+          <div class="host-row">
+            <div class="host-av" aria-hidden="true">
+              <!-- 8x8 Minimal Geometric Cyan Signal Avatar -->
+              <svg viewBox="0 0 8 8" shape-rendering="crispEdges">
+                <rect width="8" height="8" fill="#171A24" />
+                <rect x="1" y="4" width="1" height="2" fill="#0E7490" />
+                <rect x="2" y="2" width="1" height="4" fill="#22D3EE" />
+                <rect x="3" y="3" width="2" height="3" fill="#67E8F9" />
+                <rect x="5" y="1" width="1" height="6" fill="#22D3EE" />
+                <rect x="6" y="3" width="1" height="3" fill="#0E7490" />
+              </svg>
+            </div>
+            <div>
+              <div class="host-name">
+                <span style="color:var(--cool)" data-i18n="hostFemaleName">林清</span>
+                <span class="host-role" data-i18n="hostFemaleRole">女声 · 清冷敏锐</span>
+              </div>
+              <div class="host-desc" data-i18n="hostFemaleDesc">
+                负责追问现实影响与日常落点。声线清亮温婉、分寸感极佳，擅长捕捉行业微妙变化与隐性风险。
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Box 2: Subscribe -->
+        <div class="box">
+          <div class="box-tag">SUBSCRIBE</div>
+          <h3 data-i18n="aboutSubTitle">订阅与收听</h3>
+          <div class="sub-grid">
+            <button class="plat-pill" type="button" data-open-sub><i class="dot-sq" style="background:#A855F7"></i>Apple Podcasts</button>
+            <button class="plat-pill" type="button" data-open-sub><i class="dot-sq" style="background:#22C55E"></i>小宇宙</button>
+            <button class="plat-pill" type="button" data-open-sub><i class="dot-sq" style="background:#1DB954"></i>Spotify</button>
+            <button class="plat-pill" type="button" data-open-sub><i class="dot-sq" style="background:#F43E37"></i>Pocket Casts</button>
+          </div>
+          <div class="rss-box" id="rssUrlDisplay">./feed.xml</div>
+          <button class="btn btn-secondary" type="button" id="copyRssBtn" style="width:100%" data-i18n="btnCopyRss">
+            复制订阅地址
+          </button>
+        </div>
+
+        <!-- Box 3: How it's made -->
+        <div class="box">
+          <div class="box-tag">HOW</div>
+          <h3 data-i18n="aboutHowTitle">一集怎么生成的</h3>
+          <ol class="how-list">
+            <li><b>01</b><span data-i18n="how1">每日凌晨扫描全球 AI 论文、模型发布与科技动态，筛出 6 条左右真正值得留意的信号。</span></li>
+            <li><b>02</b><span data-i18n="how2">写成 4 分钟自然克制的双人对谈脚本，去掉公关话术和新闻腔，只留事实、利害与行动建议。</span></li>
+            <li><b>03</b><span data-i18n="how3">使用定制双人声线（沉稳男声 × 清冷女声）通过 Gemini 3.8 Flash TTS 或本地克隆引擎合成高保真对白。</span></li>
+            <li><b>04</b><span data-i18n="how4">自动对齐逐句时间戳与文字稿，打包音频并更新 RSS 订阅源，早上 8 点准时推送。</span></li>
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="sec mm-rv" id="faq">
+      <div class="sec-hd">
+        <div class="sec-hd-l">
+          <span class="sec-tag">FAQ</span>
+          <h2 data-i18n="secFaq">常见问题</h2>
+        </div>
+      </div>
+
       <div class="faq">
-        <details><summary>每天几点更新？</summary><p>每天 08:47（Asia/Taipei）自动生成并发布。</p></details>
-        <details><summary>话题来源可靠吗？</summary><p>每条话题都附原文链接，可以点开核对。</p></details>
-        <details><summary>文字稿能跳转吗？</summary><p>能。点击任意一句，就会从那一句开始播放。</p></details>
+        <details open>
+          <summary data-i18n="faq1Q">为什么每期只做 4 分钟？</summary>
+          <p data-i18n="faq1A">信息越多，真正影响决策的信号越稀缺。把每天最值得知道的 AI、科技与自我成长动态压缩到 4 分钟，不贩卖焦虑、不堆砌废话，刚好够你在泡咖啡或通勤的几分钟里听完，并顺手带走一两条可落地的启发。</p>
+        </details>
+        <details>
+          <summary data-i18n="faq2Q">如何替换成高保真的定制声线或克隆音频？</summary>
+          <p data-i18n="faq2A">网站内置双引擎播放器：打开右上角「声线工坊」，你可以直接拖入本地合成的 .wav / .mp3 文件即时同步试听；也可以运行项目自带的 scripts/generate_gemini_tts.ps1（Gemini 3.8 Flash TTS 定制声线）或 scripts/clone_from_youtube.py（参考音色切片 + Fish-Speech / GPT-SoVITS），将生成的音频放入 audio/ 目录后，网页会自动优先播放真实音频。</p>
+        </details>
+        <details>
+          <summary data-i18n="faq3Q">网页自带的演示配音怎么获得更好的听感？</summary>
+          <p data-i18n="faq3A">在 Windows 上使用 Microsoft Edge 浏览器打开本站时，会自动优先匹配高品质中文神经语音，并支持在「声线工坊」手动切换音色、微调音调与语速，也可在底部播放器开启极轻的 Lo-Fi 氛围铺底音。</p>
+        </details>
+        <details>
+          <summary data-i18n="faq4Q">支持哪些快捷键和阅读交互？</summary>
+          <p data-i18n="faq4A">支持空格键播放/暂停、左右方向键快退 15 秒 / 快进 30 秒、T 键切换深浅色主题。右侧文字稿支持点击任意一句瞬间跳转播放，左侧「本期聊到」的每条要点也绑定了对应时间戳，点一下直接空降该段内容。</p>
+        </details>
       </div>
     </section>
-    <footer>晨间信号 · 每天听见新变化</footer>
+
+    <!-- Ecosystem / Toolbox Cards -->
+    <section class="sec mm-rv" id="ecosystem">
+      <div class="sec-hd">
+        <div class="sec-hd-l">
+          <span class="sec-tag">SIGNAL · 工具箱</span>
+          <h2 data-i18n="secEco">制作工具与订阅</h2>
+        </div>
+      </div>
+
+      <div class="mksvc-grid">
+        <button class="mksvc-card" type="button" data-open-voice>
+          <div class="mksvc-head">
+            <span class="mksvc-name">🎙 声线工坊</span>
+            <span class="mksvc-badge">VOICE LAB</span>
+          </div>
+          <div class="mksvc-desc">试听并微调男/女主播声线参数，拖入本地合成的 .wav / .mp3 立即同步字幕播放。</div>
+        </button>
+
+        <button class="mksvc-card" type="button" data-open-digest>
+          <div class="mksvc-head">
+            <span class="mksvc-name">📄 晨间科技要点</span>
+            <span class="mksvc-badge">DIGEST</span>
+          </div>
+          <div class="mksvc-desc">查看当前这一期全部科技消息的结构化拆解、背景脉络与行动建议。</div>
+        </button>
+
+        <a class="mksvc-card" href="./feed.xml" target="_blank" rel="noopener">
+          <div class="mksvc-head">
+            <span class="mksvc-name">📡 标准播客 RSS</span>
+            <span class="mksvc-badge">XML FEED</span>
+          </div>
+          <div class="mksvc-desc">符合 Apple Podcasts / 小宇宙规范的 feed.xml 订阅源，部署后即可直连泛用型播客 App。</div>
+        </a>
+
+        <button class="mksvc-card" type="button" data-open-voice-tab="scripts">
+          <div class="mksvc-head">
+            <span class="mksvc-name">⚡ Gemini 3.8 TTS 脚本</span>
+            <span class="mksvc-badge">VOICE DESIGN</span>
+          </div>
+          <div class="mksvc-desc">自带 PowerShell & Python 脚本，通过 Voice Design 定制沉稳男声与清冷女声并自动生成时间戳。</div>
+        </button>
+
+        <button class="mksvc-card" type="button" data-open-voice-tab="clone">
+          <div class="mksvc-head">
+            <span class="mksvc-name">🧬 参考音色克隆管线</span>
+            <span class="mksvc-badge">CLONE</span>
+          </div>
+          <div class="mksvc-desc">支持从指定音频/视频源提取干净人声切片，一键对接 Fish-Speech / GPT-SoVITS 合成整期节目。</div>
+        </button>
+
+        <button class="mksvc-card" type="button" id="shortcutInfoBtn">
+          <div class="mksvc-head">
+            <span class="mksvc-name">⌨️ 键盘快捷键</span>
+            <span class="mksvc-badge">SHORTCUTS</span>
+          </div>
+          <div class="mksvc-desc">Space 播放/暂停 · ← 退 15 秒 · → 进 30 秒 · T 切换深浅色 · 点击任意文字稿跳转。</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="foot">
+      <div class="foot-links">
+        <a href="#top" data-i18n="footTop">回到顶部</a>
+        <a href="#archive" data-i18n="navArchive">往期节目</a>
+        <button type="button" data-open-voice data-i18n="navVoice">声线工坊</button>
+        <button type="button" data-open-sub data-i18n="ctaSubscribe">订阅节目</button>
+        <a href="./feed.xml" target="_blank" rel="noopener">RSS</a>
+      </div>
+      <div data-i18n="footDisclaimer">
+        晨间信号 · Morning Signal · AI 筛选与双人声线合成的每日 4 分钟科技微播客。
+      </div>
+    </footer>
   </main>
 
-  <div id="player-bar" class="player-bar" hidden>
-    <button id="back15" type="button" aria-label="快退15秒">−15</button>
-    <button id="toggle-play" class="toggle" type="button" aria-label="播放或暂停">▶</button>
-    <button id="forward15" type="button" aria-label="快进15秒">+15</button>
-    <div class="progress-wrap">
-      <div id="now-title" class="now-title"></div>
-      <input id="progress" type="range" min="0" max="1000" value="0" aria-label="播放进度">
+  <!-- Persistent Floating Bottom Audio Player -->
+  <aside class="player" id="stickyPlayer" aria-label="播客播放器">
+    <div class="player-top">
+      <button class="p-play" id="playerPlayBtn" type="button" aria-label="播放或暂停">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor"><path d="M4 2.5v11l9.5-5.5z"/></svg>
+      </button>
+      <div class="p-meta">
+        <div class="p-title" id="playerTitle">EP 06 | 加载中...</div>
+        <div class="p-time">
+          <span id="playerTime">0:00 / 4:36</span>
+          <span class="mode-pill" id="playerModePill">演示配音</span>
+        </div>
+      </div>
+      <div class="p-ctrls">
+        <button class="p-btn p-skip" id="skipBackBtn" type="button" title="快退 15 秒">-15</button>
+        <button class="p-btn p-skip" id="skipFwdBtn" type="button" title="快进 30 秒">+30</button>
+        <button class="p-btn" id="speedBtn" type="button" title="切换倍速">1x</button>
+        <button class="p-btn" id="bgmBtn" type="button" title="切换轻氛围铺底音">BGM</button>
+        <button class="p-btn" id="closePlayerBtn" type="button" aria-label="关闭播放器">×</button>
+      </div>
     </div>
-    <span id="time-label">0:00 / 0:00</span>
-    <button id="speed" type="button">1×</button>
-  </div>
-  <audio id="player" preload="metadata"></audio>
-  <script src="app.js" defer></script>
+    <input class="p-seek" id="seekBar" type="range" min="0" max="276" step="0.5" value="0" aria-label="播放进度条" />
+  </aside>
+
+  <!-- Subscribe Modal -->
+  <dialog class="modal" id="subModal">
+    <div class="modal-box">
+      <div class="modal-hd">
+        <h3 data-i18n="modalSubTitle">订阅「晨间信号」</h3>
+        <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+      </div>
+      <p style="margin:0 0 14px;font-size:13.5px;color:var(--soft-ink)" data-i18n="modalSubDesc">
+        复制下方 RSS 地址，粘贴到 Apple Podcasts、小宇宙、Pocket Casts、Overcast 或任意泛用型播客 App 的「通过链接添加节目」即可每日自动更新。
+      </p>
+      <div class="sub-grid" style="margin-bottom:14px">
+        <a class="plat-pill" href="./feed.xml" target="_blank" rel="noopener"><i class="dot-sq" style="background:#A855F7"></i>Apple Podcasts</a>
+        <a class="plat-pill" href="./feed.xml" target="_blank" rel="noopener"><i class="dot-sq" style="background:#22C55E"></i>小宇宙</a>
+        <a class="plat-pill" href="./feed.xml" target="_blank" rel="noopener"><i class="dot-sq" style="background:#1DB954"></i>Spotify</a>
+        <a class="plat-pill" href="./feed.xml" target="_blank" rel="noopener"><i class="dot-sq" style="background:#F43E37"></i>Pocket Casts</a>
+      </div>
+      <div class="rss-box" id="modalRssUrl">./feed.xml</div>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <button class="btn btn-primary" type="button" id="modalCopyRssBtn" style="flex:1" data-i18n="btnCopyRss">复制订阅地址</button>
+        <button class="btn btn-secondary" type="button" data-close-modal data-i18n="btnClose">关闭</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Voice Studio Modal -->
+  <dialog class="modal wide" id="voiceModal">
+    <div class="modal-box">
+      <div class="modal-hd">
+        <div>
+          <div class="px" style="font-size:10.5px;color:var(--flame);margin-bottom:3px">VOICE STUDIO · 陈默 × 林清</div>
+          <h3 data-i18n="modalVoiceTitle">声线工坊与音频导入</h3>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+      </div>
+
+      <p style="margin:0 0 14px;font-size:13px;color:var(--soft-ink);line-height:1.65">
+        男声采用沉稳低沉的克制声线，女声采用清亮温婉的敏锐声线。支持「浏览器实时配音微调」与「本地合成音频一键挂载」。
+      </p>
+
+      <!-- Live Voice Controls -->
+      <div class="voice-cards">
+        <div class="voice-card">
+          <div class="voice-card-hd">
+            <strong style="color:var(--flame)">陈默（男声 · 沉稳低沉）</strong>
+            <button class="p-btn" type="button" id="testMaleBtn">▶ 试听一句</button>
+          </div>
+          <select class="voice-select" id="maleVoiceSelect" aria-label="男声浏览器音色"></select>
+          <div class="voice-sliders">
+            <label>音调 <span class="mono" id="malePitchVal">0.84</span>
+              <input type="range" id="malePitch" min="0.55" max="1.25" step="0.02" value="0.84" />
+            </label>
+            <label>语速 <span class="mono" id="maleRateVal">0.94</span>
+              <input type="range" id="maleRate" min="0.7" max="1.35" step="0.02" value="0.94" />
+            </label>
+          </div>
+        </div>
+
+        <div class="voice-card">
+          <div class="voice-card-hd">
+            <strong style="color:var(--cool)">林清（女声 · 清冷温婉）</strong>
+            <button class="p-btn" type="button" id="testFemaleBtn">▶ 试听一句</button>
+          </div>
+          <select class="voice-select" id="femaleVoiceSelect" aria-label="女声浏览器音色"></select>
+          <div class="voice-sliders">
+            <label>音调 <span class="mono" id="femalePitchVal">1.08</span>
+              <input type="range" id="femalePitch" min="0.75" max="1.45" step="0.02" value="1.08" />
+            </label>
+            <label>语速 <span class="mono" id="femaleRateVal">0.96</span>
+              <input type="range" id="femaleRate" min="0.7" max="1.35" step="0.02" value="0.96" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Local Audio Dropzone -->
+      <div class="upload-zone" id="audioDropZone">
+        <input type="file" id="audioFileInput" accept="audio/*" hidden />
+        <div style="font-weight:800;font-size:13.5px;margin-bottom:4px">📂 拖入或点击导入本地合成音频（.wav / .mp3 / .m4a）</div>
+        <div style="font-size:12px;color:var(--muted)" id="uploadStatusText">
+          导入后将立即绑定到当前期数（<span id="uploadEpTag">EP 06</span>），并与右侧文字稿完整同步播放
+        </div>
+      </div>
+
+      <!-- Synthesis Scripts Guide -->
+      <div style="margin-top:8px">
+        <div style="font-weight:800;font-size:13px;margin-bottom:6px">⚡ 方案 A：Gemini 3.8 Flash TTS · Voice Design 一键生成（PowerShell 直跑）</div>
+        <div class="cmd-box" id="cmdGemini">$env:GEMINI_API_KEY="你的API_KEY"
+.\scripts\generate_gemini_tts.ps1 -EpisodeId "2026-12-12"</div>
+
+        <div style="font-weight:800;font-size:13px;margin:12px 0 6px">🧬 方案 B：参考声线切片 + 本地克隆引擎（Fish-Speech / GPT-SoVITS）</div>
+        <div class="cmd-box" id="cmdClone">python scripts/clone_from_youtube.py extract --url "https://www.youtube.com/watch?v=_uRX6CaeBH4"
+python scripts/clone_from_youtube.py synth --episode 2026-12-12 --engine fish-speech</div>
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:16px">
+        <button class="btn btn-secondary" type="button" id="clearCustomAudioBtn" style="display:none">恢复演示配音</button>
+        <button class="btn btn-primary" type="button" data-close-modal>完成</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Daily Digest Modal -->
+  <dialog class="modal wide" id="digestModal">
+    <div class="modal-box">
+      <div class="modal-hd">
+        <div>
+          <div class="px" style="font-size:10.5px;color:var(--flame);margin-bottom:3px" id="digestMeta">MORNING DIGEST · EP 06</div>
+          <h3 id="digestTitle">今日晨报要点</h3>
+        </div>
+        <button class="modal-close" type="button" data-close-modal aria-label="关闭">×</button>
+      </div>
+      <div class="digest-list" id="digestList"></div>
+    </div>
+  </dialog>
+
+  <!-- Toast -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data/i18n.js"></script>
+  <script src="./js/audio-engine.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>

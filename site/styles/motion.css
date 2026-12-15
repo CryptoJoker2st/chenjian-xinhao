@@ -1,0 +1,106 @@
+/* ============================================================
+   晨间信号 · Morning Signal · Motion & Pixelated View Transitions
+   ============================================================ */
+
+/* Equalizer bar step animation */
+@keyframes waveBar {
+  0%, 100% { height: 5px; }
+  25% { height: 18px; }
+  50% { height: 9px; }
+  75% { height: 21px; }
+}
+
+/* Tactile button press */
+.btn:active,
+.ep-play:active,
+.p-play:active,
+.p-btn:active,
+.theme-btn:active,
+.plat-pill:active,
+.bigplay:active .bigplay-btn {
+  transform: scale(0.96);
+}
+
+/* Modal spring enter */
+dialog.modal[open] .modal-box {
+  animation: mmDlgIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes mmDlgIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Scroll reveal */
+.mm-rv {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.mm-rv.in {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Pixelated circular theme View Transition */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  animation: pixelThemeReveal 0.45s steps(12, end) forwards;
+}
+
+@keyframes pixelThemeReveal {
+  from {
+    clip-path: circle(0px at var(--tx, 92%) var(--ty, 28px));
+  }
+  to {
+    clip-path: circle(150vmax at var(--tx, 92%) var(--ty, 28px));
+  }
+}
+
+/* Subtle pixel click spark */
+.px-spark {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  background: var(--flame);
+  pointer-events: none;
+  z-index: 9999;
+  animation: sparkFly 0.42s steps(5, end) forwards;
+}
+
+@keyframes sparkFly {
+  from {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translate(var(--dx, 0px), var(--dy, 0px)) scale(0.3);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mm-rv {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .playing .wave i {
+    animation: none;
+  }
+  ::view-transition-new(root) {
+    animation: none;
+  }
+}

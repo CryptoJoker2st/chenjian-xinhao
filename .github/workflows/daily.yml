@@ -51,9 +51,10 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          FISH_API_KEY: ${{ secrets.FISH_API_KEY }}
+          MALE_VOICE_ID: ${{ vars.MALE_VOICE_ID }}
+          FEMALE_VOICE_ID: ${{ vars.FEMALE_VOICE_ID }}
           NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
-          FEIYU_VOICE: ${{ vars.FEIYU_VOICE }}
-          XIAOYUE_VOICE: ${{ vars.XIAOYUE_VOICE }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
@@ -70,7 +71,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add site/data/episodes.json site/audio
+          git add site/data/episodes.json site/audio site/feed.xml
           if git diff --cached --quiet; then
             echo "没有新节目需要提交。"
           else

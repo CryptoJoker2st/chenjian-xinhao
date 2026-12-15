@@ -46,10 +46,14 @@ DEFAULT_FEEDS = [
     ("Hacker News", "https://news.ycombinator.com/rss"),
 ]
 
-SPEAKERS = {"feiyu", "xiaoyue"}
-VOICE_ENV = {
-    "feiyu": ("FEIYU_VOICE", "zh-CN-YunxiNeural"),
-    "xiaoyue": ("XIAOYUE_VOICE", "zh-CN-XiaoxiaoNeural"),
+SPEAKERS = {"male", "female"}
+FISH_VOICE_ENV = {
+    "male": ("MALE_VOICE_ID", "ee06d8c50479493b9e97b3b1c4baa412"),
+    "female": ("FEMALE_VOICE_ID", "fbe02f8306fc4d3d915e9871722a39d5"),
+}
+EDGE_VOICE_ENV = {
+    "male": ("MALE_EDGE_VOICE", "zh-CN-YunxiNeural"),
+    "female": ("FEMALE_EDGE_VOICE", "zh-CN-XiaoxiaoNeural"),
 }
 
 
@@ -216,8 +220,8 @@ def call_gemini(candidates: list[Candidate], recent: list[str], date: str) -> di
         [asdict(candidate) for candidate in candidates], ensure_ascii=False, indent=2
     )
     prompt = f"""
-你是中文播客《晨间信号》的编辑。日期是 {date}，星期{weekday}。
-主持人是飞雨（男，讲解）和小月（女，提问、追问、偶尔俏皮）。
+你是一位中文科技播客《晨间信号》的编辑。日期是 {date}，星期{weekday}。
+主持人是陈默（speaker="male"，沉稳理性男声，拆解技术本质与工程逻辑）和林清（speaker="female"，清冷敏锐女声，追问现实影响与风险边界）。
 
 请从下面候选新闻中选恰好 6 条，覆盖 AI、科技与自我成长。不要选择与最近 3 期话题重复的内容。
 最近 3 期话题：{json.dumps(recent, ensure_ascii=False)}
@@ -233,16 +237,16 @@ def call_gemini(candidates: list[Candidate], recent: list[str], date: str) -> di
     {{"title": "中文话题标题", "sourceIndex": 0}}
   ],
   "transcript": [
-    {{"speaker": "xiaoyue", "text": "开场白"}},
-    {{"speaker": "feiyu", "text": "回应"}}
+    {{"speaker": "male", "text": "这里是晨间信号，我是陈默。"}},
+    {{"speaker": "female", "text": "我是林清。"}}
   ]
 }}
 
 要求：
 - topics 恰好 6 条，sourceIndex 不得重复，且只能引用候选新闻；
-- transcript 22 到 36 句，总字数约 1500 到 2200 字，预计朗读 4 到 6 分钟；
-- speaker 只能是 feiyu 或 xiaoyue，两人交替自然对话；
-- 开头由小月问候并自称小月，飞雨随后自称飞雨；结尾两人道别；
+- transcript 16 到 24 句，总字数约 1000 到 1600 字，预计朗读 3.5 到 4.5 分钟；
+- speaker 只能是 male 或 female，两人交替自然对谈，克制冷静、去新闻腔；
+- 开头由陈默开场（“这里是晨间信号，我是陈默。”），林清随后接话（“我是林清。”）；结尾两人道别；
 - 每条话题都要讲清发生了什么、为什么重要、与普通人有什么关系；
 - 不编造候选材料之外的数字、日期、人物原话或结论；不确定的地方明确说不确定；
 - 口语化，句子不要太长，适合 TTS 朗读；英文产品名可保留，数字尽量写成中文读法。
@@ -328,7 +332,7 @@ def validate_draft(draft: dict, candidates: list[Candidate]) -> dict:
     if total_chars < 900:
         raise RuntimeError(f"文字稿太短：只有 {total_chars} 字")
     if {line["speaker"] for line in transcript} != SPEAKERS:
-        raise RuntimeError("文字稿必须同时包含飞雨和小月")
+        raise RuntimeError("文字稿必须同时包含陈默（male）和林清（female）")
 
     return {
         "title": title,
@@ -338,12 +342,47 @@ def validate_draft(draft: dict, candidates: list[Candidate]) -> dict:
     }
 
 
-async def synthesize_line(text: str, voice: str, output: Path) -> None:
+def synthesize_fish_audio_sync(text: str, speaker: str, output: Path, api_key: str) -> None:
+    env_name, default_ref = FISH_VOICE_ENV[speaker]
+    ref_id = os.getenv(env_name, "").strip() or default_ref
+    fish_model = os.getenv("FISH_MODEL", "").strip() or "s3-pro-free"
+    payload = json.dumps(
+        {"text": text, "reference_id": ref_id, "format": "mp3", "normalize": True}
+    ).encode("utf-8")
+    req = urllib.request.Request(
+        "https://api.fish.audio/v1/tts",
+        data=payload,
+        headers={
+            "Authorization": f"Bearer {api_key}",
+            "Content-Type": "application/json; charset=utf-8",
+            "model": fish_model,
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(req, timeout=120) as resp:
+        output.write_bytes(resp.read())
+
+
+async def synthesize_line(text: str, speaker: str, output: Path) -> None:
+    fish_key = os.getenv("FISH_API_KEY", "").strip()
+    if fish_key:
+        for attempt in range(2):
+            try:
+                await asyncio.to_thread(synthesize_fish_audio_sync, text, speaker, output, fish_key)
+                if output.exists() and output.stat().st_size > 0:
+                    return
+            except Exception as exc:
+                print(f"[WARN] Fish Audio attempt {attempt + 1} failed ({exc}); retrying/falling back...", file=sys.stderr)
+                if attempt == 0:
+                    await asyncio.sleep(3)
+
     try:
         import edge_tts
     except ImportError as exc:
         raise RuntimeError("缺少 edge-tts，请先运行 pip install -r requirements.txt") from exc
 
+    env_name, default_voice = EDGE_VOICE_ENV[speaker]
+    voice = os.getenv(env_name, "").strip() or default_voice
     last_error: Exception | None = None
     for attempt in range(3):
         try:
@@ -352,7 +391,7 @@ async def synthesize_line(text: str, voice: str, output: Path) -> None:
             if output.exists() and output.stat().st_size > 0:
                 return
             raise RuntimeError("TTS 输出为空")
-        except Exception as exc:  # retry transient network failures
+        except Exception as exc:
             last_error = exc
             if attempt < 2:
                 await asyncio.sleep(2 * (attempt + 1))
@@ -360,14 +399,12 @@ async def synthesize_line(text: str, voice: str, output: Path) -> None:
 
 
 async def synthesize_transcript(transcript: list[dict], workdir: Path) -> list[Path]:
-    semaphore = asyncio.Semaphore(4)
+    semaphore = asyncio.Semaphore(2 if os.getenv("FISH_API_KEY", "").strip() else 4)
 
     async def one(index: int, line: dict) -> Path:
-        env_name, default_voice = VOICE_ENV[line["speaker"]]
-        voice = os.getenv(env_name, "").strip() or default_voice
         output = workdir / f"line-{index:03d}.mp3"
         async with semaphore:
-            await synthesize_line(line["text"], voice, output)
+            await synthesize_line(line["text"], line["speaker"], output)
         return output
 
     return list(
@@ -496,8 +533,8 @@ def fixture_draft(candidates: list[Candidate]) -> dict:
     ]
     transcript = []
     for index in range(22):
-        speaker = "xiaoyue" if index % 2 == 0 else "feiyu"
-        name = "小月" if speaker == "xiaoyue" else "飞雨"
+        speaker = "male" if index % 2 == 0 else "female"
+        name = "陈默" if speaker == "male" else "林清"
         transcript.append(
             {
                 "speaker": speaker,
@@ -597,12 +634,18 @@ def main() -> int:
     transcript = []
     start = 0.0
     for line, duration in zip(draft["transcript"], durations, strict=True):
-        transcript.append({**line, "startSec": round(start, 1)})
+        transcript.append({**line, "ts": round(start, 1), "startSec": round(start, 1)})
         start += duration
 
+    dt_obj = datetime.fromisoformat(date)
+    wd = "一二三四五六日"[dt_obj.weekday()]
+    next_num = len(episodes) + 1
     episode = {
         "id": date,
         "date": date,
+        "ep": f"EP {next_num:02d}",
+        "dateText": f"{dt_obj.year} 年 {dt_obj.month} 月 {dt_obj.day} 日 · 星期{wd}",
+        "shortDate": f"{dt_obj.month:02d}.{dt_obj.day:02d}",
         "title": draft["title"],
         "summary": draft["summary"],
         "topics": draft["topics"],

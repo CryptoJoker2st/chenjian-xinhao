@@ -1,0 +1,104 @@
+/* ============================================================
+   晨间信号 · Morning Signal · Theme Tokens & Color System
+   Pixel-tech retro-modern palette (Light & Dark)
+   ============================================================ */
+
+:root {
+  /* Light mode default (warm cream editorial + orange/cyan accents) */
+  --void: #FAF8F4;
+  --deep: #F3F0EA;
+  --panel: #FFFFFF;
+  --panel-2: #F4F1EC;
+  --panel-3: #E9E5DE;
+  --code-bg: #F3F0EA;
+
+  --ink: #1C1917;
+  --soft-ink: #44403C;
+  --muted: #57534E;
+  --dim: #8B847B;
+
+  --line: #DDD7CD;
+  --wa: 28, 25, 23;
+  --bga: 250, 248, 244;
+
+  --flame: #EA580C;
+  --flame-hover: #F97316;
+  --flame-lo: #C2410C;
+  --flame-hi: #D97706;
+  --grad-hi: #F59E0B;
+  --cool: #0E7490;
+  --ok: #16A34A;
+  --err: #DC2626;
+  --info: #2563EB;
+  --warn: #D97706;
+  --opus: #7C3AED;
+
+  --glow-1: rgba(249, 115, 22, 0.11);
+  --glow-2: rgba(14, 116, 144, 0.06);
+  --cover-shadow: 0 30px 60px -30px rgba(234, 88, 12, 0.42);
+  --player-shadow: 0 22px 50px -12px rgba(28, 25, 23, 0.24), 0 0 0 1px var(--line);
+  --sv-line: rgba(28, 25, 23, 0.09);
+
+  /* Stepped 4px pixel-notch geometry */
+  --notch: polygon(
+    4px 0, calc(100% - 4px) 0, calc(100% - 4px) 4px, 100% 4px,
+    100% calc(100% - 4px), calc(100% - 4px) calc(100% - 4px),
+    calc(100% - 4px) 100%, 4px 100%, 4px calc(100% - 4px),
+    0 calc(100% - 4px), 0 4px, 4px 4px
+  );
+  --notch-sm: polygon(
+    2px 0, calc(100% - 2px) 0, calc(100% - 2px) 2px, 100% 2px,
+    100% calc(100% - 2px), calc(100% - 2px) calc(100% - 2px),
+    calc(100% - 2px) 100%, 2px 100%, 2px calc(100% - 2px),
+    0 calc(100% - 2px), 0 2px, 2px 2px
+  );
+
+  /* Typography */
+  --f-px: "Silkscreen", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --f-zh: "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+html.dark {
+  --void: #07080B;
+  --deep: #0B0D13;
+  --panel: #11131B;
+  --panel-2: #171A24;
+  --panel-3: #1F2230;
+  --code-bg: #05060A;
+
+  --ink: #EEEAE2;
+  --soft-ink: #C9C6D0;
+  --muted: #9A98A3;
+  --dim: #5E5D69;
+
+  --line: #242736;
+  --wa: 255, 255, 255;
+  --bga: 7, 8, 11;
+
+  --flame: #F97316;
+  --flame-hover: #FB8A3C;
+  --flame-lo: #EA580C;
+  --flame-hi: #FDE047;
+  --grad-hi: #FDE047;
+  --cool: #22D3EE;
+  --ok: #4ADE80;
+  --err: #F87171;
+  --info: #60A5FA;
+  --warn: #FBBF24;
+  --opus: #C4B5FD;
+
+  --glow-1: rgba(249, 115, 22, 0.16);
+  --glow-2: rgba(34, 211, 238, 0.065);
+  --cover-shadow: 0 30px 60px -30px rgba(249, 115, 22, 0.55);
+  --player-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.72), 0 0 0 1px var(--line);
+  --sv-line: rgba(255, 255, 255, 0.08);
+}
+
+/* Color-scheme hint for native scrollbars & inputs */
+html {
+  color-scheme: light;
+}
+html.dark {
+  color-scheme: dark;
+}

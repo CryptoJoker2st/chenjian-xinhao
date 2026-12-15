@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>晨间信号 · Morning Signal</title>
+    <link>https://cryptojoker2st.github.io/chenjian-xinhao/</link>
+    <language>zh-CN</language>
+    <description>每天早上 8 点，陈默和林清用 4 分钟，把今天最值得知道的 AI、科技与自我成长消息轻声讲给你听。</description>
+    <itunes:author>陈默 × 林清</itunes:author>
+    <itunes:summary>每天 4 分钟，小声聊完 AI、科技与自我成长。</itunes:summary>
+    <itunes:explicit>false</itunes:explicit>
+    <itunes:category text="Technology" />
+    <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
+    <item>
+      <title>EP 09 | 当攻击窗口缩至 31 分钟，AI 工程正转向验证与控制链</title>
+      <guid isPermaLink="false">morning-signal-2026-12-15</guid>
+      <pubDate>Tue, 15 Dec 2026 08:00:00 +0800</pubDate>
+      <description>迈阿密 G20 峰会聚焦 AI 驱动的自动化网络攻击，漏洞利用窗口已压缩至 31 分钟；Vite 高危漏洞遭利用并定向收割 AI 编程工具凭证；Google 推出硬件隔离虚拟机运行的 Gemini Agent，EY 报告仅 6% 企业建起完整控制链，微软指出 180 亿次代码提交后的瓶颈在于验证。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/ep09.wav" length="19258696" type="audio/wav" />
+      <itunes:duration>03:39</itunes:duration>
+      <itunes:episode>9</itunes:episode>
+    </item>
+    <item>
+      <title>EP 08 | 当配置文件也成攻击面，AI 工程正在重划安全边界</title>
+      <guid isPermaLink="false">morning-signal-2026-12-14</guid>
+      <pubDate>Mon, 14 Dec 2026 08:00:00 +0800</pubDate>
+      <description>「AI Hulud」供应链攻击首次瞄准编程助手配置文件，Agent 从 800 份显示器固件里批量提取出 12 把 HDCP 私钥；大模型每 15 天产出相当于整个公开互联网的文本量，今天聊聊 AI 时代的工程边界。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/ep08.wav" length="20450632" type="audio/wav" />
+      <itunes:duration>03:52</itunes:duration>
+      <itunes:episode>8</itunes:episode>
+    </item>
+    <item>
+      <title>EP 07 | Agent 吃掉 24 倍 Token，确定性代码才是生产护栏</title>
+      <guid isPermaLink="false">morning-signal-2026-12-13</guid>
+      <pubDate>Sun, 13 Dec 2026 08:00:00 +0800</pubDate>
+      <description>OpenRouter 报告显示 Agent 单次消耗 24 倍 Token，GPT-6.3 Astra 与 Amazon 开源模型 Ergo 上新，聊聊生产级 Agent 如何隔离确定性代码与概率推理。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/ep07.wav" length="14454416" type="audio/wav" />
+      <itunes:duration>02:44</itunes:duration>
+      <itunes:episode>7</itunes:episode>
+    </item>
+    <item>
+      <title>EP 06 | 工作流 Agent 开始替人干活，开源追平闭源之后拼什么</title>
+      <guid isPermaLink="false">morning-signal-2026-12-12</guid>
+      <pubDate>Sat, 12 Dec 2026 08:00:00 +0800</pubDate>
+      <description>办公与工程 Agent 正式跨过对话框时代，开源权重在复杂评测上紧追闭源旗舰。今天聊聊权限边界、推理栈自优化，以及 Token 降价后的真实瓶颈。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/ep06.wav" length="18461204" type="audio/wav" />
+      <itunes:duration>03:30</itunes:duration>
+      <itunes:episode>6</itunes:episode>
+    </item>
+    <item>
+      <title>EP 05 | 百万上下文进入白菜价，为什么反而不该一股脑全喂给 AI</title>
+      <guid isPermaLink="false">morning-signal-2026-12-11</guid>
+      <pubDate>Fri, 11 Dec 2026 08:00:00 +0800</pubDate>
+      <description>上下文窗口越来越大，但无关噪音带来的注意力稀释正在拉低输出质量。聊聊上下文工程、Agent 分层记忆与「三问法」分工原则。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/ep05.wav" length="12840592" type="audio/wav" />
+      <itunes:duration>02:26</itunes:duration>
+      <itunes:episode>5</itunes:episode>
+    </item>
+    <item>
+      <title>EP 04 | 音画同步与实时世界模型成熟，眼见不再为实的防身指南</title>
+      <guid isPermaLink="false">morning-signal-2026-12-10</guid>
+      <pubDate>Thu, 10 Dec 2026 08:00:00 +0800</pubDate>
+      <description>原生音画同步视频生成与交互式世界模型快速落地，创作者门槛归零，普通人则需要建立新的信息核验习惯。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/ep04.wav" length="9918588" type="audio/wav" />
+      <itunes:duration>01:53</itunes:duration>
+      <itunes:episode>4</itunes:episode>
+    </item>
+    <item>
+      <title>EP 03 | 端侧 MoE 小模型成熟：把私人知识库安全留在本地电脑里</title>
+      <guid isPermaLink="false">morning-signal-2026-12-09</guid>
+      <pubDate>Wed, 09 Dec 2026 08:00:00 +0800</pubDate>
+      <description>稀疏激活架构让消费级笔记本也能流畅运行强推理模型，聊聊本地与云端混合调度的实用策略。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/ep03.wav" length="6804072" type="audio/wav" />
+      <itunes:duration>01:18</itunes:duration>
+      <itunes:episode>3</itunes:episode>
+    </item>
+    <item>
+      <title>EP 02 | AI 编程接管脚手架后，工程师真正的护城河在哪里</title>
+      <guid isPermaLink="false">morning-signal-2026-12-08</guid>
+      <pubDate>Tue, 08 Dec 2026 08:00:00 +0800</pubDate>
+      <description>写代码的边际成本趋近于零，需求拆解、接口边界、自动化测试与线上排错正在成为最核心的工程能力。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/ep02.wav" length="7905896" type="audio/wav" />
+      <itunes:duration>01:30</itunes:duration>
+      <itunes:episode>2</itunes:episode>
+    </item>
+    <item>
+      <title>EP 01 | 发刊词：在喧嚣的信息流里，每天留出 4 分钟接收真正信号</title>
+      <guid isPermaLink="false">morning-signal-2026-12-07</guid>
+      <pubDate>Mon, 07 Dec 2026 08:00:00 +0800</pubDate>
+      <description>为什么做一档每天只有 4 分钟、轻声克制的科技微播客？不制造焦虑，只回答发生了什么、为什么重要、跟你有什么关系。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/ep01.wav" length="6314764" type="audio/wav" />
+      <itunes:duration>01:12</itunes:duration>
+      <itunes:episode>1</itunes:episode>
+    </item>
+  </channel>
+</rss>
