@@ -47,10 +47,7 @@ DEFAULT_FEEDS = [
 ]
 
 SPEAKERS = {"male", "female"}
-FISH_VOICE_ENV = {
-    "male": ("MALE_VOICE_ID", "ee06d8c50479493b9e97b3b1c4baa412"),
-    "female": ("FEMALE_VOICE_ID", "fbe02f8306fc4d3d915e9871722a39d5"),
-}
+REF_VOICES_DIR = ROOT / "scripts" / "ref_voices"
 EDGE_VOICE_ENV = {
     "male": ("MALE_EDGE_VOICE", "zh-CN-YunxiNeural"),
     "female": ("FEMALE_EDGE_VOICE", "zh-CN-XiaoxiaoNeural"),
@@ -342,40 +339,7 @@ def validate_draft(draft: dict, candidates: list[Candidate]) -> dict:
     }
 
 
-def synthesize_fish_audio_sync(text: str, speaker: str, output: Path, api_key: str) -> None:
-    env_name, default_ref = FISH_VOICE_ENV[speaker]
-    ref_id = os.getenv(env_name, "").strip() or default_ref
-    fish_model = os.getenv("FISH_MODEL", "").strip() or "s3-pro-free"
-    payload = json.dumps(
-        {"text": text, "reference_id": ref_id, "format": "mp3", "normalize": True}
-    ).encode("utf-8")
-    req = urllib.request.Request(
-        "https://api.fish.audio/v1/tts",
-        data=payload,
-        headers={
-            "Authorization": f"Bearer {api_key}",
-            "Content-Type": "application/json; charset=utf-8",
-            "model": fish_model,
-        },
-        method="POST",
-    )
-    with urllib.request.urlopen(req, timeout=120) as resp:
-        output.write_bytes(resp.read())
-
-
-async def synthesize_line(text: str, speaker: str, output: Path) -> None:
-    fish_key = os.getenv("FISH_API_KEY", "").strip()
-    if fish_key:
-        for attempt in range(2):
-            try:
-                await asyncio.to_thread(synthesize_fish_audio_sync, text, speaker, output, fish_key)
-                if output.exists() and output.stat().st_size > 0:
-                    return
-            except Exception as exc:
-                print(f"[WARN] Fish Audio attempt {attempt + 1} failed ({exc}); retrying/falling back...", file=sys.stderr)
-                if attempt == 0:
-                    await asyncio.sleep(3)
-
+async def synthesize_line_edge(text: str, speaker: str, output: Path) -> None:
     try:
         import edge_tts
     except ImportError as exc:
@@ -399,12 +363,46 @@ async def synthesize_line(text: str, speaker: str, output: Path) -> None:
 
 
 async def synthesize_transcript(transcript: list[dict], workdir: Path) -> list[Path]:
-    semaphore = asyncio.Semaphore(2 if os.getenv("FISH_API_KEY", "").strip() else 4)
+    male_wav = REF_VOICES_DIR / "male_ref.wav"
+    male_txt = REF_VOICES_DIR / "male_ref.txt"
+    female_wav = REF_VOICES_DIR / "female_ref.wav"
+    female_txt = REF_VOICES_DIR / "female_ref.txt"
+
+    if male_wav.exists() and male_txt.exists() and female_wav.exists() and female_txt.exists():
+        try:
+            from f5_tts.api import F5TTS
+
+            print("正在加载本地开源 F5-TTS 模型，使用已保存的陈默/林清参考干声进行 1:1 复刻合成...")
+            tts = F5TTS(model="F5TTS_v1_Base")
+            refs = {
+                "male": (str(male_wav), male_txt.read_text(encoding="utf-8").strip()),
+                "female": (str(female_wav), female_txt.read_text(encoding="utf-8").strip()),
+            }
+            parts: list[Path] = []
+            for index, line in enumerate(transcript):
+                ref_file, ref_text = refs[line["speaker"]]
+                out_wav = workdir / f"line-{index:03d}.wav"
+                print(f"  [{index + 1}/{len(transcript)}] F5-TTS {line['speaker']}: {line['text']}")
+                tts.infer(
+                    ref_file=ref_file,
+                    ref_text=ref_text,
+                    gen_text=line["text"],
+                    file_wave=str(out_wav),
+                    nfe_step=16,
+                    speed=0.96,
+                    remove_silence=False,
+                )
+                parts.append(out_wav)
+            return parts
+        except Exception as exc:
+            print(f"[WARN] F5-TTS 复刻失败，降级使用 edge-tts：{exc}", file=sys.stderr)
+
+    semaphore = asyncio.Semaphore(4)
 
     async def one(index: int, line: dict) -> Path:
         output = workdir / f"line-{index:03d}.mp3"
         async with semaphore:
-            await synthesize_line(line["text"], line["speaker"], output)
+            await synthesize_line_edge(line["text"], line["speaker"], output)
         return output
 
     return list(
@@ -413,6 +411,10 @@ async def synthesize_transcript(transcript: list[dict], workdir: Path) -> list[P
 
 
 def audio_duration(path: Path) -> float:
+    if path.suffix.lower() == ".wav":
+        import wave
+        with wave.open(str(path), "rb") as wf:
+            return wf.getnframes() / float(wf.getframerate())
     try:
         from mutagen.mp3 import MP3
 
