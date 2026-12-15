@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="晨间信号：每天一期 AI、科技与自我成长播客，飞雨与小月陪你听。">
+  <title>晨间信号</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="hero">
+      <div class="eyebrow">AI · 科技 · 自我成长</div>
+      <h1>晨间信号</h1>
+      <p>每天约 08:47 自动更新。飞雨讲解，小月追问，把新信号聊成能听懂的话。</p>
+      <div class="stats">
+        <span id="episode-count">正在读取节目…</span>
+        <span id="total-minutes"></span>
+      </div>
+    </header>
+
+    <section id="latest" class="card" aria-live="polite">
+      <div class="loading">正在加载最新一期…</div>
+    </section>
+
+    <section class="archive">
+      <div class="section-title">
+        <h2>往期节目</h2>
+        <span>点击切换播放</span>
+      </div>
+      <div id="episode-list" class="episode-list"></div>
+    </section>
+
+    <section class="hosts">
+      <article class="host">
+        <div class="avatar feiyu">飞</div>
+        <div>
+          <h2>飞雨</h2>
+          <p>讲解者。负责把复杂变化拆开，讲清事实、影响和边界。</p>
+        </div>
+      </article>
+      <article class="host">
+        <div class="avatar xiaoyue">月</div>
+        <div>
+          <h2>小月</h2>
+          <p>提问者。负责追问“这跟我有什么关系”，也负责把气氛聊活。</p>
+        </div>
+      </article>
+    </section>
+
+    <footer>
+      每日流水线：抓取新闻 → 对照最近 3 期去重 → 生成双人稿 → 合成音频 → 自动发布。
+    </footer>
+  </main>
+  <script src="app.js" defer></script>
+</body>
+</html>
