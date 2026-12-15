@@ -210,7 +210,7 @@ def call_gemini(candidates: list[Candidate], recent: list[str], date: str) -> di
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
         raise RuntimeError("缺少 GEMINI_API_KEY。请在 GitHub Secrets 或本地 .env 中配置")
-    model = os.getenv("GEMINI_MODEL", "gemini-2.5-flash").strip()
+    model = os.getenv("GEMINI_MODEL", "").strip() or "gemini-3.5-flash-lite"
     weekday = "一二三四五六日"[datetime.fromisoformat(date).weekday()]
     candidate_json = json.dumps(
         [asdict(candidate) for candidate in candidates], ensure_ascii=False, indent=2
@@ -364,7 +364,7 @@ async def synthesize_transcript(transcript: list[dict], workdir: Path) -> list[P
 
     async def one(index: int, line: dict) -> Path:
         env_name, default_voice = VOICE_ENV[line["speaker"]]
-        voice = os.getenv(env_name, default_voice)
+        voice = os.getenv(env_name, "").strip() or default_voice
         output = workdir / f"line-{index:03d}.mp3"
         async with semaphore:
             await synthesize_line(line["text"], voice, output)
