@@ -4,41 +4,42 @@
     "date": "2026-12-16",
     "ep": "EP 10",
     "publishAt": "2026-12-16T08:00:00+08:00",
-    "audioBytes": 2226860,
+    "audioBytes": 3039884,
+    "ttsEngine": "f5",
     "dateText": "2026 年 12 月 16 日 · 星期三",
     "shortDate": "12.16",
-    "title": "晨间信号：AI 深入操作系统、科学前沿与工程边界",
-    "summary": "本期晨间信号探讨 2026 年 12 月中旬的最新科技进展。陈默与林清重点关注 OpenAI 推出让 ChatGPT 实时操作 Mac 的 Skydive、利用 GPT-6 Cyber 发现 Firefox 漏洞的安全攻防，以及 Google DeepMind 推出的多款科学与决策模型。节目同时讨论了人机交互中的判断力边界、AI 带来的能耗隐忧及企业应用分化，剖析智能时代下技术与工程的真实挑战。",
+    "title": "AI 代理规模化落地与代码审查的工程实践",
+    "summary": "本期晨间信号聚焦 2026 年 12 月中旬的最新技术动态。我们将探讨企业级 AI 使用率的飙升、GPT-6.1 Sol 如何助力 Meesho 自动化处理低风险代码审查、OpenAI 联合 NORAD 推出的节日科技活动、德国电信如何利用实时语音翻译打破语言壁垒、DeepMind 的 CANOS 技术如何以毫秒级速度缓解电网拥堵，以及 MIT 科技评论关于在 AI 时代将数据安全转化为优势的深度分析。我们将带您一同拆解这些进展背后的工程逻辑与现实边界。",
     "topics": [
       {
-        "title": "OpenAI 发布 Skydive，让 ChatGPT 实时操作 Mac",
+        "title": "企业级 AI 使用率翻倍，Agent 架构加速渗透",
         "sourceName": "OpenAI",
-        "sourceUrl": "https://openai.com/index/meet-skydive"
+        "sourceUrl": "https://openai.com/index/enterprise-ai-in-2027"
       },
       {
-        "title": "Mozilla 借助 GPT-6 Cyber 三周内发现 146 个 Firefox 漏洞",
+        "title": "Meesho 引入 GPT-6.1 Sol，实现低风险代码自动审查",
         "sourceName": "OpenAI",
-        "sourceUrl": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+        "sourceUrl": "https://openai.com/business/customer-stories/meesho-code-review-codex"
       },
       {
-        "title": "Google DeepMind 推出决策模型 Gemini Decision 2",
+        "title": "德国电信利用 OpenAI 模型构建实时电话语音翻译",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/business/customer-stories/deutsche-telekom-iaw"
+      },
+      {
+        "title": "DeepMind 发布 CANOS 技术，毫秒级缓解电网拥堵",
         "sourceName": "Google DeepMind",
-        "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+        "sourceUrl": "https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/"
       },
       {
-        "title": "AlphaFold Kinome 揭示细胞内部信号网络",
-        "sourceName": "Google DeepMind",
-        "sourceUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
-      },
-      {
-        "title": "OpenAI 探讨超级智能时代的判断力气泡",
+        "title": "OpenAI 携手 NORAD 推出全新假日互动体验",
         "sourceName": "OpenAI",
-        "sourceUrl": "https://openai.com/index/the-judgement-bubble"
+        "sourceUrl": "https://openai.com/index/norad-tracks-santa-2026"
       },
       {
-        "title": "开源研究探讨大模型背后的水电能耗与限度",
-        "sourceName": "OpenAI",
-        "sourceUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+        "title": "MIT 科技评论探讨 AI 时代的端到端数据安全与合规",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/16/1148156/making-data-security-an-advantage-in-the-ai-era/"
       }
     ],
     "transcript": [
@@ -50,104 +51,98 @@
       },
       {
         "speaker": "female",
-        "text": "我是林清。今天是二零二六年十二月十六日，星期三。",
-        "ts": 3.3,
-        "startSec": 3.3
+        "text": "我是林清。今天是二零二六年十二月十六日，周三。过去一年里，AI 的应用形态发生了很多实质性的变化。今天我们挑了几条很有意思的进展来和大家聊聊。",
+        "ts": 2.8,
+        "startSec": 2.8
       },
       {
         "speaker": "male",
-        "text": "清晨好。过去几天，大模型在桌面端和安全领域的推进速度明显加快。OpenAI 推出了名为 Skydive 的新功能，允许 ChatGPT 实时看到并操作用户的 Mac 电脑。",
-        "ts": 9.0,
-        "startSec": 9.0
+        "text": "对，先来看看宏观层面的数据。根据 OpenAI 公布的最新报告，企业级的 AI 使用量在二零二六年实现了一倍以上的增长，各种 Agent 开始在不同行业广泛铺开。前沿企业正加速向“Agent 化企业”转型。",
+        "ts": 18.1,
+        "startSec": 18.1
       },
       {
         "speaker": "female",
-        "text": "对，用户可以通过文字或语音指令在旁引导它工作。从网页浏览到软件交互，这种桌面级的直接控制让 Agent 从幕后走到了前台。",
-        "ts": 24.1,
-        "startSec": 24.1
+        "text": "数据确实在成倍增长，但我更关心的是，这种泛化的 Agent 部署到底有没有建立起稳固的控制链。前阵子不少安全报告都在提醒，光放开权限、不做好风险隔离，企业随时可能遭遇意料之外的险情。",
+        "ts": 36.6,
+        "startSec": 36.6
       },
       {
         "speaker": "male",
-        "text": "这在工程上意味着交互范式的转变。过去我们需要写脚本或点界面，现在则是把意图直接交给模型去完成。不过这也带来更高的权限风险，安全边界必须牢牢锁在用户手中。",
-        "ts": 36.5,
-        "startSec": 36.5
+        "text": "这正是工程落地的分水岭。我们看另一个具体的落地案例。电商公司 Meesho 最近引入了基于 GPT-6.1 Sol 和 Codex SDK 的代码审查系统。它可以自动检查出已知 Bug，并把高风险的改动精准标记出来，交给人工复核。",
+        "ts": 55.6,
+        "startSec": 55.6
       },
       {
         "speaker": "female",
-        "text": "说到安全，Mozilla 最近公布的一组数据很值得关注。他们在三周内利用 GPT-6 Cyber 发现了 Firefox 浏览器的 一百四十六 个漏洞。",
-        "ts": 53.0,
-        "startSec": 53.0
+        "text": "把机械性的、低风险的代码审查剥离给 AI，确实能帮开发团队省下大量精力。但关键就在于它怎么界定“高风险”。如果边界卡得不够死，漏掉关键漏洞，长期来看可能会给系统埋下隐患。",
+        "ts": 74.9,
+        "startSec": 74.9
       },
       {
         "speaker": "male",
-        "text": "传统漏洞挖掘依赖人工审计或静态分析，耗时很长。而这类安全模型能够深度扫描复杂代码库，把原本藏得很深的逻辑缺陷找出来。",
-        "ts": 66.2,
-        "startSec": 66.2
+        "text": "所以现在的产品设计都在往“人机协同的边界控制”上靠。不光是代码，语音和通信领域的实时交互也在发生变化。OpenAI 的最新客户故事显示，德国电信利用 OpenAI 的模型和 Codex，在电话呼叫中构建了实时的 AI 翻译功能。",
+        "ts": 93.2,
+        "startSec": 93.2
       },
       {
         "speaker": "female",
-        "text": "虽然所有的修复最终仍由工程师在上线前人工评估，但这种高效率的自动化渗透测试，确实把软件安全的前线往前推进了一大步。",
-        "ts": 78.9,
-        "startSec": 78.9
+        "text": "实时语音翻译的难点从来不是技术本身的词汇量，而是延迟和自然度。如果通话双方因为翻译卡顿而产生误解，那反而增加了沟通成本。它在实际场景中的容错率到底有多高，还得看长期的用户反馈。",
+        "ts": 113.8,
+        "startSec": 113.8
       },
       {
         "speaker": "male",
-        "text": "在科学与决策端，Google DeepMind 同样有新动作，发布了名为 Gemini Decision 2 的前沿决策模型。",
-        "ts": 91.1,
-        "startSec": 91.1
+        "text": "技术要解决的不仅是商业效率，还有复杂的物理世界问题。Google DeepMind 最近发布了名为 CANOS 的技术，包含 CANOS-PST 和 CANOS-Switch，能够帮助电网运营商在毫秒级内缓解电网拥堵。",
+        "ts": 133.2,
+        "startSec": 133.2
       },
       {
         "speaker": "female",
-        "text": "这个模型专注于帮助复杂系统在不确定环境中做出更稳健的推断。与此同时，他们的 AlphaFold Kinome 也正式上线，利用三维蛋白质结构映射了六个物种的细胞内部信号传导网络。",
-        "ts": 99.6,
-        "startSec": 99.6
+        "text": "将 AI 的推理速度压到毫秒级，直接参与到关键基础设施调度里，这个方向非常硬核。电网调度容不得半点延迟或幻觉，这种算法在极端负荷下的鲁棒性，将决定它能否真正大规模商用。",
+        "ts": 149.8,
+        "startSec": 149.8
       },
       {
         "speaker": "male",
-        "text": "生命科学正在从定性观察转向全面定量模拟。这对于靶向药物研发和癌症研究，提供了非常底层的结构数据支持。",
-        "ts": 116.0,
-        "startSec": 116.0
+        "text": "除了严肃的工程和基础设施，技术落地也包含一些轻松的场景。OpenAI 最近和北美防空司令部合作，在 Holiday Workshop 里推出了“NORAD 追踪圣诞老人”的节日互动，让用户可以自己设计玩具或创作节日故事。",
+        "ts": 167.9,
+        "startSec": 167.9
       },
       {
         "speaker": "female",
-        "text": "不过，当 AI 越来越强大时，人类自身的角色究竟在哪里？OpenAI 最近在一篇关于判断力气泡的文章里提到，即便拥有超级智能，获取建议的成本依然无法完全取代人类的最终判断。",
-        "ts": 127.0,
-        "startSec": 127.0
+        "text": "这类项目更像是一次大模型多模态能力与趣味交互的综合演练。虽然跟底层技术突破关系不大，但对于大众用户尤其是孩子们来说，能直观感受到 AI 带来的互动乐趣。",
+        "ts": 186.8,
+        "startSec": 186.8
       },
       {
         "speaker": "male",
-        "text": "技术可以给出最优解或者概率分布，但承担后果、权衡价值取向的责任仍然在人。这是我们无法外包出去的部分。",
-        "ts": 144.4,
-        "startSec": 144.4
+        "text": "最后，我们来看一眼安全与合规的宏观命题。《麻省理工科技评论》最新的一篇报道指出，随着企业不断扩展 AI 的应用，并面临即将到来的后量子密码迁移等新挑战，组织如何在不增加数据泄露风险的前提下让更多数据参与分析，成了当前的核心课题。",
+        "ts": 203.2,
+        "startSec": 203.2
       },
       {
         "speaker": "female",
-        "text": "随之而来的还有现实的资源约束。OpenAI 近期发布了关于 ChatGPT 和 Codex 查询所消耗的水电与碳排放研究，试图厘清真实消耗。",
-        "ts": 154.6,
-        "startSec": 154.6
+        "text": "安全和效率从来都是天平的两端。企业越想用 AI 榨取数据价值，暴露的风险面就越大。如何在合规边界内建立起完整的数据安全优势，将是接下来每家技术公司都绕不开的必答题。",
+        "ts": 226.8,
+        "startSec": 226.8
       },
       {
         "speaker": "male",
-        "text": "把算力消耗透明化是行业走向成熟的必经阶段。每一行推理代码背后，都是实打实的物理资源。",
-        "ts": 167.4,
-        "startSec": 167.4
+        "text": "好了，今天的晨间信号就是这些内容。感谢大家的收听，我们明天见。",
+        "ts": 244.4,
+        "startSec": 244.4
       },
       {
         "speaker": "female",
-        "text": "好，今天的晨间信号就是这些内容。感谢大家的收听，我们明天见。",
-        "ts": 176.8,
-        "startSec": 176.8
-      },
-      {
-        "speaker": "male",
         "text": "再见。",
-        "ts": 183.6,
-        "startSec": 183.6
+        "ts": 251.0,
+        "startSec": 251.0
       }
     ],
     "audioUrl": "audio/2026-12-16.mp3",
-    "durationSec": 185.5,
-    "createdAt": "2026-12-16T12:24:11.491516+08:00"
+    "durationSec": 253.2,
+    "createdAt": "2026-12-16T22:12:54.474231+08:00"
   },
   {
     "id": "2026-12-15",

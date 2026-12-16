@@ -11,12 +11,12 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
-      <title>EP 10 | 晨间信号：AI 深入操作系统、科学前沿与工程边界</title>
+      <title>EP 10 | AI 代理规模化落地与代码审查的工程实践</title>
       <guid isPermaLink="false">morning-signal-2026-12-16</guid>
       <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
-      <description>本期晨间信号探讨 2026 年 12 月中旬的最新科技进展。陈默与林清重点关注 OpenAI 推出让 ChatGPT 实时操作 Mac 的 Skydive、利用 GPT-6 Cyber 发现 Firefox 漏洞的安全攻防，以及 Google DeepMind 推出的多款科学与决策模型。节目同时讨论了人机交互中的判断力边界、AI 带来的能耗隐忧及企业应用分化，剖析智能时代下技术与工程的真实挑战。</description>
-      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-16.mp3" length="2226860" type="audio/mpeg" />
-      <itunes:duration>03:06</itunes:duration>
+      <description>本期晨间信号聚焦 2026 年 12 月中旬的最新技术动态。我们将探讨企业级 AI 使用率的飙升、GPT-6.1 Sol 如何助力 Meesho 自动化处理低风险代码审查、OpenAI 联合 NORAD 推出的节日科技活动、德国电信如何利用实时语音翻译打破语言壁垒、DeepMind 的 CANOS 技术如何以毫秒级速度缓解电网拥堵，以及 MIT 科技评论关于在 AI 时代将数据安全转化为优势的深度分析。我们将带您一同拆解这些进展背后的工程逻辑与现实边界。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-16.mp3" length="3039884" type="audio/mpeg" />
+      <itunes:duration>04:13</itunes:duration>
       <itunes:episode>10</itunes:episode>
     </item>
     <item>
