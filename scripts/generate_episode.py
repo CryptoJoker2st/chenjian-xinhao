@@ -458,7 +458,7 @@ def clone_lines(transcript: list[dict], indices, workdir: Path) -> list[Path]:
                     ref_text=ref_text,
                     gen_text=line["text"],
                     file_wave=str(out_wav),
-                    nfe_step=16,
+                    nfe_step=32,
                     speed=0.96,
                     remove_silence=False,
                 )
