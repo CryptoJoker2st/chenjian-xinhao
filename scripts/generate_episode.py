@@ -28,7 +28,9 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass
 from datetime import datetime
+from email.utils import format_datetime
 from pathlib import Path
+from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -187,6 +189,10 @@ def dedupe_candidates(
     return result[:36]
 
 
+def episode_date(item: dict) -> str:
+    return item.get("date") or item.get("id", "")
+
+
 def load_episodes() -> list[dict]:
     if not EPISODES_PATH.exists():
         return []
@@ -195,7 +201,7 @@ def load_episodes() -> list[dict]:
         data = data.get("episodes", [])
     if not isinstance(data, list):
         raise RuntimeError("site/data/episodes.json 格式不正确：应为数组")
-    return sorted(data, key=lambda item: item.get("date", ""), reverse=True)
+    return sorted(data, key=episode_date, reverse=True)
 
 
 def recent_topics(episodes: list[dict], count: int = 3) -> list[str]:
@@ -283,6 +289,8 @@ def call_gemini(candidates: list[Candidate], recent: list[str], date: str) -> di
             except urllib.error.HTTPError as exc:
                 detail = exc.read().decode("utf-8", errors="replace")[:1000]
                 last_exc = RuntimeError(f"Gemini API ({candidate_model}) 调用失败（HTTP {exc.code}）：{detail}")
+                if exc.code == 404:
+                    break
                 if exc.code in {429, 500, 502, 503, 504}:
                     print(f"[WARN] {candidate_model} HTTP {exc.code}, retrying/falling back...", file=sys.stderr)
                     time.sleep(4)
@@ -301,7 +309,32 @@ def call_gemini(candidates: list[Candidate], recent: list[str], date: str) -> di
     except (KeyError, IndexError, TypeError) as exc:
         raise RuntimeError(f"Gemini 返回结构异常：{json.dumps(result)[:1000]}") from exc
     text = re.sub(r"^```(?:json)?\s*|\s*```$", "", text.strip())
-    return json.loads(text)
+    try:
+        return json.loads(text)
+    except json.JSONDecodeError as exc:
+        raise RuntimeError("稿件 JSON 无效，重新生成") from exc
+
+
+def split_long_turns(lines: list) -> list:
+    """Split grouped sentences without rewriting words or changing speakers."""
+    lines = list(lines)
+    while len(lines) < 16:
+        choices = []
+        for i, line in enumerate(lines):
+            if not isinstance(line, dict) or not isinstance(line.get("text"), str):
+                continue
+            text = line["text"].strip()
+            for match in re.finditer(r"[。！？；]", text):
+                cut = match.end()
+                if cut < len(text) and text[cut] not in "”’」』":
+                    choices.append((min(cut, len(text) - cut), i, cut))
+        if not choices:
+            break
+        _, i, cut = max(choices)
+        line = lines[i]
+        text = line["text"].strip()
+        lines[i:i + 1] = [{**line, "text": part} for part in (text[:cut], text[cut:])]
+    return lines
 
 
 def validate_draft(draft: dict, candidates: list[Candidate]) -> dict:
@@ -315,6 +348,8 @@ def validate_draft(draft: dict, candidates: list[Candidate]) -> dict:
         raise RuntimeError("模型输出缺少 title 或 summary")
     if not isinstance(topics_raw, list) or len(topics_raw) != 6:
         raise RuntimeError("模型输出的 topics 必须恰好为 6 条")
+    if isinstance(transcript_raw, list) and 2 <= len(transcript_raw) < 16:
+        transcript_raw = split_long_turns(transcript_raw)
     if not isinstance(transcript_raw, list) or not 16 <= len(transcript_raw) <= 44:
         raise RuntimeError("模型输出的 transcript 应为 16 到 44 句")
 
@@ -324,7 +359,7 @@ def validate_draft(draft: dict, candidates: list[Candidate]) -> dict:
         if not isinstance(topic, dict):
             raise RuntimeError("topics 中存在非对象条目")
         index = topic.get("sourceIndex")
-        if not isinstance(index, int) or not 0 <= index < len(candidates):
+        if type(index) is not int or not 0 <= index < len(candidates):
             raise RuntimeError(f"无效的 sourceIndex：{index!r}")
         if index in used_indexes:
             raise RuntimeError(f"sourceIndex 重复：{index}")
@@ -374,7 +409,7 @@ async def synthesize_line_edge(text: str, speaker: str, output: Path) -> None:
     for attempt in range(3):
         try:
             communicate = edge_tts.Communicate(text, voice)
-            await communicate.save(str(output))
+            await asyncio.wait_for(communicate.save(str(output)), timeout=45)
             if output.exists() and output.stat().st_size > 0:
                 return
             raise RuntimeError("TTS 输出为空")
@@ -391,7 +426,7 @@ async def synthesize_transcript(transcript: list[dict], workdir: Path) -> list[P
     female_wav = REF_VOICES_DIR / "female_ref.wav"
     female_txt = REF_VOICES_DIR / "female_ref.txt"
 
-    if male_wav.exists() and male_txt.exists() and female_wav.exists() and female_txt.exists():
+    if os.getenv("TTS_ENGINE", "f5").strip().lower() != "edge" and male_wav.exists() and male_txt.exists() and female_wav.exists() and female_txt.exists():
         try:
             from f5_tts.api import F5TTS
 
@@ -538,9 +573,9 @@ def publish_audio(audio_path: Path, date: str) -> str:
 
 
 def save_episode(episode: dict, episodes: list[dict]) -> None:
-    remaining = [item for item in episodes if item.get("date") != episode["date"]]
+    remaining = [item for item in episodes if episode_date(item) != episode["date"]]
     updated = sorted(
-        [episode, *remaining], key=lambda item: item.get("date", ""), reverse=True
+        [episode, *remaining], key=episode_date, reverse=True
     )
     EPISODES_PATH.parent.mkdir(parents=True, exist_ok=True)
     with tempfile.NamedTemporaryFile(
@@ -550,6 +585,34 @@ def save_episode(episode: dict, episodes: list[dict]) -> None:
         handle.write("\n")
         temp_path = Path(handle.name)
     temp_path.replace(EPISODES_PATH)
+
+
+def update_feed(episode: dict) -> None:
+    feed = SITE_DIR / "feed.xml"
+    tree = ET.parse(feed)
+    channel = tree.find("channel")
+    if channel is None:
+        raise RuntimeError("RSS 缺少 channel")
+    itunes = "http://www.itunes.com/dtds/podcast-1.0.dtd"
+    ET.register_namespace("itunes", itunes)
+    guid = "morning-signal-" + episode["id"]
+    for old in channel.findall("item"):
+        if old.findtext("guid") == guid:
+            channel.remove(old)
+    item = ET.Element("item")
+    ET.SubElement(item, "title").text = episode["ep"] + " | " + episode["title"]
+    ET.SubElement(item, "guid", isPermaLink="false").text = guid
+    ET.SubElement(item, "pubDate").text = format_datetime(datetime.fromisoformat(episode["publishAt"]))
+    ET.SubElement(item, "description").text = episode["summary"]
+    ET.SubElement(item, "enclosure", url=urljoin(channel.findtext("link"), episode["audioUrl"]),
+                  length=str(episode["audioBytes"]), type="audio/mpeg")
+    minutes, seconds = divmod(round(episode["durationSec"]), 60)
+    ET.SubElement(item, f"{{{itunes}}}duration").text = f"{minutes:02}:{seconds:02}"
+    ET.SubElement(item, f"{{{itunes}}}episode").text = str(int(episode["ep"].split()[-1]))
+    first = channel.find("item")
+    channel.insert(list(channel).index(first) if first is not None else len(channel), item)
+    ET.indent(tree)
+    tree.write(feed, encoding="utf-8", xml_declaration=True)
 
 
 def fixture_draft(candidates: list[Candidate]) -> dict:
@@ -587,6 +650,12 @@ def self_test() -> None:
     draft = validate_draft(fixture_draft(candidates), candidates)
     assert len(draft["topics"]) == 6
     assert {line["speaker"] for line in draft["transcript"]} == SPEAKERS
+    grouped = [{"speaker": line["speaker"], "text": line["text"] * 2}
+               for line in fixture_draft(candidates)["transcript"][:12]]
+    split = split_long_turns(grouped)
+    assert len(split) == 16
+    assert "".join(l["text"] for l in grouped) == "".join(l["text"] for l in split)
+    assert episode_date({"id": "2026-12-15"}) == "2026-12-15"
     print("自检通过：RSS 解析、话题校验、双人文字稿校验均正常。")
 
 
@@ -610,7 +679,8 @@ def main() -> int:
     date = args.date or datetime.now(TIMEZONE).date().isoformat()
     datetime.fromisoformat(date)  # validate early
     episodes = load_episodes()
-    if any(item.get("date") == date for item in episodes) and not args.force:
+    existing = next((item for item in episodes if episode_date(item) == date), None)
+    if existing and existing.get("audioUrl") and not args.force:
         print(f"{date} 这一期已经存在，跳过生成。")
         return 0
 
@@ -641,7 +711,8 @@ def main() -> int:
         return 0
 
     recent = recent_topics(episodes, 3)
-    candidates = dedupe_candidates(fetch_candidates(), recent)
+    used = {topic.get("sourceUrl") for ep in episodes[:3] for topic in ep.get("topics", [])}
+    candidates = dedupe_candidates([c for c in fetch_candidates() if c.url not in used], recent)
     print(f"抓取并去重后得到 {len(candidates)} 条候选新闻。")
     last_error = None
     for attempt in range(1, 4):
@@ -663,6 +734,10 @@ def main() -> int:
         parts = asyncio.run(synthesize_transcript(draft["transcript"], workdir))
         merged = workdir / f"{date}.mp3"
         durations = concat_audio(parts, merged, workdir)
+        audio_size = merged.stat().st_size
+        duration = audio_duration(merged)
+        if not audio_size or min(durations) <= 0 or abs(sum(durations) - duration) > 2:
+            raise RuntimeError("音频与文字稿时长不符")
         audio_url = publish_audio(merged, date)
 
     transcript = []
@@ -674,10 +749,13 @@ def main() -> int:
     dt_obj = datetime.fromisoformat(date)
     wd = "一二三四五六日"[dt_obj.weekday()]
     next_num = len(episodes) + 1
+    number = (existing or {}).get("ep") or f"EP {next_num:02d}"
     episode = {
         "id": date,
         "date": date,
-        "ep": f"EP {next_num:02d}",
+        "ep": number,
+        "publishAt": f"{date}T08:00:00+08:00",
+        "audioBytes": audio_size,
         "dateText": f"{dt_obj.year} 年 {dt_obj.month} 月 {dt_obj.day} 日 · 星期{wd}",
         "shortDate": f"{dt_obj.month:02d}.{dt_obj.day:02d}",
         "title": draft["title"],
@@ -688,8 +766,9 @@ def main() -> int:
         "durationSec": round(start, 1),
         "createdAt": datetime.now(TIMEZONE).isoformat(),
     }
+    update_feed(episode)
     save_episode(episode, episodes)
-    print(f"已发布 {date}《{episode['title']}》，时长 {episode['durationSec']} 秒。")
+    print(f"已生成 {date}《{episode['title']}》，时长 {episode['durationSec']} 秒。")
     return 0
 
 
