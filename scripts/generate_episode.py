@@ -241,7 +241,7 @@ def call_gemini(candidates: list[Candidate], recent: list[str], date: str) -> di
 
 要求：
 - topics 恰好 6 条，sourceIndex 不得重复，且只能引用候选新闻；
-- transcript 16 到 24 句，总字数约 1000 到 1600 字，预计朗读 3.5 到 4.5 分钟；
+- transcript 20 到 28 句，总字数约 1000 到 1600 字，预计朗读 3.5 到 4.5 分钟；
 - speaker 只能是 male 或 female，两人交替自然对谈，克制冷静、去新闻腔；
 - 开头由陈默开场（“这里是晨间信号，我是陈默。”），林清随后接话（“我是林清。”）；结尾两人道别；
 - 每条话题都要讲清发生了什么、为什么重要、与普通人有什么关系；
@@ -315,8 +315,8 @@ def validate_draft(draft: dict, candidates: list[Candidate]) -> dict:
         raise RuntimeError("模型输出缺少 title 或 summary")
     if not isinstance(topics_raw, list) or len(topics_raw) != 6:
         raise RuntimeError("模型输出的 topics 必须恰好为 6 条")
-    if not isinstance(transcript_raw, list) or not 18 <= len(transcript_raw) <= 44:
-        raise RuntimeError("模型输出的 transcript 应为 18 到 44 句")
+    if not isinstance(transcript_raw, list) or not 16 <= len(transcript_raw) <= 44:
+        raise RuntimeError("模型输出的 transcript 应为 16 到 44 句")
 
     topics: list[dict] = []
     used_indexes: set[int] = set()
