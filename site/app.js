@@ -13,7 +13,7 @@ const speeds=[1,1.25,1.5,2];
 
 const esc=v=>String(v??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&#039;');
 const fmt=s=>{const t=Math.max(0,Math.floor(Number(s)||0));return `${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`};
-const speakerName=s=>s==='feiyu'?'飞雨':'小月';
+const speakerName=s=>(s==='male'||s==='feiyu')?'陈默':'林清';
 const epNo=ep=>String(episodes.length-episodes.indexOf(ep)).padStart(2,'0');
 
 function playEpisode(ep,start=0){
