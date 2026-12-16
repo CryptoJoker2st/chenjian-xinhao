@@ -643,7 +643,16 @@ def main() -> int:
     recent = recent_topics(episodes, 3)
     candidates = dedupe_candidates(fetch_candidates(), recent)
     print(f"抓取并去重后得到 {len(candidates)} 条候选新闻。")
-    draft = validate_draft(call_gemini(candidates, recent, date), candidates)
+    last_error = None
+    for attempt in range(1, 4):
+        try:
+            draft = validate_draft(call_gemini(candidates, recent, date), candidates)
+            break
+        except RuntimeError as error:
+            last_error = error
+            print(f"第 {attempt} 次写稿校验失败：{error}")
+    else:
+        raise RuntimeError(f"写稿连续 3 次校验失败：{last_error}")
     print(f"文字稿已生成：《{draft['title']}》")
     if args.dry_run:
         print(json.dumps(draft, ensure_ascii=False, indent=2))
