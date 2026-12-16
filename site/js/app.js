@@ -495,7 +495,8 @@
     $("heroPlayBtn").addEventListener("click", (e) => {
       spawnPixelSparks(e.clientX, e.clientY);
       showStickyPlayer();
-      if (currentEp.id !== episodes[0].id) {
+      if (!episodes.length) return;
+      if (!currentEp || currentEp.id !== episodes[0].id) {
         renderEpisode(episodes[0], { pushUrl: true, autoPlay: true, startAt: 0 });
       } else {
         engine.toggle();
@@ -723,6 +724,53 @@
     });
   }
 
+  // The static bundle is staged ahead of time. Only show released episodes.
+  function released(list, now = Date.now()) {
+    return list.filter(ep => !ep.publishAt || Date.parse(ep.publishAt) <= now);
+  }
+
+  async function fetchEpisodes() {
+    const response = await fetch("./data/episodes.json?v=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("Episode list HTTP " + response.status);
+    return normalizeEpisodes(await response.json());
+  }
+
+  function watchRelease(staged) {
+    let timer;
+    let checking = false;
+    async function check() {
+      if (checking) return;
+      clearTimeout(timer);
+      checking = true;
+      const now = Date.now();
+      // 08:00 UTC+8 is midnight UTC. Check again if a deployment is late.
+      const day = new Date(now).toISOString().slice(0, 10);
+      const next = Date.parse(day + "T00:00:00Z") + 86400000;
+      try {
+        if (!staged.length || staged[0].id < day) staged = await fetchEpisodes();
+      } catch (error) {
+        console.warn(error);
+      } finally {
+        checking = false;
+      }
+      const visible = released(staged);
+      if (visible.length && (!episodes.length || visible[0].id > episodes[0].id)) {
+        episodes = visible;
+        const pinned = new URLSearchParams(window.location.search).has("ep");
+        if (!currentEp || (!pinned && !engine.isPlaying && !engine.currentTime)) {
+          renderEpisode(resolveEpisodeFromUrl());
+        }
+        renderArchive();
+      }
+      const pending = !episodes.length || episodes[0].id < day;
+      timer = setTimeout(check, pending ? 60000 : Math.max(0, next - Date.now()));
+    }
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) check();
+    });
+    check();
+  }
+
   async function init() {
     syncThemeIcons();
     scrambleEyebrow();
@@ -736,17 +784,13 @@
       }
     } catch (_) {}
 
-    if (!episodes.length) {
-      try {
-        const res = await fetch("./data/episodes.json", { cache: "no-cache" });
-        if (res.ok) {
-          episodes = normalizeEpisodes(await res.json());
-        }
-      } catch (_) {}
-    } else {
-      episodes = normalizeEpisodes(episodes);
+    let staged = [];
+    try {
+      staged = episodes.length ? normalizeEpisodes(episodes) : await fetchEpisodes();
+    } catch (error) {
+      console.warn(error);
     }
-
+    episodes = released(staged);
     currentEp = resolveEpisodeFromUrl();
     renderArchive();
     bindEvents();
@@ -754,6 +798,7 @@
       renderEpisode(currentEp, { pushUrl: false, autoPlay: false, startAt: 0 });
     }
     applyLanguage(currentLang);
+    watchRelease(staged);
   }
 
   if (document.readyState === "loading") {
