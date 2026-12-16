@@ -3,18 +3,18 @@
 这是一个可以独立运行的播客项目：
 
 ```text
-GitHub Actions 每天 08:47（Asia/Taipei）启动
+GitHub Actions 每天 04:17（UTC+8）开始准备
   → 抓取 RSS 新闻
   → 对照最近 3 期话题去重
-  → Gemini 选 6 条并写飞雨 / 小月双人稿
-  → edge-tts 双人合成
+  → Gemini 选 6 条并写陈默 / 林清双人稿
+  → F5-TTS 使用两位主持人的原参考声线，分四组并行合成
   → ffmpeg 拼接 MP3 并生成时间戳
   → 上传 Cloudflare R2（可选）或保存到 site/audio/
-  → 更新 site/data/episodes.json 并提交回仓库
+  → 更新 site/data/episodes.json 和 site/feed.xml，校验通过后提交
   → 同一个工作流把 site/ 部署到 GitHub Pages
 ```
 
-Antigravity 在这套方案里负责开发和维护代码；真正每天准时运行的是 GitHub Actions，所以你的电脑关机也不会影响更新。
+首页依据 `publishAt` 在北京时间 08:00 切换。GitHub Actions 在云端运行，电脑关机不影响更新。音频、节目数据和 RSS 会提前部署，部分订阅客户端可能在标注的发布时间前显示新一期。
 
 ## 一次性部署
 
@@ -40,8 +40,6 @@ GEMINI_API_KEY=你的 Gemini API Key
 
 ```text
 GEMINI_MODEL=gemini-3.5-flash-lite
-FEIYU_VOICE=zh-CN-YunxiNeural
-XIAOYUE_VOICE=zh-CN-XiaoxiaoNeural
 NEWS_FEEDS=名称|RSS地址;名称|RSS地址
 ```
 
@@ -89,14 +87,16 @@ R2_PUBLIC_BASE_URL=https://你的公开域名
 
 `Actions → Daily podcast → Run workflow`
 
-成功后应看到：
+勾选「仅试音陈默和林清」可合成四句短对白。在该次运行的 Artifacts 中下载 `voice-preview`，保留三天。试音不会提交节目或部署网站。
+
+正常发布请保持两个选项均未勾选。当天已发布且校验通过时会跳过。生成新一期成功后应看到：
 
 - 仓库新增一条 `Add daily episode YYYY-MM-DD` 提交；
 - `site/data/episodes.json` 出现今天这一期；
 - GitHub Pages 自动部署；
 - 网站能播放音频，文字稿时间戳可点击跳转。
 
-之后每天 Asia/Taipei 08:47 会自动运行。GitHub 的定时任务在高负载时可能延迟几分钟。
+北京时间 04:17 首次运行，05:17、06:17、07:17 和 07:47 检查并按需补跑。08:07、08:37 及当天晚些时候继续检查，最后一次计划在 23:23。GitHub 调度可能延迟。合成失败时只重试原声，必要时延后发布。
 
 ## 本地运行
 
@@ -147,12 +147,13 @@ python scripts/generate_episode.py --fixture --force
       }
     ],
     "transcript": [
-      {"speaker": "xiaoyue", "text": "早上好，我是小月。", "startSec": 0.0},
-      {"speaker": "feiyu", "text": "我是飞雨。", "startSec": 3.2}
+      {"speaker": "male", "text": "这里是晨间信号，我是陈默。", "startSec": 0.0},
+      {"speaker": "female", "text": "我是林清。", "startSec": 3.2}
     ],
     "audioUrl": "audio/2026-12-16.mp3",
     "durationSec": 257.6,
-    "createdAt": "2026-12-16T08:47:00+08:00"
+    "publishAt": "2026-12-16T08:00:00+08:00",
+    "createdAt": "2026-12-16T05:12:00+08:00"
   }
 ]
 ```
@@ -175,37 +176,15 @@ python scripts/generate_episode.py --fixture --force
 名称|https://example.com/rss.xml;另一个名称|https://example.org/feed
 ```
 
-### 想换声音
+### 合成失败时怎样排查
 
-修改仓库 Variables：
-
-```text
-FEIYU_VOICE=zh-CN-YunxiNeural
-XIAOYUE_VOICE=zh-CN-XiaoxiaoNeural
-```
-
-也可以把 `scripts/generate_episode.py` 中的 TTS 部分替换成 Fish Audio 或其他语音 API；节目数据结构不用改。
+检查 `prepare` 和四个 `clone` 任务。各组共享同一份稿件，每段失败会按相同声线再试一次。全部成功后 `publish` 才会按原序拼接。缺少参考录音、对应文本或任一音频片段时都不会自动切换到普通配音。若仓库已有完整的新一期，线上检查未通过时会重新部署。
 
 ### 想改更新时间
 
-编辑 `.github/workflows/daily.yml` 中的 cron。例如每天 07:30：
-
-```yaml
-- cron: '30 7 * * *'
-  timezone: 'Asia/Taipei'
-```
+`.github/workflows/daily.yml` 的 UTC cron 控制准备和补跑时间。调整首页发布时间时还需同步核对 `scripts/generate_episode.py` 的 `publishAt`、RSS 和 `site/js/app.js` 的 `watchRelease`。
 
 ## 用 Antigravity 维护
 
 把项目文件夹在 Antigravity 中打开后，可以直接让它修改页面、新闻源、提示词或声音。每日运行仍由 GitHub Actions 负责。
 
-如果使用 Google AI Pro / Ultra 的 Remote Agents，也可以让 Antigravity 每天运行：
-
-```text
-/automation 每天08:47（Asia/Taipei）运行 python scripts/generate_episode.py；
-成功后提交并推送 site/data/episodes.json 和 site/audio；
-如果今天这一期已经存在，不要重复生成；
-失败时保留日志，不要发布不完整内容。
-```
-
-本地 Antigravity 自动化要求电脑保持开机；免费方案建议继续使用 GitHub Actions。
