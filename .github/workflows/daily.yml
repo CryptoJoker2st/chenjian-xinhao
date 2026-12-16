@@ -2,8 +2,11 @@ name: Daily podcast
 
 on:
   schedule:
-    # UTC 23:15 = 北京时间 07:15（使用标准 UTC cron 确保 GitHub Actions 准时触发）
-    - cron: '15 23 * * *'
+    # UTC+8: stage the episode before 08:00, then recover missed runs.
+    - cron: '17,47 22 * * *'
+    - cron: '17,43 23 * * *'
+    - cron: '07,37 0 * * *'
+    - cron: '23 1 * * *'
   workflow_dispatch:
     inputs:
       force:
@@ -18,19 +21,21 @@ permissions:
   id-token: write
 
 concurrency:
-  group: daily-podcast
+  group: pages
   cancel-in-progress: false
 
 jobs:
   generate:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 22
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Checkout
         uses: actions/checkout@v6
+        with:
+          ref: main
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -38,22 +43,38 @@ jobs:
           python-version: '3.12'
           cache: pip
 
-      - name: Install ffmpeg
+      - name: Validate pipeline and check today's live release
+        id: preflight
+        env:
+          FORCE: ${{ inputs.force }}
         run: |
-          sudo apt-get update
-          sudo apt-get install -y ffmpeg
+          day=$(TZ=Asia/Taipei date +%F)
+          echo "DAY=$day" >> "$GITHUB_ENV"
+          python scripts/generate_episode.py --self-test
+          node --check site/js/app.js
+          if [[ "$FORCE" != true ]] && python scripts/verify_episode.py "$day" --url https://cryptojoker2st.github.io/chenjian-xinhao/; then
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          elif [[ "$FORCE" == true ]] || ! python scripts/verify_episode.py "$day"; then
+            echo "generate=true" >> "$GITHUB_OUTPUT"
+          fi
 
-      - name: Cache F5-TTS model weights
-        uses: actions/cache@v4
-        with:
-          path: ~/.cache/huggingface
-          key: f5tts-v1-base-cache
-
-      - name: Install Python dependencies
-        run: pip install -r requirements.txt
+      - name: Install daily CPU dependencies
+        if: steps.preflight.outputs.generate == 'true'
+        run: |
+          if ! command -v ffmpeg; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          grep -E '^(edge-tts|mutagen|boto3)' requirements.txt > "$RUNNER_TEMP/daily.txt"
+          python -m pip install -r "$RUNNER_TEMP/daily.txt"
 
       - name: Generate today's episode
+        if: steps.preflight.outputs.generate == 'true'
+        timeout-minutes: 12
         env:
+          TTS_ENGINE: edge
+          MALE_EDGE_VOICE: ${{ vars.MALE_EDGE_VOICE }}
+          FEMALE_EDGE_VOICE: ${{ vars.FEMALE_EDGE_VOICE }}
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
           NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
@@ -63,29 +84,35 @@ jobs:
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: |
-          if [ "${{ inputs.force }}" = "true" ]; then
-            python scripts/generate_episode.py --force
-          else
-            python scripts/generate_episode.py
-          fi
+          args=(--date "$DAY")
+          if [[ "${{ inputs.force }}" == true ]]; then args+=(--force); fi
+          python -u scripts/generate_episode.py "${args[@]}"
 
-      - name: Commit episode data
+      - name: Verify and commit complete episode
+        if: steps.preflight.outputs.ready != 'true'
         run: |
+          python scripts/verify_episode.py "$DAY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data/episodes.json site/audio site/feed.xml
           if git diff --cached --quiet; then
             echo "没有新节目需要提交。"
           else
-            git commit -m "Add daily episode $(TZ=Asia/Taipei date +%F)"
+            git commit -m "Add daily episode ${DAY}"
             git push
           fi
 
       - name: Upload GitHub Pages artifact
+        if: steps.preflight.outputs.ready != 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
       - name: Deploy to GitHub Pages
+        if: steps.preflight.outputs.ready != 'true'
         id: deployment
         uses: actions/deploy-pages@v4
+
+      - name: Check public audio, timestamps and RSS
+        if: steps.preflight.outputs.ready != 'true'
+        run: python scripts/verify_episode.py "$DAY" --url https://cryptojoker2st.github.io/chenjian-xinhao/ --attempts 12
