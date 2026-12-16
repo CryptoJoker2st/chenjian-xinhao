@@ -2,9 +2,8 @@ name: Daily podcast
 
 on:
   schedule:
-    # 每天 Asia/Shanghai 07:15 自动启动（预留合成与部署时间，确保 08:00 前上线）
-    - cron: '15 7 * * *'
-      timezone: 'Asia/Shanghai'
+    # UTC 23:15 = 北京时间 07:15（使用标准 UTC cron 确保 GitHub Actions 准时触发）
+    - cron: '15 23 * * *'
   workflow_dispatch:
     inputs:
       force:
