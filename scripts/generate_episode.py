@@ -2,7 +2,7 @@
 """Generate one daily episode of 《晨间信号》.
 
 Pipeline:
-  RSS candidates -> Gemini selection/script -> edge-tts -> ffmpeg concat
+  RSS candidates -> Gemini selection/script -> F5-TTS -> ffmpeg concat
   -> optional Cloudflare R2 upload -> atomic episodes.json update
 
 The script is intentionally deterministic around the model call: it validates
@@ -420,27 +420,39 @@ async def synthesize_line_edge(text: str, speaker: str, output: Path) -> None:
     raise RuntimeError(f"TTS 合成失败：{last_error}")
 
 
-async def synthesize_transcript(transcript: list[dict], workdir: Path) -> list[Path]:
-    male_wav = REF_VOICES_DIR / "male_ref.wav"
-    male_txt = REF_VOICES_DIR / "male_ref.txt"
-    female_wav = REF_VOICES_DIR / "female_ref.wav"
-    female_txt = REF_VOICES_DIR / "female_ref.txt"
+def split_work(transcript: list[dict], count: int) -> list[list[int]]:
+    """Balance the reference overhead and text length; keep original line numbers."""
+    groups = [[] for _ in range(count)]
+    costs = [0] * count
+    for i in sorted(range(len(transcript)), key=lambda i: -len(transcript[i]["text"])):
+        slot = min(range(count), key=costs.__getitem__)
+        groups[slot].append(i)
+        costs[slot] += 25 + len(transcript[i]["text"])
+    return [sorted(group) for group in groups]
 
-    if os.getenv("TTS_ENGINE", "f5").strip().lower() != "edge" and male_wav.exists() and male_txt.exists() and female_wav.exists() and female_txt.exists():
-        try:
-            from f5_tts.api import F5TTS
 
-            print("正在加载本地开源 F5-TTS 模型，使用已保存的陈默/林清参考干声进行 1:1 复刻合成...")
-            tts = F5TTS(model="F5TTS_v1_Base")
-            refs = {
-                "male": (str(male_wav), male_txt.read_text(encoding="utf-8").strip()),
-                "female": (str(female_wav), female_txt.read_text(encoding="utf-8").strip()),
-            }
-            parts: list[Path] = []
-            for index, line in enumerate(transcript):
-                ref_file, ref_text = refs[line["speaker"]]
-                out_wav = workdir / f"line-{index:03d}.wav"
-                print(f"  [{index + 1}/{len(transcript)}] F5-TTS {line['speaker']}: {line['text']}")
+def clone_lines(transcript: list[dict], indices, workdir: Path) -> list[Path]:
+    # Never replace either reference with a different speaker on failure.
+    refs = {}
+    for speaker in SPEAKERS:
+        wav = REF_VOICES_DIR / f"{speaker}_ref.wav"
+        text = (REF_VOICES_DIR / f"{speaker}_ref.txt").read_text(encoding="utf-8").strip()
+        if not text or not wav.stat().st_size:
+            raise RuntimeError(f"缺少原声参考：{speaker}")
+        refs[speaker] = (str(wav), text)
+
+    from f5_tts.api import F5TTS
+
+    tts = F5TTS(model="F5TTS_v1_Base")
+    parts = []
+    for index in indices:
+        line = transcript[index]
+        ref_file, ref_text = refs[line["speaker"]]
+        out_wav = workdir / f"line-{index:03d}.wav"
+        print(f"[{index + 1}/{len(transcript)}] F5-TTS {line['speaker']}")
+        for attempt in range(2):
+            try:
+                out_wav.unlink(missing_ok=True)
                 tts.infer(
                     ref_file=ref_file,
                     ref_text=ref_text,
@@ -450,10 +462,20 @@ async def synthesize_transcript(transcript: list[dict], workdir: Path) -> list[P
                     speed=0.96,
                     remove_silence=False,
                 )
-                parts.append(out_wav)
-            return parts
-        except Exception as exc:
-            print(f"[WARN] F5-TTS 复刻失败，降级使用 edge-tts：{exc}", file=sys.stderr)
+                if audio_duration(out_wav) < 0.1:
+                    raise RuntimeError("原声片段过短")
+                break
+            except Exception:
+                if attempt:
+                    raise
+                print("片段合成失败，使用同一参考声线重试。", file=sys.stderr)
+        parts.append(out_wav)
+    return parts
+
+
+async def synthesize_transcript(transcript: list[dict], workdir: Path) -> list[Path]:
+    if os.getenv("TTS_ENGINE", "f5").strip().lower() != "edge":
+        return clone_lines(transcript, range(len(transcript)), workdir)
 
     semaphore = asyncio.Semaphore(4)
 
@@ -656,17 +678,51 @@ def self_test() -> None:
     assert len(split) == 16
     assert "".join(l["text"] for l in grouped) == "".join(l["text"] for l in split)
     assert episode_date({"id": "2026-12-15"}) == "2026-12-15"
+    groups = split_work(draft["transcript"], 4)
+    assert all(groups) and sorted(sum(groups, [])) == list(range(len(draft["transcript"])))
     print("自检通过：RSS 解析、话题校验、双人文字稿校验均正常。")
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="生成《晨间信号》每日一期")
+    parser.add_argument("--stage", choices=["prepare", "clone", "merge"])
+    parser.add_argument("--workdir", type=Path, help="同一次任务的稿件和音频目录")
+    parser.add_argument("--shard", type=int, choices=range(4))
+    parser.add_argument("--preview", action="store_true", help="仅测试双人原声，不写入节目库")
     parser.add_argument("--date", help="节目日期 YYYY-MM-DD，默认 Asia/Taipei 今天")
     parser.add_argument("--force", action="store_true", help="当天已有节目时仍重新生成")
     parser.add_argument("--dry-run", action="store_true", help="只抓新闻并生成文字稿，不合成/发布")
     parser.add_argument("--fixture", action="store_true", help="写入一期示例数据，不调用外部服务")
     parser.add_argument("--self-test", action="store_true", help="运行离线自检")
     return parser.parse_args()
+
+
+def make_draft(episodes: list[dict], date: str) -> dict:
+    recent = recent_topics(episodes, 3)
+    used = {topic.get("sourceUrl") for ep in episodes[:3] for topic in ep.get("topics", [])}
+    candidates = dedupe_candidates([c for c in fetch_candidates() if c.url not in used], recent)
+    print(f"抓取并去重后得到 {len(candidates)} 条候选新闻。")
+    last_error = None
+    for attempt in range(1, 4):
+        try:
+            draft = validate_draft(call_gemini(candidates, recent, date), candidates)
+            break
+        except RuntimeError as error:
+            last_error = error
+            print(f"第 {attempt} 次写稿校验失败：{error}")
+    else:
+        raise RuntimeError(f"写稿连续 3 次校验失败：{last_error}")
+    print(f"文字稿已生成：《{draft['title']}》")
+    return draft
+
+
+def preview_draft() -> dict:
+    return {"transcript": [
+        {"speaker": "male", "text": "这里是晨间信号，我是陈默。"},
+        {"speaker": "female", "text": "早上好，我是林清。"},
+        {"speaker": "male", "text": "每天早上八点，我们一起听听今天的新消息。"},
+        {"speaker": "female", "text": "明天早上，我们不见不散。"},
+    ]}
 
 
 def main() -> int:
@@ -680,7 +736,9 @@ def main() -> int:
     datetime.fromisoformat(date)  # validate early
     episodes = load_episodes()
     existing = next((item for item in episodes if episode_date(item) == date), None)
-    if existing and existing.get("audioUrl") and not args.force:
+    if args.preview and not args.stage:
+        raise ValueError("试音必须指定 --stage")
+    if existing and existing.get("audioUrl") and not args.force and not args.preview:
         print(f"{date} 这一期已经存在，跳过生成。")
         return 0
 
@@ -710,21 +768,42 @@ def main() -> int:
         print(f"已写入 {date} 示例一期。")
         return 0
 
-    recent = recent_topics(episodes, 3)
-    used = {topic.get("sourceUrl") for ep in episodes[:3] for topic in ep.get("topics", [])}
-    candidates = dedupe_candidates([c for c in fetch_candidates() if c.url not in used], recent)
-    print(f"抓取并去重后得到 {len(candidates)} 条候选新闻。")
-    last_error = None
-    for attempt in range(1, 4):
-        try:
-            draft = validate_draft(call_gemini(candidates, recent, date), candidates)
-            break
-        except RuntimeError as error:
-            last_error = error
-            print(f"第 {attempt} 次写稿校验失败：{error}")
-    else:
-        raise RuntimeError(f"写稿连续 3 次校验失败：{last_error}")
-    print(f"文字稿已生成：《{draft['title']}》")
+    if args.stage:
+        if args.workdir is None:
+            raise ValueError("--stage 需要 --workdir")
+        workdir = args.workdir
+        workdir.mkdir(parents=True, exist_ok=True)
+        manifest = workdir / "draft.json"
+        if args.stage == "prepare":
+            draft = preview_draft() if args.preview else make_draft(episodes, date)
+            manifest.write_text(json.dumps({"date": date, "preview": args.preview, "draft": draft},
+                                           ensure_ascii=False), encoding="utf-8")
+            return 0
+
+        data = json.loads(manifest.read_text(encoding="utf-8"))
+        if data["date"] != date or data["preview"] != args.preview:
+            raise ValueError("合成日期或试音模式不一致")
+        draft = data["draft"]
+        lines = draft["transcript"]
+        if args.stage == "clone":
+            if args.shard is None:
+                raise ValueError("缺少分组编号")
+            clone_lines(lines, split_work(lines, 4)[args.shard], workdir)
+            return 0
+
+        parts = [workdir / f"line-{i:03d}.wav" for i in range(len(lines))]
+        if sorted(workdir.glob("line-*.wav")) != parts:
+            raise RuntimeError("原声片段不完整，停止发布")
+        if args.preview:
+            target = workdir / "preview.mp3"
+            durations = concat_audio(parts, target, workdir)
+            if min(durations) < 0.1 or abs(audio_duration(target) - sum(durations)) > 1:
+                raise RuntimeError("双人试音拼接失败")
+            print(f"F5 双人原声试音通过：{len(parts)} 段，共 {sum(durations):.1f} 秒。未发布。")
+            return 0
+        return finish_episode(date, episodes, existing, draft, parts, workdir, "f5")
+
+    draft = make_draft(episodes, date)
     if args.dry_run:
         print(json.dumps(draft, ensure_ascii=False, indent=2))
         return 0
@@ -732,13 +811,18 @@ def main() -> int:
     with tempfile.TemporaryDirectory(prefix="chenjian-xinhao-") as temp:
         workdir = Path(temp)
         parts = asyncio.run(synthesize_transcript(draft["transcript"], workdir))
-        merged = workdir / f"{date}.mp3"
-        durations = concat_audio(parts, merged, workdir)
-        audio_size = merged.stat().st_size
-        duration = audio_duration(merged)
-        if not audio_size or min(durations) <= 0 or abs(sum(durations) - duration) > 2:
-            raise RuntimeError("音频与文字稿时长不符")
-        audio_url = publish_audio(merged, date)
+        engine = "edge" if parts[0].suffix == ".mp3" else "f5"
+        return finish_episode(date, episodes, existing, draft, parts, workdir, engine)
+
+
+def finish_episode(date, episodes, existing, draft, parts, workdir, engine) -> int:
+    merged = workdir / f"{date}.mp3"
+    durations = concat_audio(parts, merged, workdir)
+    audio_size = merged.stat().st_size
+    duration = audio_duration(merged)
+    if not audio_size or min(durations) <= 0 or abs(sum(durations) - duration) > 2:
+        raise RuntimeError("音频与文字稿时长不符")
+    audio_url = publish_audio(merged, date)
 
     transcript = []
     start = 0.0
@@ -756,6 +840,7 @@ def main() -> int:
         "ep": number,
         "publishAt": f"{date}T08:00:00+08:00",
         "audioBytes": audio_size,
+        "ttsEngine": engine,
         "dateText": f"{dt_obj.year} 年 {dt_obj.month} 月 {dt_obj.day} 日 · 星期{wd}",
         "shortDate": f"{dt_obj.month:02d}.{dt_obj.day:02d}",
         "title": draft["title"],
