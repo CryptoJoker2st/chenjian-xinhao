@@ -256,22 +256,45 @@ def call_gemini(candidates: list[Candidate], recent: list[str], date: str) -> di
             "responseMimeType": "application/json",
         },
     }
-    url = (
-        "https://generativelanguage.googleapis.com/v1beta/models/"
-        f"{model}:generateContent"
-    )
-    request = urllib.request.Request(
-        url,
-        data=json.dumps(payload).encode("utf-8"),
-        headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
-        method="POST",
-    )
-    try:
-        with urllib.request.urlopen(request, timeout=180) as response:
-            result = json.loads(response.read().decode("utf-8"))
-    except urllib.error.HTTPError as exc:
-        detail = exc.read().decode("utf-8", errors="replace")[:1000]
-        raise RuntimeError(f"Gemini API 调用失败（HTTP {exc.code}）：{detail}") from exc
+    models_to_try: list[str] = []
+    for m in [model, "gemini-4-hydrogen", "gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]:
+        if m and m not in models_to_try:
+            models_to_try.append(m)
+
+    import time
+    last_exc: Exception | None = None
+    result = None
+    for candidate_model in models_to_try:
+        url = (
+            "https://generativelanguage.googleapis.com/v1beta/models/"
+            f"{candidate_model}:generateContent"
+        )
+        for attempt in range(2):
+            request = urllib.request.Request(
+                url,
+                data=json.dumps(payload).encode("utf-8"),
+                headers={"Content-Type": "application/json", "x-goog-api-key": api_key},
+                method="POST",
+            )
+            try:
+                with urllib.request.urlopen(request, timeout=180) as response:
+                    result = json.loads(response.read().decode("utf-8"))
+                break
+            except urllib.error.HTTPError as exc:
+                detail = exc.read().decode("utf-8", errors="replace")[:1000]
+                last_exc = RuntimeError(f"Gemini API ({candidate_model}) 调用失败（HTTP {exc.code}）：{detail}")
+                if exc.code in {429, 500, 502, 503, 504}:
+                    print(f"[WARN] {candidate_model} HTTP {exc.code}, retrying/falling back...", file=sys.stderr)
+                    time.sleep(4)
+                    continue
+                raise last_exc from exc
+            except Exception as exc:
+                last_exc = RuntimeError(f"Gemini API ({candidate_model}) 网络异常：{exc}")
+                time.sleep(4)
+        if result is not None:
+            break
+    if result is None:
+        raise last_exc or RuntimeError("Gemini API 所有候选模型均调用失败")
 
     try:
         text = result["candidates"][0]["content"]["parts"][0]["text"]
