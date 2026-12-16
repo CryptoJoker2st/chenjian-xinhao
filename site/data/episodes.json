@@ -1,5 +1,198 @@
 [
   {
+    "id": "2026-12-17",
+    "date": "2026-12-17",
+    "ep": "EP 11",
+    "publishAt": "2026-12-17T08:00:00+08:00",
+    "audioBytes": 2636684,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 17 日 · 星期四",
+    "shortDate": "12.17",
+    "title": "晨间信号：当AI接管互联网流量与人类判断的边界",
+    "summary": "2026年12月17日，晨间信号聚焦AI技术的最新演进与社会影响。本期探讨了OpenAI与Google在网络安全、科研辅助及创意协作领域的最新进展，并深入分析了“AI机器人流量超越人类”这一互联网转折点。我们还将讨论AI在复杂决策中扮演的角色，以及在自动化浪潮下，人类如何守住判断力的核心价值。从前沿代码审计到企业架构重构，为您梳理技术背后的逻辑与现实风险。",
+    "topics": [
+      {
+        "title": "OpenAI利用动态怪异机器编程评估NGINX漏洞",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/dynamic-weird-machine-programming"
+      },
+      {
+        "title": "OpenAI探讨超级智能时代人类判断力的成本与价值",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/the-judgement-bubble"
+      },
+      {
+        "title": "Skydive：ChatGPT实时操控Mac桌面工作流",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/meet-skydive"
+      },
+      {
+        "title": "DeepMind发布Gemini Titanium加速前沿网络防御",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/advancing-frontier-cyber-defense-with-gemini-titanium/"
+      },
+      {
+        "title": "互联网流量转折点：机器人数量首次超过人类",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/16/1153039/bots-have-taken-over-the-internet-the-data-confirms-it/"
+      },
+      {
+        "title": "混合计算兴起：企业重新评估云端基础设施策略",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/16/1148691/modernizing-enterprise-infrastructure-for-ai/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是2026年12月17日，星期四。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "今天我们先从一个技术细节聊起。OpenAI最近展示了“动态怪异机器编程”，通过GPT-6 Cyber直接评估NGINX的HTTP/2漏洞。",
+        "ts": 6.9,
+        "startSec": 6.9
+      },
+      {
+        "speaker": "female",
+        "text": "这听起来很硬核。所谓的“怪异机器”其实是指利用程序中合法的代码片段，通过非预期的方式组合，从而触发安全漏洞。",
+        "ts": 17.7,
+        "startSec": 17.7
+      },
+      {
+        "speaker": "male",
+        "text": "没错，以前这通常需要顶尖的安全专家花数周时间去挖掘。现在AI能自动识别这些路径，这意味着漏洞的发现速度将指数级提升。",
+        "ts": 29.7,
+        "startSec": 29.7
+      },
+      {
+        "speaker": "female",
+        "text": "这对开发者来说是把双刃剑。防御者能更快修复，但攻击者同样拥有了这项能力，网络攻防的节奏被彻底改变了。",
+        "ts": 41.8,
+        "startSec": 41.8
+      },
+      {
+        "speaker": "male",
+        "text": "说到防御，DeepMind也发布了Gemini Titanium，专门针对前沿网络防御进行优化。看来巨头们都在加码AI安全赛道。",
+        "ts": 52.9,
+        "startSec": 52.9
+      },
+      {
+        "speaker": "female",
+        "text": "确实。但即便防御再强，互联网本身的环境也变了。最新的数据确认，互联网上的机器人流量已经首次超过了人类。",
+        "ts": 63.0,
+        "startSec": 63.0
+      },
+      {
+        "speaker": "male",
+        "text": "这不仅仅是个统计数字。这意味着我们现在浏览的网页、参与的讨论，大部分可能都是由AI生成的。互联网正变得前所未有的忙碌，却也出奇地冷清。",
+        "ts": 74.3,
+        "startSec": 74.3
+      },
+      {
+        "speaker": "female",
+        "text": "这种“孤独感”很真实。当大部分交互不再是人与人，我们对信息的判断基准也在动摇。",
+        "ts": 88.4,
+        "startSec": 88.4
+      },
+      {
+        "speaker": "male",
+        "text": "这引出了一个更有趣的话题：在超级智能时代，人类的判断力还有价值吗？OpenAI的研究者专门讨论了“判断泡沫”。",
+        "ts": 97.0,
+        "startSec": 97.0
+      },
+      {
+        "speaker": "female",
+        "text": "他们认为，即便AI能给出最优解，但采纳建议是有成本的，这种成本反而为人类的判断留出了空间。",
+        "ts": 107.9,
+        "startSec": 107.9
+      },
+      {
+        "speaker": "male",
+        "text": "很有意思的观点。AI负责归纳，人类负责承担决策的后果。这解释了为什么我们不能完全把决策权交给模型。",
+        "ts": 117.6,
+        "startSec": 117.6
+      },
+      {
+        "speaker": "female",
+        "text": "提到决策，最近Skydive这款工具引起了关注。它能让ChatGPT直接实时看到并操作你的Mac屏幕。",
+        "ts": 127.8,
+        "startSec": 127.8
+      },
+      {
+        "speaker": "male",
+        "text": "这标志着Agent从“对话框”走进了“桌面”。它能根据语音指令直接帮你操作软件，甚至完成复杂的跨应用流程。",
+        "ts": 136.6,
+        "startSec": 136.6
+      },
+      {
+        "speaker": "female",
+        "text": "便利背后是巨大的隐私挑战。如果AI能操作你的电脑，那它能看到的权限边界在哪里？这是一个需要警惕的风险。",
+        "ts": 147.2,
+        "startSec": 147.2
+      },
+      {
+        "speaker": "male",
+        "text": "不仅是个人设备，企业端也在发生变化。MIT科技评论提到，过去十五年流行的“云优先”策略正在动摇。",
+        "ts": 158.3,
+        "startSec": 158.3
+      },
+      {
+        "speaker": "female",
+        "text": "对，现在很多IT领导者开始重新评估架构，倾向于把关键业务系统搬回本地，也就是所谓的混合计算。",
+        "ts": 168.1,
+        "startSec": 168.1
+      },
+      {
+        "speaker": "male",
+        "text": "这其实是AI时代对数据合规与实时性要求的必然反馈。把核心资产放在自己看得见的地方，比放在云端更让人安心。",
+        "ts": 178.0,
+        "startSec": 178.0
+      },
+      {
+        "speaker": "female",
+        "text": "无论是安全漏洞的自动化挖掘，还是对互联网流量的重构，技术都在以极快的速度重塑我们的工作方式。",
+        "ts": 188.8,
+        "startSec": 188.8
+      },
+      {
+        "speaker": "male",
+        "text": "是的，作为使用者，我们要学会与这些自动化工具共存，而不是被它们淹没。",
+        "ts": 199.1,
+        "startSec": 199.1
+      },
+      {
+        "speaker": "female",
+        "text": "保持对AI的审慎，同时利用好它带来的效率，这或许是这个冬天的必修课。",
+        "ts": 206.3,
+        "startSec": 206.3
+      },
+      {
+        "speaker": "male",
+        "text": "以上就是今天的晨间信号。我是陈默。",
+        "ts": 213.6,
+        "startSec": 213.6
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清，我们明天见。",
+        "ts": 217.2,
+        "startSec": 217.2
+      }
+    ],
+    "audioUrl": "audio/2026-12-17.mp3",
+    "durationSec": 219.6,
+    "createdAt": "2026-12-17T01:00:02.852257+08:00"
+  },
+  {
     "id": "2026-12-16",
     "date": "2026-12-16",
     "ep": "EP 10",

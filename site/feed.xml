@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 11 | 晨间信号：当AI接管互联网流量与人类判断的边界</title>
+      <guid isPermaLink="false">morning-signal-2026-12-17</guid>
+      <pubDate>Thu, 17 Dec 2026 08:00:00 +0800</pubDate>
+      <description>2026年12月17日，晨间信号聚焦AI技术的最新演进与社会影响。本期探讨了OpenAI与Google在网络安全、科研辅助及创意协作领域的最新进展，并深入分析了“AI机器人流量超越人类”这一互联网转折点。我们还将讨论AI在复杂决策中扮演的角色，以及在自动化浪潮下，人类如何守住判断力的核心价值。从前沿代码审计到企业架构重构，为您梳理技术背后的逻辑与现实风险。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-17.mp3" length="2636684" type="audio/mpeg" />
+      <itunes:duration>03:40</itunes:duration>
+      <itunes:episode>11</itunes:episode>
+    </item>
+    <item>
       <title>EP 10 | AI 代理规模化落地与代码审查的工程实践</title>
       <guid isPermaLink="false">morning-signal-2026-12-16</guid>
       <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
