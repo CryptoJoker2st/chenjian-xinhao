@@ -2,13 +2,18 @@ name: Daily podcast
 
 on:
   schedule:
-    # UTC+8: stage the episode before 08:00, then recover missed runs.
-    - cron: '17,47 22 * * *'
-    - cron: '17,43 23 * * *'
+    # UTC+8: start 04:17. Retry before 08:00, then through the evening.
+    - cron: '17 20-23 * * *'
+    - cron: '47 23 * * *'
     - cron: '07,37 0 * * *'
-    - cron: '23 1 * * *'
+    - cron: '23 1-5,7,9,11,13,15 * * *'
   workflow_dispatch:
     inputs:
+      preview:
+        description: '仅试音陈默和林清（四句，不发版）'
+        required: false
+        default: false
+        type: boolean
       force:
         description: '当天已有节目时是否重新生成'
         required: false
@@ -16,103 +21,182 @@ on:
         type: boolean
 
 permissions:
-  contents: write
-  pages: write
-  id-token: write
+  contents: read
 
 concurrency:
-  group: pages
+  group: daily-podcast
   cancel-in-progress: false
 
+env:
+  TTS_ENGINE: f5
+  PREVIEW: ${{ inputs.preview && '--preview' || '' }}
+  FORCE: ${{ inputs.force && '--force' || '' }}
+  SITE: https://cryptojoker2st.github.io/chenjian-xinhao/
+
 jobs:
-  generate:
+  prepare:
     runs-on: ubuntu-latest
-    timeout-minutes: 22
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    timeout-minutes: 15
+    outputs:
+      day: ${{ steps.check.outputs.day }}
+      mode: ${{ steps.check.outputs.mode }}
+      revision: ${{ steps.check.outputs.revision }}
     steps:
-      - name: Checkout
-        uses: actions/checkout@v6
+      - uses: actions/checkout@v6
         with:
           ref: main
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+          persist-credentials: false
+      - uses: actions/setup-python@v6
         with:
           python-version: '3.12'
-          cache: pip
-
-      - name: Validate pipeline and check today's live release
-        id: preflight
-        env:
-          FORCE: ${{ inputs.force }}
+      - name: Check for a complete local or published episode
+        id: check
         run: |
           day=$(TZ=Asia/Taipei date +%F)
-          echo "DAY=$day" >> "$GITHUB_ENV"
+          echo "day=$day" >> "$GITHUB_OUTPUT"
+          echo "revision=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
           python scripts/generate_episode.py --self-test
           node --check site/js/app.js
-          if [[ "$FORCE" != true ]] && python scripts/verify_episode.py "$day" --url https://cryptojoker2st.github.io/chenjian-xinhao/; then
-            echo "ready=true" >> "$GITHUB_OUTPUT"
-          elif [[ "$FORCE" == true ]] || ! python scripts/verify_episode.py "$day"; then
-            echo "generate=true" >> "$GITHUB_OUTPUT"
+          if [[ -n "$PREVIEW$FORCE" ]] || ! python scripts/verify_episode.py "$day"; then
+            echo "mode=clone" >> "$GITHUB_OUTPUT"
+          elif python scripts/verify_episode.py "$day" --url "$SITE"; then
+            echo "mode=ready" >> "$GITHUB_OUTPUT"
+          else
+            echo "mode=redeploy" >> "$GITHUB_OUTPUT"
           fi
+      - name: Prepare one shared script
+        if: steps.check.outputs.mode == 'clone'
+        env:
+          DAY: ${{ steps.check.outputs.day }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
+          NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
+        run: python -u scripts/generate_episode.py --stage prepare --workdir work --date "$DAY" $PREVIEW $FORCE
+      - uses: actions/upload-artifact@v7
+        if: steps.check.outputs.mode == 'clone'
+        with:
+          name: f5-draft
+          path: work/draft.json
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
 
-      - name: Install daily CPU dependencies
-        if: steps.preflight.outputs.generate == 'true'
+  clone:
+    needs: prepare
+    if: needs.prepare.outputs.mode == 'clone'
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3]
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      DAY: ${{ needs.prepare.outputs.day }}
+      SHARD: ${{ matrix.shard }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: ${{ needs.prepare.outputs.revision }}
+          sparse-checkout: scripts
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v5
+        with:
+          path: ~/.cache/huggingface/hub
+          key: f5-v1-base-vocos-linux-v1
+      - name: Set up F5-TTS
         run: |
           if ! command -v ffmpeg; then
             sudo apt-get update
             sudo apt-get install -y ffmpeg
           fi
-          grep -E '^(edge-tts|mutagen|boto3)' requirements.txt > "$RUNNER_TEMP/daily.txt"
-          python -m pip install -r "$RUNNER_TEMP/daily.txt"
+          python -m pip install --no-cache-dir 'f5-tts==1.2.0' 'soundfile>=0.12' 'numpy>=1.26'
+      - uses: actions/download-artifact@v8
+        with:
+          name: f5-draft
+          path: work
+      - name: Render original voices only
+        run: python -u scripts/generate_episode.py --stage clone --workdir work --date "$DAY" --shard "$SHARD" $PREVIEW $FORCE
+      - uses: actions/upload-artifact@v7
+        with:
+          name: f5-lines-${{ matrix.shard }}
+          path: work/line-*.wav
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
 
-      - name: Generate today's episode
-        if: steps.preflight.outputs.generate == 'true'
-        timeout-minutes: 12
+  publish:
+    needs: [prepare, clone]
+    if: >-
+      !cancelled() && needs.prepare.result == 'success' &&
+      (needs.prepare.outputs.mode == 'redeploy' || needs.clone.result == 'success')
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment: github-pages
+    permissions:
+      contents: write
+      pages: write
+      id-token: write
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    env:
+      DAY: ${{ needs.prepare.outputs.day }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - uses: actions/download-artifact@v8
+        if: needs.prepare.outputs.mode == 'clone'
+        with:
+          pattern: f5-*
+          path: work
+          merge-multiple: true
+      - name: Assemble in transcript order and calculate timestamps
+        if: needs.prepare.outputs.mode == 'clone'
         env:
-          TTS_ENGINE: edge
-          MALE_EDGE_VOICE: ${{ vars.MALE_EDGE_VOICE }}
-          FEMALE_EDGE_VOICE: ${{ vars.FEMALE_EDGE_VOICE }}
-          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
-          GEMINI_MODEL: ${{ vars.GEMINI_MODEL }}
-          NEWS_FEEDS: ${{ vars.NEWS_FEEDS }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           R2_BUCKET: ${{ vars.R2_BUCKET }}
           R2_PUBLIC_BASE_URL: ${{ vars.R2_PUBLIC_BASE_URL }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
         run: |
-          args=(--date "$DAY")
-          if [[ "${{ inputs.force }}" == true ]]; then args+=(--force); fi
-          python -u scripts/generate_episode.py "${args[@]}"
-
+          if ! command -v ffmpeg; then
+            sudo apt-get update
+            sudo apt-get install -y ffmpeg
+          fi
+          python -m pip install 'mutagen>=1.47' 'boto3>=1.34'
+          python -u scripts/generate_episode.py --stage merge --workdir work --date "$DAY" $PREVIEW $FORCE
+      - uses: actions/upload-artifact@v7
+        if: inputs.preview
+        with:
+          name: voice-preview
+          path: work/preview.mp3
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 3
       - name: Verify and commit complete episode
-        if: steps.preflight.outputs.ready != 'true'
+        if: ${{ !inputs.preview }}
         run: |
           python scripts/verify_episode.py "$DAY"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add site/data/episodes.json site/audio site/feed.xml
-          if git diff --cached --quiet; then
-            echo "没有新节目需要提交。"
-          else
+          if ! git diff --cached --quiet; then
             git commit -m "Add daily episode ${DAY}"
             git push
           fi
-
-      - name: Upload GitHub Pages artifact
-        if: steps.preflight.outputs.ready != 'true'
-        uses: actions/upload-pages-artifact@v3
+      - uses: actions/upload-pages-artifact@v3
+        if: ${{ !inputs.preview }}
         with:
           path: site
-
-      - name: Deploy to GitHub Pages
-        if: steps.preflight.outputs.ready != 'true'
-        id: deployment
-        uses: actions/deploy-pages@v4
-
+      - uses: actions/deploy-pages@v4
+        if: ${{ !inputs.preview }}
       - name: Check public audio, timestamps and RSS
-        if: steps.preflight.outputs.ready != 'true'
-        run: python scripts/verify_episode.py "$DAY" --url https://cryptojoker2st.github.io/chenjian-xinhao/ --attempts 12
+        if: ${{ !inputs.preview }}
+        run: python scripts/verify_episode.py "$DAY" --url "$SITE" --attempts 12
