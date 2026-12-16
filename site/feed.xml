@@ -1,5 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<?xml version='1.0' encoding='utf-8'?>
+<rss xmlns:itunes="http://www.itunes.com/dtds/podcast-1.0.dtd" version="2.0">
   <channel>
     <title>晨间信号 · Morning Signal</title>
     <link>https://cryptojoker2st.github.io/chenjian-xinhao/</link>
@@ -10,6 +10,15 @@
     <itunes:explicit>false</itunes:explicit>
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
+    <item>
+      <title>EP 10 | 晨间信号：AI 深入操作系统、科学前沿与工程边界</title>
+      <guid isPermaLink="false">morning-signal-2026-12-16</guid>
+      <pubDate>Wed, 16 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期晨间信号探讨 2026 年 12 月中旬的最新科技进展。陈默与林清重点关注 OpenAI 推出让 ChatGPT 实时操作 Mac 的 Skydive、利用 GPT-6 Cyber 发现 Firefox 漏洞的安全攻防，以及 Google DeepMind 推出的多款科学与决策模型。节目同时讨论了人机交互中的判断力边界、AI 带来的能耗隐忧及企业应用分化，剖析智能时代下技术与工程的真实挑战。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-16.mp3" length="2226860" type="audio/mpeg" />
+      <itunes:duration>03:06</itunes:duration>
+      <itunes:episode>10</itunes:episode>
+    </item>
     <item>
       <title>EP 09 | 当攻击窗口缩至 31 分钟，AI 工程正转向验证与控制链</title>
       <guid isPermaLink="false">morning-signal-2026-12-15</guid>

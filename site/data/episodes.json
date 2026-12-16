@@ -1,5 +1,155 @@
 [
   {
+    "id": "2026-12-16",
+    "date": "2026-12-16",
+    "ep": "EP 10",
+    "publishAt": "2026-12-16T08:00:00+08:00",
+    "audioBytes": 2226860,
+    "dateText": "2026 年 12 月 16 日 · 星期三",
+    "shortDate": "12.16",
+    "title": "晨间信号：AI 深入操作系统、科学前沿与工程边界",
+    "summary": "本期晨间信号探讨 2026 年 12 月中旬的最新科技进展。陈默与林清重点关注 OpenAI 推出让 ChatGPT 实时操作 Mac 的 Skydive、利用 GPT-6 Cyber 发现 Firefox 漏洞的安全攻防，以及 Google DeepMind 推出的多款科学与决策模型。节目同时讨论了人机交互中的判断力边界、AI 带来的能耗隐忧及企业应用分化，剖析智能时代下技术与工程的真实挑战。",
+    "topics": [
+      {
+        "title": "OpenAI 发布 Skydive，让 ChatGPT 实时操作 Mac",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/meet-skydive"
+      },
+      {
+        "title": "Mozilla 借助 GPT-6 Cyber 三周内发现 146 个 Firefox 漏洞",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/business/customer-stories/mozilla-firefox-security"
+      },
+      {
+        "title": "Google DeepMind 推出决策模型 Gemini Decision 2",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+      },
+      {
+        "title": "AlphaFold Kinome 揭示细胞内部信号网络",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+      },
+      {
+        "title": "OpenAI 探讨超级智能时代的判断力气泡",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/the-judgement-bubble"
+      },
+      {
+        "title": "开源研究探讨大模型背后的水电能耗与限度",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/how-much-water-and-electricity-does-ai-use"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二六年十二月十六日，星期三。",
+        "ts": 3.3,
+        "startSec": 3.3
+      },
+      {
+        "speaker": "male",
+        "text": "清晨好。过去几天，大模型在桌面端和安全领域的推进速度明显加快。OpenAI 推出了名为 Skydive 的新功能，允许 ChatGPT 实时看到并操作用户的 Mac 电脑。",
+        "ts": 9.0,
+        "startSec": 9.0
+      },
+      {
+        "speaker": "female",
+        "text": "对，用户可以通过文字或语音指令在旁引导它工作。从网页浏览到软件交互，这种桌面级的直接控制让 Agent 从幕后走到了前台。",
+        "ts": 24.1,
+        "startSec": 24.1
+      },
+      {
+        "speaker": "male",
+        "text": "这在工程上意味着交互范式的转变。过去我们需要写脚本或点界面，现在则是把意图直接交给模型去完成。不过这也带来更高的权限风险，安全边界必须牢牢锁在用户手中。",
+        "ts": 36.5,
+        "startSec": 36.5
+      },
+      {
+        "speaker": "female",
+        "text": "说到安全，Mozilla 最近公布的一组数据很值得关注。他们在三周内利用 GPT-6 Cyber 发现了 Firefox 浏览器的 一百四十六 个漏洞。",
+        "ts": 53.0,
+        "startSec": 53.0
+      },
+      {
+        "speaker": "male",
+        "text": "传统漏洞挖掘依赖人工审计或静态分析，耗时很长。而这类安全模型能够深度扫描复杂代码库，把原本藏得很深的逻辑缺陷找出来。",
+        "ts": 66.2,
+        "startSec": 66.2
+      },
+      {
+        "speaker": "female",
+        "text": "虽然所有的修复最终仍由工程师在上线前人工评估，但这种高效率的自动化渗透测试，确实把软件安全的前线往前推进了一大步。",
+        "ts": 78.9,
+        "startSec": 78.9
+      },
+      {
+        "speaker": "male",
+        "text": "在科学与决策端，Google DeepMind 同样有新动作，发布了名为 Gemini Decision 2 的前沿决策模型。",
+        "ts": 91.1,
+        "startSec": 91.1
+      },
+      {
+        "speaker": "female",
+        "text": "这个模型专注于帮助复杂系统在不确定环境中做出更稳健的推断。与此同时，他们的 AlphaFold Kinome 也正式上线，利用三维蛋白质结构映射了六个物种的细胞内部信号传导网络。",
+        "ts": 99.6,
+        "startSec": 99.6
+      },
+      {
+        "speaker": "male",
+        "text": "生命科学正在从定性观察转向全面定量模拟。这对于靶向药物研发和癌症研究，提供了非常底层的结构数据支持。",
+        "ts": 116.0,
+        "startSec": 116.0
+      },
+      {
+        "speaker": "female",
+        "text": "不过，当 AI 越来越强大时，人类自身的角色究竟在哪里？OpenAI 最近在一篇关于判断力气泡的文章里提到，即便拥有超级智能，获取建议的成本依然无法完全取代人类的最终判断。",
+        "ts": 127.0,
+        "startSec": 127.0
+      },
+      {
+        "speaker": "male",
+        "text": "技术可以给出最优解或者概率分布，但承担后果、权衡价值取向的责任仍然在人。这是我们无法外包出去的部分。",
+        "ts": 144.4,
+        "startSec": 144.4
+      },
+      {
+        "speaker": "female",
+        "text": "随之而来的还有现实的资源约束。OpenAI 近期发布了关于 ChatGPT 和 Codex 查询所消耗的水电与碳排放研究，试图厘清真实消耗。",
+        "ts": 154.6,
+        "startSec": 154.6
+      },
+      {
+        "speaker": "male",
+        "text": "把算力消耗透明化是行业走向成熟的必经阶段。每一行推理代码背后，都是实打实的物理资源。",
+        "ts": 167.4,
+        "startSec": 167.4
+      },
+      {
+        "speaker": "female",
+        "text": "好，今天的晨间信号就是这些内容。感谢大家的收听，我们明天见。",
+        "ts": 176.8,
+        "startSec": 176.8
+      },
+      {
+        "speaker": "male",
+        "text": "再见。",
+        "ts": 183.6,
+        "startSec": 183.6
+      }
+    ],
+    "audioUrl": "audio/2026-12-16.mp3",
+    "durationSec": 185.5,
+    "createdAt": "2026-12-16T12:24:11.491516+08:00"
+  },
+  {
     "id": "2026-12-15",
     "ep": "EP 09",
     "dateText": "2026 年 12 月 15 日 · 星期二",
