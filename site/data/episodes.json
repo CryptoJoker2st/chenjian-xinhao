@@ -1,5 +1,150 @@
 [
   {
+    "id": "2026-12-18",
+    "date": "2026-12-18",
+    "ep": "EP 12",
+    "publishAt": "2026-12-18T08:00:00+08:00",
+    "audioBytes": 2485196,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 18 日 · 星期五",
+    "shortDate": "12.18",
+    "title": "AI语音交互升级与硬件新局：当智能深入工作与生活",
+    "summary": "本期《晨间信号》探讨了科技界的多项最新进展。Mistral发布了两款小型开源模型以应对竞争，Anthropic的Claude和Meta的Muse则分别推出了语音交互与应用内语音功能，推动AI从文字工具走向多模态助手。同时，Lovable让普通人通过自然语言构建原生移动应用，Readwise Books集成全渠道阅读和AI工具，TikTok则因上瘾设计遭到欧盟巨额罚款。这些变化展示了技术在便捷性与合规边界之间的持续博弈。",
+    "topics": [
+      {
+        "title": "Mistral 发布两款全新开源模型对标中国开源生态",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/17/mistral-takes-aim-at-chinas-open-ai-dominance-with-two-new-models/"
+      },
+      {
+        "title": "Meta 开放 Muse 语音模型，允许开发者接入应用",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/17/metas-muse-wants-to-be-the-voice-of-your-app/"
+      },
+      {
+        "title": "Claude 推出语音触发任务与实时翻译功能",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/17/claude-will-now-let-you-trigger-tasks-and-write-emails-by-voice/"
+      },
+      {
+        "title": "Lovable 升级支持 Vibe-coding 构建原生移动应用",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/17/lovable-now-lets-you-vibe-code-native-ios-and-android-apps/"
+      },
+      {
+        "title": "Readwise Books 发布，打造集成 AI 的全渠道阅读管理工具",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/17/readwise-books-launches-its-all-in-one-alternative-to-kindle-and-goodreads/"
+      },
+      {
+        "title": "TikTok 因上瘾设计被欧盟开出二十亿美元罚单",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/17/crux-raises-100m-series-c-to-help-finance-energy-for-the-ai-buildout/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "今天是二零二六年十二月十八日，星期五。我们来看看今天有哪些值得关注的科技动态。首先在开源AI领域，法国初创公司Mistral发布了两款全新的、更小但能力极强的开源模型。在性能和效率上，它们直接瞄准了当前表现亮眼的中国开源模型竞争对手。",
+        "ts": 3.6,
+        "startSec": 3.6
+      },
+      {
+        "speaker": "female",
+        "text": "这说明开源生态的竞争已经进入白热化阶段。大模型厂商不再盲目追求单一的参数规模，而是转向效率更高、更适合本地或边缘部署的轻量化方案。",
+        "ts": 27.2,
+        "startSec": 27.2
+      },
+      {
+        "speaker": "female",
+        "text": "对于开发者和企业来说，这意味着有更多低成本、高性能的基础模型可供选择，技术落地的门槛正在进一步降低。",
+        "ts": 38.7,
+        "startSec": 38.7
+      },
+      {
+        "speaker": "male",
+        "text": "除了模型架构的更新，语音交互在产品端的渗透也在加速。Meta宣布将Muse的底层语音模型开放给开发者，让第三方应用也能拥有自己的声音交互能力。",
+        "ts": 47.6,
+        "startSec": 47.6
+      },
+      {
+        "speaker": "male",
+        "text": "与此同时，Claude也更新了功能，允许用户直接通过语音触发任务、编写邮件，甚至进行实时的多语言翻译。",
+        "ts": 61.6,
+        "startSec": 61.6
+      },
+      {
+        "speaker": "female",
+        "text": "语音正在成为继键盘和触控之后的又一层核心交互界面。当应用不仅能听懂指令，还能像真人一样自然回应并执行复杂工作流时，我们使用软件的习惯将被彻底改变。这不再是简单的语音转文字，而是整个产品交互逻辑向对话式AI的全面迁移。",
+        "ts": 71.6,
+        "startSec": 71.6
+      },
+      {
+        "speaker": "male",
+        "text": "不仅是交互方式在变，软件开发的门槛也在发生颠覆。AI应用构建工具Lovable现在允许用户通过自然语言创作并提交原生的iOS和Android移动应用。也就是说，不懂传统编程的普通人，也可以直接把想法变成能在应用商店上架的手机App。",
+        "ts": 90.4,
+        "startSec": 90.4
+      },
+      {
+        "speaker": "female",
+        "text": "这种能力把软件开发的权力真正交给了非技术背景的创造者。虽然它可能带来应用商店里垃圾软件的激增，但从积极的一面来看，它让创意验证的速度达到了前所未有的高度。每个人都可以成为自己业务或生活工具的开发者。",
+        "ts": 111.8,
+        "startSec": 111.8
+      },
+      {
+        "speaker": "male",
+        "text": "在日常效率工具方面，Readwise推出了Books应用，旨在成为Kindle和Goodreads的综合替代品。它不仅能让用户跨电子书、有声书和纸质书追踪阅读进度，还深度集成了详细的阅读统计与AI分析工具。",
+        "ts": 129.4,
+        "startSec": 129.4
+      },
+      {
+        "speaker": "female",
+        "text": "对于重度阅读者来说，碎片化的阅读资产整合一直是个痛点。Readwise通过AI把阅读笔记、统计和跨平台数据打通，不仅是一个记录工具，更像是一个个人的知识管理中枢，能帮我们更好地消化和利用读过的内容。",
+        "ts": 147.1,
+        "startSec": 147.1
+      },
+      {
+        "speaker": "male",
+        "text": "看完了效率与工具的创新，我们也要关注技术带来的监管与社会挑战。欧盟周四宣布对TikTok处以二十亿美元的罚款，理由是其无限滚动和自动播放等设计带来了成瘾性，导致用户过度和强迫性使用。",
+        "ts": 163.5,
+        "startSec": 163.5
+      },
+      {
+        "speaker": "female",
+        "text": "这是一个相当严厉的监管信号。算法推荐和注意力经济在带来商业成功的同时，其对用户心理健康和行为习惯的负面影响正受到前所未有的审视。这不仅是对TikTok一家的惩罚，也给整个依靠算法维持注意力的互联网行业敲响了警钟。",
+        "ts": 182.1,
+        "startSec": 182.1
+      },
+      {
+        "speaker": "male",
+        "text": "今天的节目就到这里，感谢大家的收听。我是陈默。",
+        "ts": 200.2,
+        "startSec": 200.2
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清，我们明天见。",
+        "ts": 205.1,
+        "startSec": 205.1
+      }
+    ],
+    "audioUrl": "audio/2026-12-18.mp3",
+    "durationSec": 207.0,
+    "createdAt": "2026-12-18T04:31:37.658134+08:00"
+  },
+  {
     "id": "2026-12-17",
     "date": "2026-12-17",
     "ep": "EP 11",

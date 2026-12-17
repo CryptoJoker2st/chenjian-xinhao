@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 12 | AI语音交互升级与硬件新局：当智能深入工作与生活</title>
+      <guid isPermaLink="false">morning-signal-2026-12-18</guid>
+      <pubDate>Fri, 18 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期《晨间信号》探讨了科技界的多项最新进展。Mistral发布了两款小型开源模型以应对竞争，Anthropic的Claude和Meta的Muse则分别推出了语音交互与应用内语音功能，推动AI从文字工具走向多模态助手。同时，Lovable让普通人通过自然语言构建原生移动应用，Readwise Books集成全渠道阅读和AI工具，TikTok则因上瘾设计遭到欧盟巨额罚款。这些变化展示了技术在便捷性与合规边界之间的持续博弈。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-18.mp3" length="2485196" type="audio/mpeg" />
+      <itunes:duration>03:27</itunes:duration>
+      <itunes:episode>12</itunes:episode>
+    </item>
+    <item>
       <title>EP 11 | 晨间信号：当AI接管互联网流量与人类判断的边界</title>
       <guid isPermaLink="false">morning-signal-2026-12-17</guid>
       <pubDate>Thu, 17 Dec 2026 08:00:00 +0800</pubDate>
