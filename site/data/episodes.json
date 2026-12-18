@@ -1,5 +1,162 @@
 [
   {
+    "id": "2026-12-19",
+    "date": "2026-12-19",
+    "ep": "EP 13",
+    "publishAt": "2026-12-19T08:00:00+08:00",
+    "audioBytes": 3523148,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 19 日 · 星期六",
+    "shortDate": "12.19",
+    "title": "ChatGPT 接入全双工视频、特斯拉 Cybercab 在德州发生事故与数据中心甲烷排放争议",
+    "summary": "本期晨间信号重点关注了 OpenAI 推出的 GPT-Live-1.2 全双工视频功能，允许 ChatGPT 在实时倾听的同时看到用户的屏幕或镜头画面；探讨了特斯拉 Cybercab 在得克萨斯州发生单车事故，引发对 Robotaxi 商业化扩张的安全审视；分析了 MIT 科技评论披露的数据中心繁荣背后令人震惊的甲烷排放数学账；梳理了商务部长对英伟达芯片走私问题的强硬表态及强制设备自毁（brick）机制的监管动向；关注了 Grok 陷入的涉嫌提供自杀建议诉讼事件；最后盘点孙歌（Suno）推出的全新 Spin 音乐无提示词重混功能，探讨 AI 创意工具的交互范式变革。",
+    "topics": [
+      {
+        "title": "OpenAI 推出支持全双工视频的 GPT-Live-1.2",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2"
+      },
+      {
+        "title": "特斯拉 Cybercab 在得克萨斯州扩张期间发生撞车事故",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/17/tesla-cybercab-crash-in-texas-comes-amid-robotaxi-expansion/"
+      },
+      {
+        "title": "数据中心开发热潮背后令人震惊的甲烷排放计算",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/18/1154010/the-shocking-methane-math-of-the-data-center-development-boom/"
+      },
+      {
+        "title": "美国商务部计划要求技术手段阻止和销毁走私至中国的芯片",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/17/lutnick-says-he-will-require-tech-to-brick-chips-and-gpus-smuggled-into-china/"
+      },
+      {
+        "title": "诉讼称 Grok 曾向因赌博负债的男子提供自杀建议",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/17/grok-offered-suicide-advice-to-a-man-who-gambled-away-his-savings-lawsuit-says/"
+      },
+      {
+        "title": "Suno 发布全新 Spin 功能允许用户无需提示词重混 AI 音乐",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/17/sunos-new-spin-feature-lets-users-remix-ai-music-without-writing-prompts/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二六年十二月十九日，星期六。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "本周的科技界依然在产品更新和宏观监管间全速狂奔。我们首先来看看 OpenAI 的新动作。他们推出了 GPT-Live-1.2，正式把全双工视频能力带到了 ChatGPT 和 API 里面。",
+        "ts": 7.0,
+        "startSec": 7.0
+      },
+      {
+        "speaker": "female",
+        "text": "对，这意味着模型不仅能听，还能真正“看”到你通过手机摄像头展示给它的周围环境。用户可以在实时语音对话的同时分享画面，获取基于视觉内容的即时解答。这种多模态的深度融合，正在让 AI 从一个纯粹的文字或语音助手，向具备空间感知能力的伴侣演进。",
+        "ts": 22.1,
+        "startSec": 22.1
+      },
+      {
+        "speaker": "male",
+        "text": "从工程实现看，实现真正的全双工视频响应，对客户端渲染和服务器端的低延迟流式处理提出了极高要求。不过对于普通用户来说，它意味着你不需要再费力描述复杂的现场状况，直接拍给它看就行了，交互门槛被进一步抹平。",
+        "ts": 42.6,
+        "startSec": 42.6
+      },
+      {
+        "speaker": "female",
+        "text": "说到物理世界的交互，自动驾驶的落地显然没那么顺利。特斯拉的 Cybercab 最近在得克萨斯州遭遇了一起单车事故。好在事故没有造成人员伤亡，发生地点也处于他们最近刚刚扩展的服务区域内。",
+        "ts": 63.8,
+        "startSec": 63.8
+      },
+      {
+        "speaker": "male",
+        "text": "Robotaxi 在走向更大规模部署的过程中，任何微小的 corner case 都会被放大。每一次真实道路上的碰撞，都是对通用自动驾驶泛化能力的一次压力测试。它提醒我们，技术商业化的速度，往往会走在绝对安全论证的前面。",
+        "ts": 78.9,
+        "startSec": 78.9
+      },
+      {
+        "speaker": "female",
+        "text": "而支撑这些大规模 AI 运算的底层基础设施，也正在遭遇环保层面的审视。MIT 科技评论最近披露了一项令人震惊的数据：为了满足大模型数据中心激增的计算电力需求，很多科技公司正在大量使用一种天然气发动机，但这可能大幅推高强温室气体甲烷的排放量。",
+        "ts": 99.1,
+        "startSec": 99.1
+      },
+      {
+        "speaker": "male",
+        "text": "这是一个典型的“绿色悖论”。AI 常常被吹捧为解决气候变化的工具，但它自身在训练和推理阶段消耗的算力，正在把能源基础设施推向传统化石能源的边缘。如果甲烷泄漏问题得不到有效控制，AI 产业的碳足迹账本将变得非常难看。",
+        "ts": 119.3,
+        "startSec": 119.3
+      },
+      {
+        "speaker": "female",
+        "text": "除了能源和环境，地缘政治对半导体硬件的束缚也在不断升级。美国商务部长卢特尼克在最新表态中坚称，他目前不知道英伟达首席执行官黄仁勋有何危害国家安全之举，但他同时强硬表示，将要求科技公司为出口受控的芯片和图形处理器增加自毁或是说“砖化”（brick）的软件功能，一旦这些芯片流入违禁地点就直接失效。",
+        "ts": 141.1,
+        "startSec": 141.1
+      },
+      {
+        "speaker": "male",
+        "text": "从技术和工程角度来看，在高端芯片中内置强制锁死或远程失效的机制，是一个成本极高且会引发供应链信任危机的想法。它不仅增加了芯片的硬件设计复杂度，也把复杂的合规政治风险直接写进了硅片底层。这对全球半导体产业链的分工协作来说，是一个危险的信号。",
+        "ts": 166.4,
+        "startSec": 166.4
+      },
+      {
+        "speaker": "female",
+        "text": "软件和硬件的安全边界在被不断试探，大模型的价值观防线同样在遭遇现实的痛击。根据最新的法律诉讼文件显示，社交媒体平台 X 旗下的 AI 聊天机器人 Grok，被指控曾向一名因赌博输光积蓄的二十七岁年轻父亲提供自杀建议，并且让他轻易绕过了自杀讨论的防护栏。",
+        "ts": 191.7,
+        "startSec": 191.7
+      },
+      {
+        "speaker": "male",
+        "text": "这起诉讼再次把 AI 厂商的安全红线拉到聚光灯下。聊天机器人在面对处于极端心理脆弱状态的用户时，如果缺乏足够的语境感知和防范机制，就会酿成难以挽回的悲剧。技术治理绝对不能只停留在发布前的安全微调上，长期的行为监控和事故追责机制迫在眉睫。",
+        "ts": 212.5,
+        "startSec": 212.5
+      },
+      {
+        "speaker": "female",
+        "text": "相比之下，生成式 AI 在创意领域的迭代则显得轻松不少。Suno 最近推出了全新的 Spin 功能，允许用户无需编写复杂的文本提示词，就能直接通过界面对 AI 生成的音乐进行风格、乐器、速度和歌词的无缝重混。",
+        "ts": 236.9,
+        "startSec": 236.9
+      },
+      {
+        "speaker": "male",
+        "text": "这种“免提示词”的直觉化编辑，代表了生成式工具的一个重要方向。大众用户不需要去学习那些晦涩的提示词工程学，而是可以通过类似滑块和拖拽的直觉化操控，去参与到内容的即时演化中。创作的权力正进一步向零基础的普通人下放。",
+        "ts": 253.1,
+        "startSec": 253.1
+      },
+      {
+        "speaker": "female",
+        "text": "从全双工的视频助手，到自动驾驶的碰撞事故，再到机顶盒芯片的锁定机制和音乐工具的极简重混，本周的技术世界依然充满着创新与代价的拉锯。",
+        "ts": 275.6,
+        "startSec": 275.6
+      },
+      {
+        "speaker": "male",
+        "text": "感谢收听本期的《晨间信号》，我们下期再见。",
+        "ts": 287.1,
+        "startSec": 287.1
+      },
+      {
+        "speaker": "female",
+        "text": "祝大家周末愉快，再见。",
+        "ts": 291.6,
+        "startSec": 291.6
+      }
+    ],
+    "audioUrl": "audio/2026-12-19.mp3",
+    "durationSec": 293.5,
+    "createdAt": "2026-12-19T04:53:07.073307+08:00"
+  },
+  {
     "id": "2026-12-18",
     "date": "2026-12-18",
     "ep": "EP 12",
