@@ -678,6 +678,13 @@ def self_test() -> None:
     assert len(split) == 16
     assert "".join(l["text"] for l in grouped) == "".join(l["text"] for l in split)
     assert episode_date({"id": "2026-12-15"}) == "2026-12-15"
+    reused = draft_from_existing({
+        "title": "旧标题", "summary": "旧摘要",
+        "topics": [{"title": "话题", "sourceName": "来源", "sourceUrl": "https://example.com"}],
+        "transcript": [{"speaker": "female", "text": "原句。", "ts": 3.0, "startSec": 3.0}],
+    })
+    assert reused["title"] == "旧标题" and reused["topics"][0]["sourceUrl"] == "https://example.com"
+    assert reused["transcript"] == [{"speaker": "female", "text": "原句。"}]
     groups = split_work(draft["transcript"], 4)
     assert all(groups) and sorted(sum(groups, [])) == list(range(len(draft["transcript"])))
     print("自检通过：RSS 解析、话题校验、双人文字稿校验均正常。")
@@ -690,7 +697,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--shard", type=int, choices=range(4))
     parser.add_argument("--preview", action="store_true", help="仅测试双人原声，不写入节目库")
     parser.add_argument("--date", help="节目日期 YYYY-MM-DD，默认 Asia/Taipei 今天")
-    parser.add_argument("--force", action="store_true", help="当天已有节目时仍重新生成")
+    parser.add_argument("--force", action="store_true", help="当天已有节目时保留原稿、只重新合成音频")
     parser.add_argument("--dry-run", action="store_true", help="只抓新闻并生成文字稿，不合成/发布")
     parser.add_argument("--fixture", action="store_true", help="写入一期示例数据，不调用外部服务")
     parser.add_argument("--self-test", action="store_true", help="运行离线自检")
@@ -714,6 +721,19 @@ def make_draft(episodes: list[dict], date: str) -> dict:
         raise RuntimeError(f"写稿连续 3 次校验失败：{last_error}")
     print(f"文字稿已生成：《{draft['title']}》")
     return draft
+
+
+def draft_from_existing(existing: dict) -> dict:
+    """Reuse a published episode's script verbatim for audio-only regeneration."""
+    return {
+        "title": existing["title"],
+        "summary": existing["summary"],
+        "topics": [dict(topic) for topic in existing["topics"]],
+        "transcript": [
+            {"speaker": line["speaker"], "text": line["text"]}
+            for line in existing["transcript"]
+        ],
+    }
 
 
 def preview_draft() -> dict:
@@ -775,7 +795,13 @@ def main() -> int:
         workdir.mkdir(parents=True, exist_ok=True)
         manifest = workdir / "draft.json"
         if args.stage == "prepare":
-            draft = preview_draft() if args.preview else make_draft(episodes, date)
+            if args.preview:
+                draft = preview_draft()
+            elif args.force and existing:
+                draft = draft_from_existing(existing)
+                print(f"--force：保留 {date} 原稿《{draft['title']}》，只重新合成音频。")
+            else:
+                draft = make_draft(episodes, date)
             manifest.write_text(json.dumps({"date": date, "preview": args.preview, "draft": draft},
                                            ensure_ascii=False), encoding="utf-8")
             return 0
@@ -803,7 +829,11 @@ def main() -> int:
             return 0
         return finish_episode(date, episodes, existing, draft, parts, workdir, "f5")
 
-    draft = make_draft(episodes, date)
+    if args.force and existing:
+        draft = draft_from_existing(existing)
+        print(f"--force：保留 {date} 原稿《{draft['title']}》，只重新合成音频。")
+    else:
+        draft = make_draft(episodes, date)
     if args.dry_run:
         print(json.dumps(draft, ensure_ascii=False, indent=2))
         return 0
