@@ -1,5 +1,150 @@
 [
   {
+    "id": "2026-12-20",
+    "date": "2026-12-20",
+    "ep": "EP 14",
+    "publishAt": "2026-12-20T08:00:00+08:00",
+    "audioBytes": 3099500,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 20 日 · 星期日",
+    "shortDate": "12.20",
+    "title": "AI 发展加速度、推理芯片新突破与数字安全边界",
+    "summary": "本期晨间信号聚焦 2026 年 12 月中旬的最新科技动态。首先探讨了 OpenAI 与 Etched 合作在专用芯片上实现极速推理的进展；接着关注 EFF 呼吁 Google 允许用户关闭搜索中的 AI 摘要并推出移除扩展的事件；随后盘点了 Anthropic 面临的监管压力与华尔街对加速发展的押注；然后分析了企业端 AI 渗透率翻倍带来的效率分化；探讨了数字权机构对全面反思 AI 安全与网络防御的讨论；最后关注数字权利与隐私治理在医疗和搜索领域的真实边界。",
+    "topics": [
+      {
+        "title": "OpenAI 模型在 Etched 芯片上实现极速推理突破",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/faster-inference-with-etched"
+      },
+      {
+        "title": "EFF 呼吁 Google 允许关闭搜索 AI 并推出移除扩展",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/18/eff-calls-on-google-to-let-everyone-turn-off-ai-in-search-launches-an-ai-removing-extension/"
+      },
+      {
+        "title": "Anthropic 寻求放缓发展与华尔街押注加速的碰撞",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/18/anthropic-wants-to-pace-ai-development-wall-street-is-betting-on-acceleration/"
+      },
+      {
+        "title": "2026 年企业端 AI 使用量翻倍与行业分化加剧",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/enterprise-ai-in-2027"
+      },
+      {
+        "title": "网络安全领袖面临 AI 驱动攻击的焦虑与防御挑战",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/18/cybersecurity-leaders-are-not-alright/"
+      },
+      {
+        "title": "医疗软件厂商因安全担忧将系统离线的行业震荡",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二六年十二月二十日，星期日。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "过去这一周，硬件与软件层面的创新都在进一步提速。首先我们看到的是推理效率的底层突破。根据 OpenAI 公布的技术进展，他们的模型在 Etched 芯片上成功实现了推理加速。团队在短短二十八小时内，就构建并优化出了一个 Kimi-K3 内核，达到了其预估性能上限的百分之九十七。",
+        "ts": 7.4,
+        "startSec": 7.4
+      },
+      {
+        "speaker": "female",
+        "text": "这说明专用硬件对大模型推理的适配正在进入精细化阶段。不只是堆算力，如何在特定架构上压榨出每一滴性能，将直接决定未来推理成本的下降曲线。对工程团队来说，这意味着云端成本结构可能迎来一次新的重构。",
+        "ts": 33.4,
+        "startSec": 33.4
+      },
+      {
+        "speaker": "male",
+        "text": "而在用户体验和公众反弹方面，数字权利组织开始采取实际行动。EFF 最近公开呼吁 Google 允许所有用户彻底关闭搜索结果中的 AI 摘要，并随之发布了一款免费的浏览器扩展，能够自动移除 Google 和 Bing 中的 AI 生成内容。",
+        "ts": 52.0,
+        "startSec": 52.0
+      },
+      {
+        "speaker": "female",
+        "text": "这反映出相当一部分用户对无孔不入的 AI 概览产生了审美疲劳，甚至可以说是逆反心理。搜索本该是一个主动检索的工具，如果强行塞进未经请求的生成式摘要，不仅可能干扰信息获取的效率，也剥夺了用户自主选择界面的权利。这种浏览器扩展的出现，给市场敲响了一个警钟：体验优化不能靠强推。",
+        "ts": 72.4,
+        "startSec": 72.4
+      },
+      {
+        "speaker": "male",
+        "text": "把目光转向产业格局。Anthropic 内部依然在倡导放缓 AI 开发节奏、注重安全边界，但华尔街却在疯狂押注加速，预计其将迎来万亿级别的收入。安全研究员与资本之间的张力正在变得前所未有地尖锐。",
+        "ts": 98.1,
+        "startSec": 98.1
+      },
+      {
+        "speaker": "female",
+        "text": "资本市场只认增长曲线，而实验室则在担忧不可控的系统风险。这种结构性矛盾在今年表现得淋漓尽致。当商业化压力逼迫公司必须跑得更快时，所谓的安全刹车究竟能发挥多大作用，其实是要打一个大大的问号的。",
+        "ts": 116.7,
+        "startSec": 116.7
+      },
+      {
+        "speaker": "male",
+        "text": "企业层面的数据也印证了这种激进的扩张。根据相关统计，企业级 AI 的使用量在二零二六年翻了一番以上，各类智能体正在向各个行业渗透，这直接拉大了头部领跑企业与落后公司之间的差距。",
+        "ts": 135.1,
+        "startSec": 135.1
+      },
+      {
+        "speaker": "female",
+        "text": "这意味着 AI 不再只是一种尝鲜的玩具，而成了一道分水岭。会用智能体提升研发和运营效率的公司在加速甩开同行，而还在观望的传统企业可能会发现，自己连追赶的门票都快拿不到了。这种两极分化在明年会更加明显。",
+        "ts": 153.4,
+        "startSec": 153.4
+      },
+      {
+        "speaker": "male",
+        "text": "但在效率狂飙的同时，安全焦虑也在向传统安全领域蔓延。网络安全领袖们近期普遍感到不安，面对日益密集的 AI 驱动型网络攻击，不少 CISO 承认防御难度正在呈指数级上升，甚至直言最坏的时刻可能还没到来。",
+        "ts": 172.3,
+        "startSec": 172.3
+      },
+      {
+        "speaker": "female",
+        "text": "攻防两端都在使用自动化和生成式工具，这让黑客的攻击成本大幅下降，而防守方的排查压力却在飙升。技术越复杂，系统的脆弱性面就越广。这也引出了我们看到的另一条新闻——医疗软件的警示。",
+        "ts": 192.0,
+        "startSec": 192.0
+      },
+      {
+        "speaker": "male",
+        "text": "是的，AdvancedMD 因为安全担忧，选择将其覆盖六万五千名医疗服务提供商的软件系统直接离线。目前停机已经进入第二天，严重干扰了患者病历访问、电子处方、远程医疗和日常调度。",
+        "ts": 209.1,
+        "startSec": 209.1
+      },
+      {
+        "speaker": "female",
+        "text": "这非常现实地提醒我们，数字化基础设施一旦遭遇安全威胁，带来的不是虚拟世界的代码错误，而是直接影响现实社会的运转。当全行业都在追求把所有业务迁移到云端和智能体时，我们是否准备好了万一发生断联时的应急冗余？这不仅是技术问题，更是社会韧性的考验。",
+        "ts": 226.3,
+        "startSec": 226.3
+      },
+      {
+        "speaker": "male",
+        "text": "好，以上就是今天晨间信号的全部内容。感谢你的收听，我们下期再见。",
+        "ts": 249.5,
+        "startSec": 249.5
+      },
+      {
+        "speaker": "female",
+        "text": "再见。",
+        "ts": 256.3,
+        "startSec": 256.3
+      }
+    ],
+    "audioUrl": "audio/2026-12-20.mp3",
+    "durationSec": 258.2,
+    "createdAt": "2026-12-20T02:36:47.047542+08:00"
+  },
+  {
     "id": "2026-12-19",
     "date": "2026-12-19",
     "ep": "EP 13",

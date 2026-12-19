@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 14 | AI 发展加速度、推理芯片新突破与数字安全边界</title>
+      <guid isPermaLink="false">morning-signal-2026-12-20</guid>
+      <pubDate>Sun, 20 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期晨间信号聚焦 2026 年 12 月中旬的最新科技动态。首先探讨了 OpenAI 与 Etched 合作在专用芯片上实现极速推理的进展；接着关注 EFF 呼吁 Google 允许用户关闭搜索中的 AI 摘要并推出移除扩展的事件；随后盘点了 Anthropic 面临的监管压力与华尔街对加速发展的押注；然后分析了企业端 AI 渗透率翻倍带来的效率分化；探讨了数字权机构对全面反思 AI 安全与网络防御的讨论；最后关注数字权利与隐私治理在医疗和搜索领域的真实边界。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-20.mp3" length="3099500" type="audio/mpeg" />
+      <itunes:duration>04:18</itunes:duration>
+      <itunes:episode>14</itunes:episode>
+    </item>
+    <item>
       <title>EP 13 | ChatGPT 接入全双工视频、特斯拉 Cybercab 在德州发生事故与数据中心甲烷排放争议</title>
       <guid isPermaLink="false">morning-signal-2026-12-19</guid>
       <pubDate>Sat, 19 Dec 2026 08:00:00 +0800</pubDate>
