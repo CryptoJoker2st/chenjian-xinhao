@@ -11,8 +11,10 @@ from generate_episode import SITE_DIR, episode_date, load_episodes
 
 
 def check(day, base=None):
-    episode = load_episodes()[0]
-    if episode_date(episode) != day or not episode.get("audioUrl"):
+    episode = next(
+        (item for item in load_episodes() if episode_date(item) == day), None
+    )
+    if episode is None or not episode.get("audioUrl"):
         raise ValueError(f"No complete episode for {day}")
     lines = episode["transcript"]
     starts = [line["ts"] for line in lines]
@@ -28,7 +30,12 @@ def check(day, base=None):
             with urllib.request.urlopen(urljoin(base, path) + f"?v={time.time_ns()}", timeout=12) as res:
                 return res.read()
 
-        if json.loads(read("data/episodes.json"))[0] != episode:
+        remote = next(
+            (item for item in json.loads(read("data/episodes.json"))
+             if episode_date(item) == day),
+            None,
+        )
+        if remote != episode:
             raise ValueError("Pages has a different episode")
         feed = ET.fromstring(read("feed.xml"))
         req = urllib.request.Request(urljoin(base, audio), method="HEAD")
@@ -39,7 +46,13 @@ def check(day, base=None):
     else:
         feed = ET.parse(SITE_DIR / "feed.xml")
         size = episode["audioBytes"] if audio.startswith("https://") else (SITE_DIR / audio).stat().st_size
-    item = feed.find("channel/item")
+    item = next(
+        (node for node in feed.findall("channel/item")
+         if node.findtext("guid") == "morning-signal-" + day),
+        None,
+    )
+    if item is None:
+        raise ValueError("RSS item missing")
     enclosure = item.find("enclosure")
     if (item.findtext("guid") != "morning-signal-" + day or
             enclosure.get("url") != urljoin(feed.findtext("channel/link"), audio) or
@@ -63,3 +76,4 @@ if __name__ == "__main__":
             if i + 1 == args.attempts:
                 sys.exit(1)
             time.sleep(10)
+

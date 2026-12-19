@@ -28,7 +28,7 @@ import urllib.request
 import xml.etree.ElementTree as ET
 from dataclasses import asdict, dataclass
 from datetime import datetime
-from email.utils import format_datetime
+from email.utils import format_datetime, parsedate_to_datetime
 from pathlib import Path
 from urllib.parse import urljoin
 from zoneinfo import ZoneInfo
@@ -631,8 +631,21 @@ def update_feed(episode: dict) -> None:
     minutes, seconds = divmod(round(episode["durationSec"]), 60)
     ET.SubElement(item, f"{{{itunes}}}duration").text = f"{minutes:02}:{seconds:02}"
     ET.SubElement(item, f"{{{itunes}}}episode").text = str(int(episode["ep"].split()[-1]))
-    first = channel.find("item")
-    channel.insert(list(channel).index(first) if first is not None else len(channel), item)
+    # Insert by publish date (newest first) so re-voicing an older episode
+    # does not jump it to the top of the feed.
+    new_pub = datetime.fromisoformat(episode["publishAt"])
+    insert_at = len(channel)
+    for index, old in enumerate(channel):
+        if old.tag != "item":
+            continue
+        try:
+            old_pub = parsedate_to_datetime(old.findtext("pubDate") or "")
+        except (TypeError, ValueError):
+            continue
+        if old_pub is not None and old_pub < new_pub:
+            insert_at = index
+            break
+    channel.insert(insert_at, item)
     ET.indent(tree)
     tree.write(feed, encoding="utf-8", xml_declaration=True)
 
