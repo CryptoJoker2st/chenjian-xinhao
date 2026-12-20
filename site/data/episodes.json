@@ -1,5 +1,162 @@
 [
   {
+    "id": "2026-12-21",
+    "date": "2026-12-21",
+    "ep": "EP 15",
+    "publishAt": "2026-12-21T08:00:00+08:00",
+    "audioBytes": 2936204,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 21 日 · 星期一",
+    "shortDate": "12.21",
+    "title": "智能体研究监督、AI 代码审核与前沿决策模型",
+    "summary": "本期晨间信号探讨了 2026 年 12 月中旬 AI 领域的最新进展。首先关注 OpenAI 对智能体辅助 AI 研究中人类监督机制的量化追踪，以及 ChatGPT 引入的 Intelligent UI 架构。同时，我们剖析了软件工程领域的效率变革——Qodo 采用新模型实现代码审查提速与 Token 消耗减半。此外，Google DeepMind 推出的 Gemini Decision 2 决策模型和 Lyria 4 音乐共创工具，也展示了多模态技术在科学与创意领域的边界延伸。这些进展不仅重塑了开发者的日常工作流，也让我们重新审视人机协作中的效率与边界。",
+    "topics": [
+      {
+        "title": "OpenAI 追踪智能体辅助研究中的人类监督",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/human-oversight-of-ai-research"
+      },
+      {
+        "title": "ChatGPT 智能界面架构的构建实践",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/how-we-built-intelligent-ui"
+      },
+      {
+        "title": "Qodo 代码审查实现速度翻倍与 Token 减半",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/business/customer-stories/qodo"
+      },
+      {
+        "title": "Google DeepMind 发布前沿决策模型 Gemini Decision 2",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/gemini-decision-2-a-frontier-decision-model/"
+      },
+      {
+        "title": "Lyria 4 推动音乐生成向协同创作演进",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/lyria-4-evolving-music-generation-into-co-production/"
+      },
+      {
+        "title": "AlphaFold Kinome 绘制细胞内部信号传输网络",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二六年十二月二十一日，星期一。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "过去一周，大模型在工程落地和科学研究上的推进速度依然很快。OpenAI 和 Google DeepMind 都发布了不少新成果，从代码审查、UI 架构到前沿的生物学计算，我们今天挑几个重点来拆解。",
+        "ts": 7.6,
+        "startSec": 7.6
+      },
+      {
+        "speaker": "female",
+        "text": "先来看看 OpenAI 关于智能体研究的一项新进展。他们开始尝试量化追踪人类对智能体辅助研究的监督情况，比如记录 Codex 在设计实验时做出的决策，以及研究人员能够识别这些决策的频率。",
+        "ts": 24.7,
+        "startSec": 24.7
+      },
+      {
+        "speaker": "male",
+        "text": "这其实触及了当前自动化研发的核心痛点。随着 AI 参与实验设计的程度加深，如果人类无法有效理解和追踪机器的底层逻辑，系统的可控性就会打折扣。这项追踪数据能帮我们看清，在多大程度上人类还能真正把控方向。",
+        "ts": 40.8,
+        "startSec": 40.8
+      },
+      {
+        "speaker": "female",
+        "text": "对普通开发者和研究员来说，这意味着完全放手的“全自动科研”离现实还有距离，现阶段人机协同的边界依然需要精心维护。说到工程层面的改进，ChatGPT 最近还上线了全新的 Intelligent UI 架构。",
+        "ts": 61.4,
+        "startSec": 61.4
+      },
+      {
+        "speaker": "male",
+        "text": "对，他们采用了一种全新的响应格式，配合服务端编译器、客户端运行时和平台原生的渲染器。这让大模型的交互不再只是单一的文本流，而是能根据内容动态呈现更合适的组件，提升了界面的响应效率。",
+        "ts": 78.1,
+        "startSec": 78.1
+      },
+      {
+        "speaker": "female",
+        "text": "这种架构优化直接影响到了开发工具的性能。根据最近的客户案例，Qodo 在接入新模型后，代码审查的速度提升了一点五倍，同时消耗的 Token 减少了百分之五十。",
+        "ts": 97.2,
+        "startSec": 97.2
+      },
+      {
+        "speaker": "male",
+        "text": "代码审查一向是消耗计算资源的大户。Token 消耗减半意味着开发团队的直接成本在显著下降，同时反馈速度加快，能让工程师更快定位并修复漏洞，这在日常高强度迭代中非常实用。",
+        "ts": 111.0,
+        "startSec": 111.0
+      },
+      {
+        "speaker": "female",
+        "text": "除了开发工具，Google DeepMind 那边在决策模型和科学计算上也有新动作。他们发布了 Gemini Decision 2，这是一个专门针对前沿决策场景打造的模型。",
+        "ts": 128.0,
+        "startSec": 128.0
+      },
+      {
+        "speaker": "male",
+        "text": "决策模型和单纯的生成式模型不同，它需要处理复杂的约束条件和不确定性。在面对多变的市场或工程环境时，这类模型能够提供更具系统性的方案评估，适合用在复杂的科学与商业调度中。",
+        "ts": 140.3,
+        "startSec": 140.3
+      },
+      {
+        "speaker": "female",
+        "text": "在创意领域，DeepMind 推出了 Lyria 四代，把音乐生成推进到了协同创作的阶段。它不再只是简单地“根据提示词吐出一段音频”，而是强调人机之间的深度共创。",
+        "ts": 158.3,
+        "startSec": 158.3
+      },
+      {
+        "speaker": "male",
+        "text": "这符合我们之前提到的趋势，AI 正在从替代人工的工具变成协作的伙伴。无论是音乐创作还是代码编写，核心都在于如何让使用者保持对最终结果的控制力。",
+        "ts": 171.9,
+        "startSec": 171.9
+      },
+      {
+        "speaker": "female",
+        "text": "说到科学计算，AlphaFold Kinome 的进展同样值得关注。它利用三维蛋白质结构，绘制出了六个物种中细胞内部信号是如何传递的。",
+        "ts": 186.6,
+        "startSec": 186.6
+      },
+      {
+        "speaker": "male",
+        "text": "细胞内部的信号传导网络非常复杂，过去靠传统实验手段摸索极其耗时。有了三维结构的精确映射，生物学家可以更清晰地理解细胞的内部运作机制，这对于靶向药物研发和理解疾病成因都有直接的推动作用。",
+        "ts": 197.4,
+        "startSec": 197.4
+      },
+      {
+        "speaker": "female",
+        "text": "从代码审查的效率提升，到科学计算的突破，本周的技术动态都在强调一件事：工程落地正在变得更加精细和务实。",
+        "ts": 216.9,
+        "startSec": 216.9
+      },
+      {
+        "speaker": "male",
+        "text": "是的，无论是追求更低的 Token 消耗，还是更可靠的人类监督，行业都在从盲目追求规模转向优化实际效能。希望今天的梳理能给你带来一些启发。",
+        "ts": 226.8,
+        "startSec": 226.8
+      },
+      {
+        "speaker": "female",
+        "text": "感谢收听本期的《晨间信号》，我们下期再见。",
+        "ts": 240.5,
+        "startSec": 240.5
+      }
+    ],
+    "audioUrl": "audio/2026-12-21.mp3",
+    "durationSec": 244.6,
+    "createdAt": "2026-12-21T04:11:10.148326+08:00"
+  },
+  {
     "id": "2026-12-20",
     "date": "2026-12-20",
     "ep": "EP 14",

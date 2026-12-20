@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 15 | 智能体研究监督、AI 代码审核与前沿决策模型</title>
+      <guid isPermaLink="false">morning-signal-2026-12-21</guid>
+      <pubDate>Mon, 21 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期晨间信号探讨了 2026 年 12 月中旬 AI 领域的最新进展。首先关注 OpenAI 对智能体辅助 AI 研究中人类监督机制的量化追踪，以及 ChatGPT 引入的 Intelligent UI 架构。同时，我们剖析了软件工程领域的效率变革——Qodo 采用新模型实现代码审查提速与 Token 消耗减半。此外，Google DeepMind 推出的 Gemini Decision 2 决策模型和 Lyria 4 音乐共创工具，也展示了多模态技术在科学与创意领域的边界延伸。这些进展不仅重塑了开发者的日常工作流，也让我们重新审视人机协作中的效率与边界。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-21.mp3" length="2936204" type="audio/mpeg" />
+      <itunes:duration>04:05</itunes:duration>
+      <itunes:episode>15</itunes:episode>
+    </item>
+    <item>
       <title>EP 14 | AI 发展加速度、推理芯片新突破与数字安全边界</title>
       <guid isPermaLink="false">morning-signal-2026-12-20</guid>
       <pubDate>Sun, 20 Dec 2026 08:00:00 +0800</pubDate>
