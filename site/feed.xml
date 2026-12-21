@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 16 | AI 赋能物理学突破、桌面操作系统级代理与长寿科学的重构</title>
+      <guid isPermaLink="false">morning-signal-2026-12-22</guid>
+      <pubDate>Tue, 22 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期晨间信号聚焦 2026 年 12 月底的科技前沿动态。我们探讨了 OpenAI 发布的 Voyager 与利用 GPT-Ada 解决数十年来物理学难题的最新进展，分析了 ChatGPT 能够实时看懂并操作 Mac 的“Skydive”代理功能，以及 Google DeepMind 借助 Gemini 4 加速科学研究的突破。此外，节目还盘点了科技评论界对 2026 年最差技术的反思，以及打破影视套路、重构长寿科学叙事的最新思考。在技术狂飙突进的当下，我们将理性审视每一项工程背后的真实边界与现实影响。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-22.mp3" length="2428172" type="audio/mpeg" />
+      <itunes:duration>03:22</itunes:duration>
+      <itunes:episode>16</itunes:episode>
+    </item>
+    <item>
       <title>EP 15 | 智能体研究监督、AI 代码审核与前沿决策模型</title>
       <guid isPermaLink="false">morning-signal-2026-12-21</guid>
       <pubDate>Mon, 21 Dec 2026 08:00:00 +0800</pubDate>

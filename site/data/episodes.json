@@ -1,5 +1,150 @@
 [
   {
+    "id": "2026-12-22",
+    "date": "2026-12-22",
+    "ep": "EP 16",
+    "publishAt": "2026-12-22T08:00:00+08:00",
+    "audioBytes": 2428172,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 22 日 · 星期二",
+    "shortDate": "12.22",
+    "title": "AI 赋能物理学突破、桌面操作系统级代理与长寿科学的重构",
+    "summary": "本期晨间信号聚焦 2026 年 12 月底的科技前沿动态。我们探讨了 OpenAI 发布的 Voyager 与利用 GPT-Ada 解决数十年来物理学难题的最新进展，分析了 ChatGPT 能够实时看懂并操作 Mac 的“Skydive”代理功能，以及 Google DeepMind 借助 Gemini 4 加速科学研究的突破。此外，节目还盘点了科技评论界对 2026 年最差技术的反思，以及打破影视套路、重构长寿科学叙事的最新思考。在技术狂飙突进的当下，我们将理性审视每一项工程背后的真实边界与现实影响。",
+    "topics": [
+      {
+        "title": "OpenAI 推出 Voyager 与 GPT-Ada 攻克物理学难题",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/voyager"
+      },
+      {
+        "title": "ChatGPT 新功能 Skydive 实现实时操作 Mac 桌面",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/meet-skydive"
+      },
+      {
+        "title": "Google DeepMind 利用 Gemini 4 加速前沿科学研究",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/how-gemini-4-is-helping-scientists-accelerate-their-research/"
+      },
+      {
+        "title": "麻省理工科技评论评出二零二六年度六大最差技术",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/21/1154259/the-six-worst-technologies-of-2026/"
+      },
+      {
+        "title": "影视作品中长寿追求者形象的反思与现实重构",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/18/1153942/why-people-arent-always-onboard-with-longevity-research/"
+      },
+      {
+        "title": "二零二六全球人工智能发展图景与十张核心图表",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/17/1153824/the-download-ai-2026-charts-china-rare-earths/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二六年十二月二十二日，星期二。过去几天，人工智能在基础科学和操作系统层面的渗透速度，依然在刷新我们的认知。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "对，OpenAI 最近动作频频。他们不仅推出了旨在解决长期难题的全新项目 Voyager，还通过 GPT-Ada 帮助物理学家在模拟加速宇宙和实时模拟标准模型上取得了实质性进展。",
+        "ts": 15.0,
+        "startSec": 15.0
+      },
+      {
+        "speaker": "female",
+        "text": "物理学界困扰几十年的问题，正在被大模型当成代码和公式来拆解。这种能力已经从纯文本推理，正式跨入到硬核科学建模的工程实践中。",
+        "ts": 30.6,
+        "startSec": 30.6
+      },
+      {
+        "speaker": "male",
+        "text": "更让人侧目的是他们对应用边界的拓展。比如刚刚亮相的 Skydive，它能让 ChatGPT 实时看到并操作你的 Mac 桌面。你只需要给出文字或语音指令，它就能在你的电脑里直接工作。",
+        "ts": 42.4,
+        "startSec": 42.4
+      },
+      {
+        "speaker": "female",
+        "text": "从网页聊天框走向操作系统级代理，这意味着 AI 正在接管我们的本地工作流。但这也带出一个老生常谈的安全边界问题：当一个大模型可以直接操作你的本地文件和应用时，我们对它的监督成本其实是被无限放大了。",
+        "ts": 58.7,
+        "startSec": 58.7
+      },
+      {
+        "speaker": "male",
+        "text": "这种技术下沉不仅发生在 OpenAI 这边。Google DeepMind 的 Gemini 4 最近也在加速科学家的研究进程，从细胞生物学到量子算法，大模型正在变成全行业通用的科研加速器。",
+        "ts": 77.2,
+        "startSec": 77.2
+      },
+      {
+        "speaker": "female",
+        "text": "技术越是狂飙，客观的反思就越显珍贵。麻省理工科技评论最近盘点了二零二六年的六大最差技术与产品失误，把那些急于落地却酿成隐患的商业化尝试狠狠鞭笞了一番。",
+        "ts": 92.7,
+        "startSec": 92.7
+      },
+      {
+        "speaker": "male",
+        "text": "这份年度黑榜很有价值。它提醒我们，科技行业的冲动往往伴随着巨大的负外部性，无论是数据中心的碳排放还是仓促上线的自动化工具，都曾引发过行业震荡。",
+        "ts": 107.2,
+        "startSec": 107.2
+      },
+      {
+        "speaker": "female",
+        "text": "除了技术落地和反思，文化观念也在发生微妙变化。比如科技评论对“长寿科学”叙事的重新审视。长期以来，影视作品里的长寿追求者总会被贴上反派标签，付出凄惨代价。",
+        "ts": 122.4,
+        "startSec": 122.4
+      },
+      {
+        "speaker": "male",
+        "text": "这种刻板印象正在被打破。随着生物医学的进步，普通人对延缓衰老和对抗身体机能退化的诉求，开始剥离掉猎奇和贪婪的滤镜，回归到理性的健康管理。",
+        "ts": 137.3,
+        "startSec": 137.3
+      },
+      {
+        "speaker": "female",
+        "text": "这其实跟我们在职场和生活中面对 AI 的心态很像。我们不再盲目追求一夜暴富或彻底的效率神话，而是开始在技术工具与人类判断力之间寻找平衡。",
+        "ts": 151.8,
+        "startSec": 151.8
+      },
+      {
+        "speaker": "male",
+        "text": "正如 OpenAI 的十张年度图表所展示的那样，二零二六年的 AI 已经从概念炒作过渡到全面渗透。无论是大规模的网络安全挑战，还是代码审查与科学研究的效率翻倍，分化正在加剧。",
+        "ts": 164.5,
+        "startSec": 164.5
+      },
+      {
+        "speaker": "female",
+        "text": "对我们普通人来说，理解这些底层信号的意义在于，不要被狂热的营销词汇裹挟，也不要被悲观的黑榜吓退。看清技术真正能做什么、不能做什么，才是应对不确定性最好的方法。",
+        "ts": 181.4,
+        "startSec": 181.4
+      },
+      {
+        "speaker": "male",
+        "text": "感谢收听本期晨间信号。我是陈默。",
+        "ts": 196.7,
+        "startSec": 196.7
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。我们明天见。",
+        "ts": 200.1,
+        "startSec": 200.1
+      }
+    ],
+    "audioUrl": "audio/2026-12-22.mp3",
+    "durationSec": 202.3,
+    "createdAt": "2026-12-22T01:31:49.748963+08:00"
+  },
+  {
     "id": "2026-12-21",
     "date": "2026-12-21",
     "ep": "EP 15",
