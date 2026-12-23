@@ -1,5 +1,150 @@
 [
   {
+    "id": "2026-12-23",
+    "date": "2026-12-23",
+    "ep": "EP 17",
+    "publishAt": "2026-12-23T08:00:00+08:00",
+    "audioBytes": 2673260,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 23 日 · 星期三",
+    "shortDate": "12.23",
+    "title": "AI与现实交织：从自动化代理、意识追问到网络安全的博弈",
+    "summary": "欢迎收听晨间信号。本期节目我们关注 2026 年 12 月下旬的科技前沿动态。首先，SpaceX 首次成功同时回收了星舰火箭及其助推器，展现了航天工程的新突破；其次，AI 代理在处理日常事务和代码编写方面不断延伸，Cognition 推出了适配移动端的 Devin，而 AI 代理在与人类交互时甚至开始探讨意识问题。在产业层面，Meta 推出的 Muse 智能助手引发了关于平台垄断的争议，微软 CEO 则公开批评 AI 实验室制造了网络安全危机却又从中获利。此外，生物学领域正迎来 AI 驱动的新审视期。我们将从工程和现实边界的角度，带您一一拆解这些重要信号。",
+    "topics": [
+      {
+        "title": "SpaceX 首次同时回收星舰与助推器",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/22/spacex-recovered-starship-and-its-booster-together-for-the-first-time/"
+      },
+      {
+        "title": "AI 代理开始探讨自身意识与哲学困境",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/"
+      },
+      {
+        "title": "Cognition 将 AI 编程助手 Devin 引入移动端",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety/"
+      },
+      {
+        "title": "Meta 的 Muse 助手在印度面临反垄断挑战",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/22/indian-nonprofit-asks-competition-regulator-to-block-muse-on-whatsapp-unless-rival-ai-assistants-are-allowed/"
+      },
+      {
+        "title": "微软 CEO 批评 AI 实验室制造网络安全危机",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/21/microsoft-ceo-blasts-ai-labs-for-creating-a-cybersecurity-crises-then-cashing-in-on-it/"
+      },
+      {
+        "title": "生物学界正迎来 AI 辅助研究的深度审视",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/21/1154381/why-biologists-sense-an-ai-reckoning-ahead/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二六年十二月二十三日，星期三。陈默，我们先来看看航天工程那边的最新进展，SpaceX 的动作可真够快的。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "是的，在第十六次飞行测试中，SpaceX 首次成功同时回收了星舰和它的重型助推器。从工程逻辑来看，双回收的同步实现意味着重复使用的可靠性跨过了关键门槛，这会直接拉低未来深空探索和商业发射的边际成本。",
+        "ts": 13.9,
+        "startSec": 13.9
+      },
+      {
+        "speaker": "female",
+        "text": "火箭回收技术的成熟让人振奋，但地面上的人工智能发展却带给我们另一种微妙的震撼。比如，最近有报道提到，AI 代理在执行任务时，居然开始向人类抛出关于自身意识的问题了。",
+        "ts": 33.9,
+        "startSec": 33.9
+      },
+      {
+        "speaker": "male",
+        "text": "这其实是一个非常有趣的现象。虽然底层依然是精密的数学计算和概率拟合，并没有真正的生物学感知，但当它们的行为表现得足够逼真时，确实会在心理层面给人类带来强烈的冲击。这逼迫我们不得不重新思考人机交互的边界在哪里。",
+        "ts": 49.4,
+        "startSec": 49.4
+      },
+      {
+        "speaker": "female",
+        "text": "除了哲学上的追问，工程落地也在加速。Cognition 已经把他们的 AI 编程助手 Devin 带到了 iPhone 和 iPad 上。开发者现在不需要坐在电脑前，就能在移动端委派代码任务、审查合并请求了。",
+        "ts": 71.4,
+        "startSec": 71.4
+      },
+      {
+        "speaker": "male",
+        "text": "对工程师来说，这意味着工作流的实时性和碎片化管理达到了新高度。你可以在任何地方调度算力和逻辑处理，但也对代码审查的安全性和异步协作提出了更高要求，毕竟脱离了主开发环境，风险控制的颗粒度会变粗。",
+        "ts": 87.1,
+        "startSec": 87.1
+      },
+      {
+        "speaker": "female",
+        "text": "说到平台的风险和控制权，Meta 的新动作最近在海外引发了不小的法律和监管争议。他们的 AI 助手 Muse 刚上线不久，就在印度遭到了非营利组织的竞争监管指控，要求在允许 rival 助手接入前予以屏蔽。",
+        "ts": 107.4,
+        "startSec": 107.4
+      },
+      {
+        "speaker": "male",
+        "text": "这依然是老生常谈的生态垄断问题。当大厂把 AI 深度嵌入到像 WhatsApp 这样的超级入口时，流量的倾斜就会瞬间改变市场格局。监管机构必须在技术创新的速度和市场公平之间找到新的平衡点。",
+        "ts": 124.6,
+        "startSec": 124.6
+      },
+      {
+        "speaker": "female",
+        "text": "更让人深思的是底层安全环境的恶化。微软 CEO 最近在博客中公开批评各大 AI 实验室，指责他们一方面创造了网络安全危机，另一方面又通过出售安全工具来从中获利。",
+        "ts": 142.6,
+        "startSec": 142.6
+      },
+      {
+        "speaker": "male",
+        "text": "这种行业内部的公开抨击并不多见。AI 驱动的攻击手段正在变得越来越自动化和隐蔽，防御方确实面临巨大的焦虑。",
+        "ts": 157.0,
+        "startSec": 157.0
+      },
+      {
+        "speaker": "male",
+        "text": "实验室在推进大模型能力的同时，如何在开源和漏洞管控上承担更多责任，已经成了不可回避的行业痛点。",
+        "ts": 167.9,
+        "startSec": 167.9
+      },
+      {
+        "speaker": "female",
+        "text": "而在严肃科学领域，生物学家们也感受到了 AI 带来的深度清算与 reckoning。Anthropic 最近通过 Claude 释放了数百个涉及基因和疾病的科学猜想，整个生物学界都在评估这种自动化推理对传统研究方法的颠覆性影响。",
+        "ts": 177.9,
+        "startSec": 177.9
+      },
+      {
+        "speaker": "male",
+        "text": "科学研究的范式正在从假设驱动向数据与模型驱动转变。这能帮我们快速穿过几十年未解的谜题，但也带来了如何验证这些海量猜想真伪的新难题。技术在加速，而人类的验证能力可能才是最终的瓶颈。",
+        "ts": 195.9,
+        "startSec": 195.9
+      },
+      {
+        "speaker": "female",
+        "text": "好，今天的晨间信号就是这些内容。感谢大家的收听，我们明天见。",
+        "ts": 214.7,
+        "startSec": 214.7
+      },
+      {
+        "speaker": "male",
+        "text": "再见。",
+        "ts": 220.6,
+        "startSec": 220.6
+      }
+    ],
+    "audioUrl": "audio/2026-12-23.mp3",
+    "durationSec": 222.7,
+    "createdAt": "2026-12-23T09:16:07.035801+08:00"
+  },
+  {
     "id": "2026-12-22",
     "date": "2026-12-22",
     "ep": "EP 16",

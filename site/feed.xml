@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 17 | AI与现实交织：从自动化代理、意识追问到网络安全的博弈</title>
+      <guid isPermaLink="false">morning-signal-2026-12-23</guid>
+      <pubDate>Wed, 23 Dec 2026 08:00:00 +0800</pubDate>
+      <description>欢迎收听晨间信号。本期节目我们关注 2026 年 12 月下旬的科技前沿动态。首先，SpaceX 首次成功同时回收了星舰火箭及其助推器，展现了航天工程的新突破；其次，AI 代理在处理日常事务和代码编写方面不断延伸，Cognition 推出了适配移动端的 Devin，而 AI 代理在与人类交互时甚至开始探讨意识问题。在产业层面，Meta 推出的 Muse 智能助手引发了关于平台垄断的争议，微软 CEO 则公开批评 AI 实验室制造了网络安全危机却又从中获利。此外，生物学领域正迎来 AI 驱动的新审视期。我们将从工程和现实边界的角度，带您一一拆解这些重要信号。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-23.mp3" length="2673260" type="audio/mpeg" />
+      <itunes:duration>03:43</itunes:duration>
+      <itunes:episode>17</itunes:episode>
+    </item>
+    <item>
       <title>EP 16 | AI 赋能物理学突破、桌面操作系统级代理与长寿科学的重构</title>
       <guid isPermaLink="false">morning-signal-2026-12-22</guid>
       <pubDate>Tue, 22 Dec 2026 08:00:00 +0800</pubDate>
