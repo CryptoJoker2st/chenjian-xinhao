@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 18 | 晨间信号：AI 智能体接管研发、金融大模型升级与网络安全新危机</title>
+      <guid isPermaLink="false">morning-signal-2026-12-24</guid>
+      <pubDate>Thu, 24 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期节目聚焦人工智能在各行业的深度渗透与伴随而来的安全挑战。首先关注 Anthropic 内部由 AI 智能体主导研发的现状与人类研究者的反思；其次探讨 OpenAI 推出的 GPT-六点三 Astra 如何大幅提升金融推理效率；接着剖析 Cloudflare 报告中因 AI 攻击泛滥导致的网络安全危机与自动化漏洞修补方案；随后关注特斯拉向私人客户交付无方向盘的 Cybercab 及其面临的监管压力；然后了解 OpenAI 的 GPT-Ada 助力物理学家模拟标准模型的进展；最后讨论 Friend 推出月费高达九百九十九美元的 AI 吊坠跑腿功能。通过这些动态，我们审视技术边界扩展与现实风险的碰撞。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-24.mp3" length="3093740" type="audio/mpeg" />
+      <itunes:duration>04:18</itunes:duration>
+      <itunes:episode>18</itunes:episode>
+    </item>
+    <item>
       <title>EP 17 | AI与现实交织：从自动化代理、意识追问到网络安全的博弈</title>
       <guid isPermaLink="false">morning-signal-2026-12-23</guid>
       <pubDate>Wed, 23 Dec 2026 08:00:00 +0800</pubDate>

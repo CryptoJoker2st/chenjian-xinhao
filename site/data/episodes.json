@@ -1,5 +1,150 @@
 [
   {
+    "id": "2026-12-24",
+    "date": "2026-12-24",
+    "ep": "EP 18",
+    "publishAt": "2026-12-24T08:00:00+08:00",
+    "audioBytes": 3093740,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 24 日 · 星期四",
+    "shortDate": "12.24",
+    "title": "晨间信号：AI 智能体接管研发、金融大模型升级与网络安全新危机",
+    "summary": "本期节目聚焦人工智能在各行业的深度渗透与伴随而来的安全挑战。首先关注 Anthropic 内部由 AI 智能体主导研发的现状与人类研究者的反思；其次探讨 OpenAI 推出的 GPT-六点三 Astra 如何大幅提升金融推理效率；接着剖析 Cloudflare 报告中因 AI 攻击泛滥导致的网络安全危机与自动化漏洞修补方案；随后关注特斯拉向私人客户交付无方向盘的 Cybercab 及其面临的监管压力；然后了解 OpenAI 的 GPT-Ada 助力物理学家模拟标准模型的进展；最后讨论 Friend 推出月费高达九百九十九美元的 AI 吊坠跑腿功能。通过这些动态，我们审视技术边界扩展与现实风险的碰撞。",
+    "topics": [
+      {
+        "title": "Anthropic 内部 AI 智能体主导研发与人类研究者的挑战",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/"
+      },
+      {
+        "title": "OpenAI 推出 GPT-六点三 Astra 赋能金融服务与推理",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/chatgpt-financial-services-updates"
+      },
+      {
+        "title": "Cloudflare 报告指出 AI 黑客攻击导致安全响应呼叫激增",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/23/inside-lucids-race-to-mass-produce-robotaxis-for-uber/"
+      },
+      {
+        "title": "特斯拉向私人客户交付首辆无方向盘 Cybercab",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/23/tesla-delivers-its-first-cybercab-to-a-private-customer/"
+      },
+      {
+        "title": "OpenAI 的 GPT-Ada 助力物理学家推进前沿科学模拟",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/gpt-ada-physics"
+      },
+      {
+        "title": "AI 伴侣设备 Friend 推出高端代办跑腿功能",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二六年十二月二十四日，星期四。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "清晨好。今天我们依然从几条重要的科技信号切入。首先来看人工智能在研发一线的真实生态。根据 TechCrunch 的报道，在 Anthropic 内部，数以万计的智能体已经在很大程度上接管了日常运行，而人类员工则在努力跟上这个节奏。",
+        "ts": 7.6,
+        "startSec": 7.6
+      },
+      {
+        "speaker": "female",
+        "text": "这个画面听起来有点科幻，但也带着强烈的现实压迫感。当系统开始自己运转，人类到底是站在了驾驶位上，还是被远远甩在了后面？独立研究者的报告指出，这种由智能体驱动的运行模式，正在彻底改变前沿实验室的组织结构。",
+        "ts": 28.7,
+        "startSec": 28.7
+      },
+      {
+        "speaker": "male",
+        "text": "技术本质上是在把决策链条极大压缩。不仅是研发实验室，商业应用领域也在发生剧烈变化。OpenAI 最近推出了针对金融服务的全新 ChatGPT，搭载了 GPT-六点三 Astra 模型，具备更强的金融推理、公司筛选和搜索能力。",
+        "ts": 48.3,
+        "startSec": 48.3
+      },
+      {
+        "speaker": "female",
+        "text": "我注意到，像 Hebbia 这样的金融客户反馈说，使用新版本后，团队得出正确答案所需的步骤减少了百分之四十。这对于每天被海量财报和数字淹没的分析师来说，意味着他们可以把时间花在判断数字背后的商业意义上，而不是拼凑数据本身。",
+        "ts": 68.2,
+        "startSec": 68.2
+      },
+      {
+        "speaker": "male",
+        "text": "工具变快的同时，安全防线的压力也在几何级数上升。Cloudflare 的最新报告显示，由于 AI 黑客攻击的普及，他们在十二月份收到的网络攻击响应求助电话激增了三千倍。",
+        "ts": 88.8,
+        "startSec": 88.8
+      },
+      {
+        "speaker": "female",
+        "text": "这是一个非常危险的信号。AI 驱动的攻击工具让恶意行为者能够以极高速度寻找并利用安全漏洞，这迫使整个行业必须用同样的自动化对抗手段来修补漏洞。比如 Palo Alto Networks 选择收购 Terra Security，就是为了应对这种由 AI 引发的安全威胁。",
+        "ts": 104.6,
+        "startSec": 104.6
+      },
+      {
+        "speaker": "male",
+        "text": "攻防转换的速度已经由算法决定了。而在物理世界里，自动驾驶的落地也在迈出充满争议的一步。特斯拉最近向一位私人客户交付了首辆 Cybercab——也就是那辆没有方向盘和踏板的两座机器人出租车。",
+        "ts": 125.1,
+        "startSec": 125.1
+      },
+      {
+        "speaker": "female",
+        "text": "虽然交付仪式已经完成，但别忘了，联邦层面对于这款车是否完全符合安全标准的调查还在进行中。把完全没有人类干预手段的车辆直接交到私人用户手里，这种激进的商业化尝试，往往伴随着巨大的法律和伦理边界测试。",
+        "ts": 143.8,
+        "startSec": 143.8
+      },
+      {
+        "speaker": "male",
+        "text": "技术在重塑交通的同时，也在向基础科学渗透。OpenAI 的 GPT-Ada 最近在物理学界引起了关注，它协助物理学家建立加速宇宙的模型，并向实时模拟标准模型的目标迈近了一步。",
+        "ts": 162.8,
+        "startSec": 162.8
+      },
+      {
+        "speaker": "female",
+        "text": "科学研究的范式确实在被大模型改写。不管是模拟物理宇宙，还是像他们用 GPT-Ada 在两周内从头构建出两款游戏，AI 正在成为各行各业的基础构造工具。不过，当工具变得无所不能时，我们对它的掌控力是否还在？",
+        "ts": 179.1,
+        "startSec": 179.1
+      },
+      {
+        "speaker": "male",
+        "text": "这是一个需要长期追踪的问题。最后我们来看一个偏向个人消费端的动态。主打 AI 伴侣挂坠的创业公司 Friend 最近推出了高级订阅服务，每个月收费高达九百九十九美元，开始为用户处理网页浏览和购物等跑腿任务。",
+        "ts": 197.3,
+        "startSec": 197.3
+      },
+      {
+        "speaker": "female",
+        "text": "千元美金一个月的月费，确实让人咋舌。从最初的情感陪伴挂坠，到现在的全功能个人代办，这类硬件正在试图找到一条高客单价的商业化路径。只是当硬件变成一个昂贵的随身助理时，普通人究竟愿意为多大程度的便利买单，市场很快会给出答案。",
+        "ts": 217.4,
+        "startSec": 217.4
+      },
+      {
+        "speaker": "male",
+        "text": "回顾今天的信号，从实验室里狂奔的智能体，到金融与安全的极限拉扯，再到私人车库里的无方向盘汽车，技术正在以前所未有的速度跨越边界。",
+        "ts": 238.7,
+        "startSec": 238.7
+      },
+      {
+        "speaker": "female",
+        "text": "保持警惕，理解本质。感谢收听今天的晨间信号，我们明天见。",
+        "ts": 252.3,
+        "startSec": 252.3
+      }
+    ],
+    "audioUrl": "audio/2026-12-24.mp3",
+    "durationSec": 257.7,
+    "createdAt": "2026-12-24T05:42:15.098607+08:00"
+  },
+  {
     "id": "2026-12-23",
     "date": "2026-12-23",
     "ep": "EP 17",
