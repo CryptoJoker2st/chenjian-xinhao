@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 19 | 全双工交互与隐私边界，AI 时代的个人重塑</title>
+      <guid isPermaLink="false">morning-signal-2026-12-25</guid>
+      <pubDate>Fri, 25 Dec 2026 08:00:00 +0800</pubDate>
+      <description>今天是二零二六年十二月二十五日，星期五。本期《晨间信号》聊六件事：OpenAI 推出支持全双工视频的交互能力，并与芯片公司 Etched 在二十八小时内大幅拉高推理效率；荷兰法院因公共隐私风险禁售 Meta 智能眼镜；航油价格翻倍背景下，作物制取可持续航空燃油引发反思；待办应用 Things 接入主流 AI 助手；最后借一场由 AI 统筹的千人大会，聊聊普通人在“未来冲击”下的工作边界与自我成长。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-25.mp3" length="3361868" type="audio/mpeg" />
+      <itunes:duration>04:40</itunes:duration>
+      <itunes:episode>19</itunes:episode>
+    </item>
+    <item>
       <title>EP 18 | 晨间信号：AI 智能体接管研发、金融大模型升级与网络安全新危机</title>
       <guid isPermaLink="false">morning-signal-2026-12-24</guid>
       <pubDate>Thu, 24 Dec 2026 08:00:00 +0800</pubDate>

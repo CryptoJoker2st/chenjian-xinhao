@@ -1,5 +1,186 @@
 [
   {
+    "id": "2026-12-25",
+    "date": "2026-12-25",
+    "ep": "EP 19",
+    "publishAt": "2026-12-25T08:00:00+08:00",
+    "audioBytes": 3361868,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 25 日 · 星期五",
+    "shortDate": "12.25",
+    "title": "全双工交互与隐私边界，AI 时代的个人重塑",
+    "summary": "今天是二零二六年十二月二十五日，星期五。本期《晨间信号》聊六件事：OpenAI 推出支持全双工视频的交互能力，并与芯片公司 Etched 在二十八小时内大幅拉高推理效率；荷兰法院因公共隐私风险禁售 Meta 智能眼镜；航油价格翻倍背景下，作物制取可持续航空燃油引发反思；待办应用 Things 接入主流 AI 助手；最后借一场由 AI 统筹的千人大会，聊聊普通人在“未来冲击”下的工作边界与自我成长。",
+    "topics": [
+      {
+        "title": "OpenAI 推出支持全双工视频的 GPT-Live 一点二",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2"
+      },
+      {
+        "title": "OpenAI 与芯片公司 Etched 合作大幅提升推理速度",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/faster-inference-with-etched"
+      },
+      {
+        "title": "荷兰法院因公共隐私风险裁定禁售 Meta 智能眼镜",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/24/dutch-court-bans-sale-of-meta-pervert-glasses-citing-public-privacy-risks/"
+      },
+      {
+        "title": "航油价格翻倍下作物制取航空燃油的争议",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/23/1153980/crop-based-jet-fuel-saf/"
+      },
+      {
+        "title": "待办应用 Things 正式打通 ChatGPT 与 Claude",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/24/popular-to-do-app-things-now-works-with-chatgpt-and-claude/"
+      },
+      {
+        "title": "AI 统筹千人大会引发的未来冲击与自我重塑",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是十二月二十五日，星期五。先看交互体验的变化。OpenAI 发布了 GPT-Live 一点二，把全双工视频正式带进了 ChatGPT 和 API。简单说，它能一边看你分享的画面，一边实时听和说。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "重点在全双工。以前语音或视频大多是轮流发言，你说完停顿，模型算完再回。全双工意味着视觉和听觉通道同时在线，模型在看画面、听声音的同时就能组织回应，工程上对低延迟和流式同步的要求非常高。",
+        "ts": 19.1,
+        "startSec": 19.1
+      },
+      {
+        "speaker": "female",
+        "text": "对普通人来说，这很像多了一个随时看得到你桌面的帮手，修东西或学软件都能直接指导。但画面一直传给云端，家里或电脑屏幕上闪过的隐私怎么保护，边界得想清楚。",
+        "ts": 38.5,
+        "startSec": 38.5
+      },
+      {
+        "speaker": "male",
+        "text": "说到推理速度，OpenAI 还和芯片公司 Etched 合作了一次优化。他们只用二十八小时，就写出了一个 Kimi-K3 内核，在 Etched 芯片上跑出了接近估算上限百分之九十七的推理速度。",
+        "ts": 53.1,
+        "startSec": 53.1
+      },
+      {
+        "speaker": "female",
+        "text": "二十八小时就逼近性能上限，说明新芯片的软件适配门槛在快速降低。对用户而言，底层算力效率提上来，未来像全双工视频这类高耗能功能，延迟会更低，使用成本也有空间往下走。",
+        "ts": 69.3,
+        "startSec": 69.3
+      },
+      {
+        "speaker": "male",
+        "text": "技术跑得很快，但硬件落地碰上了法规红线。荷兰一家法院最近裁定禁售 Meta 的智能眼镜，理由是存在公共隐私风险。",
+        "ts": 85.0,
+        "startSec": 85.0
+      },
+      {
+        "speaker": "female",
+        "text": "争议的焦点很现实：联网穿戴设备可以随时录制，但路人却没有办法选择退出或拒绝被拍，报道里甚至用了“偷拍眼镜”这样刺眼的词。在公共空间里，被无感记录的担忧不是一个小提示灯就能打消的。",
+        "ts": 96.1,
+        "startSec": 96.1
+      },
+      {
+        "speaker": "male",
+        "text": "确实，当拍摄设备隐身到日常配饰里，单靠厂商自律很难建立社会信任，法律明确划出禁区几乎是必然结果。",
+        "ts": 113.4,
+        "startSec": 113.4
+      },
+      {
+        "speaker": "female",
+        "text": "接着把目光转向能源和出行。麻省理工科技评论探讨了一个现实难题：过去一年航空燃油价格几乎翻倍，于是很多人把希望寄托在玉米、大豆这类作物制取的可持续航空燃油上。",
+        "ts": 123.6,
+        "startSec": 123.6
+      },
+      {
+        "speaker": "male",
+        "text": "听起来既环保又能缓解油价压力，但文章明确指出这种路线本身存在问题。至于具体卡在土地占用、粮食竞争还是全周期碳排放数据上，目前公开的简报细节有限，我们不做猜测，但绿色标签并不自动等于最优解。",
+        "ts": 138.7,
+        "startSec": 138.7
+      },
+      {
+        "speaker": "female",
+        "text": "说到底，航油价格翻倍最终会体现在普通人的机票账单上。如果替代燃料在成本和真实减排上算不清账，旅客和环境都得跟着买单。",
+        "ts": 158.6,
+        "startSec": 158.6
+      },
+      {
+        "speaker": "male",
+        "text": "再来看一个和日常工作直接相关的变化。很受欢迎的待办应用 Things，现在可以和 ChatGPT 以及 Claude 打通了。",
+        "ts": 169.9,
+        "startSec": 169.9
+      },
+      {
+        "speaker": "female",
+        "text": "用起来很直接，用户可以直接让 AI 助手在 Things 里新建待办、整理项目、安排日程。以前我们得手动把零散对话拆成任务，现在一句话就能同步过去。",
+        "ts": 179.9,
+        "startSec": 179.9
+      },
+      {
+        "speaker": "male",
+        "text": "从工具设计看，这是大模型进一步下沉到个人工作流。它不再只是聊天窗口，而是直接操作你的任务系统。",
+        "ts": 192.7,
+        "startSec": 192.7
+      },
+      {
+        "speaker": "female",
+        "text": "不过效率越高，人越容易陷入一种忙碌错觉：把清单填得很满，却忘了先问一句，这件事到底值不值得做。",
+        "ts": 202.8,
+        "startSec": 202.8
+      },
+      {
+        "speaker": "male",
+        "text": "这恰好引出今天最后一条话题，关于 AI 带来的“未来冲击”。约翰斯·霍普金斯大学的历史教授路易斯·海曼，在马里兰州海滩陪儿子度假时，Anthropic 的 Claude 正在后台忙碌，帮他统筹了一千六百多人的大型会议。",
+        "ts": 211.9,
+        "startSec": 211.9
+      },
+      {
+        "speaker": "female",
+        "text": "人陪在家人身边，机器在后台办完千人大会，这种反差难怪让报道用“极端的未来冲击”来形容。以前大家总怕技术让人更累，现在却发现它能接管整套复杂的组织协调。",
+        "ts": 231.7,
+        "startSec": 231.7
+      },
+      {
+        "speaker": "male",
+        "text": "但冲击感恰恰来自自我定位的动摇。当协调、排期、写文档都能外包出去，一个人在工作里的不可替代性就不再是“能干多少活”，而是提出真问题、建立信任以及做最终判断。",
+        "ts": 246.3,
+        "startSec": 246.3
+      },
+      {
+        "speaker": "female",
+        "text": "是的，工具越能干，我们越要练习两件事：对外部世界守住隐私边界，对自己的时间守住选择的主动权。",
+        "ts": 262.9,
+        "startSec": 262.9
+      },
+      {
+        "speaker": "male",
+        "text": "好，今天的晨间信号就聊到这里。感谢收听，祝你周五愉快，我们下期再见。",
+        "ts": 271.8,
+        "startSec": 271.8
+      },
+      {
+        "speaker": "female",
+        "text": "下期再见。",
+        "ts": 279.1,
+        "startSec": 279.1
+      }
+    ],
+    "audioUrl": "audio/2026-12-25.mp3",
+    "durationSec": 280.1,
+    "createdAt": "2026-12-25T01:32:24.778271+08:00"
+  },
+  {
     "id": "2026-12-24",
     "date": "2026-12-24",
     "ep": "EP 18",
