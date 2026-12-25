@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 20 | 晨间信号：当AI开始重构创作与科研的边界</title>
+      <guid isPermaLink="false">morning-signal-2026-12-26</guid>
+      <pubDate>Sat, 26 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期晨间信号聚焦AI技术的最新演进。我们探讨了OpenAI在动画创作与AI智能体行为研究上的新进展，分析了DeepMind在电网调度上的突破，并关注了AI在网络安全、科研辅助及生物追踪领域的实际应用。在技术迭代日新月异的今天，我们不仅要看到AI带来的生产力飞跃，更要冷静思考人类在这一进程中的监督边界与社会责任。从微观的细胞研究到宏观的电力调控，AI正成为重塑世界的关键变量。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-26.mp3" length="2767436" type="audio/mpeg" />
+      <itunes:duration>03:50</itunes:duration>
+      <itunes:episode>20</itunes:episode>
+    </item>
+    <item>
       <title>EP 19 | 全双工交互与隐私边界，AI 时代的个人重塑</title>
       <guid isPermaLink="false">morning-signal-2026-12-25</guid>
       <pubDate>Fri, 25 Dec 2026 08:00:00 +0800</pubDate>
