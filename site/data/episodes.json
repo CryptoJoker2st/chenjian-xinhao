@@ -1,5 +1,174 @@
 [
   {
+    "id": "2026-12-27",
+    "date": "2026-12-27",
+    "ep": "EP 21",
+    "publishAt": "2026-12-27T08:00:00+08:00",
+    "audioBytes": 3334508,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 27 日 · 星期日",
+    "shortDate": "12.27",
+    "title": "AI 与科学前沿的深水区：监管边界、自主科研与危机审视",
+    "summary": "欢迎收听晨间信号。今天是二零二六年十二月二十七日，星期日。本期节目我们把目光投向科技与科学前沿的深水区。我们将讨论OpenAI关于安全案例与自主科研监督的最新进展、Google深马带来的实时安全 oversight 机制、科学界因AI介入而面临的五大存在主义危机，以及边境监控数据背后的隐私与伦理反思。从大模型底层的风险边界到人类科学研究的范式重构，技术在加速，而清醒的审视同样刻不容缓。",
+    "topics": [
+      {
+        "title": "OpenAI 更新安全案例方法论以评估模型训练风险",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/openai-safety-cases-update"
+      },
+      {
+        "title": "OpenAI 追踪并度量人类对智能体辅助科学研究的监督机制",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/human-oversight-of-ai-research"
+      },
+      {
+        "title": "Google DeepMind 引入针对 AI 智能体的实时安全监督机制",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/"
+      },
+      {
+        "title": "麻省理工科技评论探讨科学界正面临的 AI 存在主义危机",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/23/1154783/the-download-ai-existential-crisis-science-open-records/"
+      },
+      {
+        "title": "科学家探讨 AI 赋能科研背景下的五大存在主义问题",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/22/1151371/ai-science-5-existential-questions-answered/"
+      },
+      {
+        "title": "MIT 科技评论公开美墨边境监控技术与死亡事件的底层数据",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/23/1154595/see-the-data-behind-our-investigation-of-deaths-at-the-border/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。听众朋友们周末好。今天我们要聊的话题，可能比以往任何时候都更接近技术发展底层的焦虑与反思。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "没错。最近无论是OpenAI还是Google DeepMind，都在安全案例和监督机制上频频动作。这说明整个行业正在从单纯追求性能，转向直面不确定性与风险边界。",
+        "ts": 12.5,
+        "startSec": 12.5
+      },
+      {
+        "speaker": "female",
+        "text": "我们先来看OpenAI在十二月二十二日公布的一份关于“安全案例”的更新。他们开始用结构化的安全案例来决定什么时候启动或者暂停训练。这在工程上意味着什么？",
+        "ts": 26.5,
+        "startSec": 26.5
+      },
+      {
+        "speaker": "male",
+        "text": "简单来说，就是把对齐、系统遏制和监控做成类似工业制造里的安全门槛。过去大家凭经验和直觉评估风险，现在他们试图建立一套可追踪的逻辑证据链。如果某些指标不达标，大模型训练就会被强制叫停。",
+        "ts": 40.5,
+        "startSec": 40.5
+      },
+      {
+        "speaker": "female",
+        "text": "这种机制不仅用在训练前，也渗透到了科研过程中。OpenAI在同一时段还发布了一份关于人类监督智能体辅助研究的报告，追踪Codex在设计实验时的决策，以及研究人员能识别出这些决策的频率。",
+        "ts": 59.8,
+        "startSec": 59.8
+      },
+      {
+        "speaker": "male",
+        "text": "这就是所谓的“人在回路中”。当AI开始自主设计实验，人类其实很难一眼看出它是不是在走捷径或者埋下隐患。报告追踪的数据显示，人类监督的盲区正在扩大，这意味着我们的审核工具必须同步升级。",
+        "ts": 76.2,
+        "startSec": 76.2
+      },
+      {
+        "speaker": "female",
+        "text": "无独有偶，Google DeepMind也在十二月二十二日推出了针对AI智能体的实时安全监督机制。看来两家头部机构在智能体走向高度自治的节点上，都感到了必须踩刹车的急迫性。",
+        "ts": 95.2,
+        "startSec": 95.2
+      },
+      {
+        "speaker": "male",
+        "text": "DeepMind的实时监督主要聚焦在智能体运行时的行为边界上。它不再只是事后审计，而是试图在执行复杂任务的过程中，对代理的行为进行动态拦截。对于企业和开发者来说，这意味着算力成本和安全架构要双管齐下。",
+        "ts": 109.7,
+        "startSec": 109.7
+      },
+      {
+        "speaker": "female",
+        "text": "这种技术下沉到科学研究领域，引发的震动就更深了。麻省理工科技评论最近有一篇深度报道指出，AI正在给科学界带来一场“存在主义危机”。",
+        "ts": 129.7,
+        "startSec": 129.7
+      },
+      {
+        "speaker": "male",
+        "text": "传统科学依赖假设、实验和同行评议。但当AI开始大规模自主生成数据、预测分子结构甚至独自完成研究时，科学的定义本身就被解构了。人类研究者可能会变成敲代码的旁观者，而不是理解自然规律的主体。",
+        "ts": 142.1,
+        "startSec": 142.1
+      },
+      {
+        "speaker": "female",
+        "text": "在这篇讨论“AI科学研究的五大存在主义问题”的文章里，提到了一个很根本的疑问：如果机器得出了一个无法被人类大脑直观理解的正确结论，这还算科学吗？",
+        "ts": 161.5,
+        "startSec": 161.5
+      },
+      {
+        "speaker": "male",
+        "text": "这就是工程逻辑和科学本质的碰撞。工程上讲究结果导向，只要有效就行；但科学讲究因果解释。如果黑箱算法包办了一切，我们失去的可能不仅仅是解释权，还有面对未知时的直觉。",
+        "ts": 175.2,
+        "startSec": 175.2
+      },
+      {
+        "speaker": "female",
+        "text": "除了纯粹的科学哲学危机，技术在现实社会中的滥用和透明度问题同样尖锐。MIT科技评论最近公开了一批关于美墨边境监控技术与移民死亡事件的底层数据。",
+        "ts": 192.5,
+        "startSec": 192.5
+      },
+      {
+        "speaker": "male",
+        "text": "这是一项沉重但必须被看见的调查。边境部署了大量高精尖的联邦监控设备，本意是维护安全，但当悲剧发生时，地方调查人员却很难获取这些联邦监控视频来还原真相。",
+        "ts": 205.9,
+        "startSec": 205.9
+      },
+      {
+        "speaker": "female",
+        "text": "技术在这里成了一个巨大的黑箱。先进的算法和摄像头看得到一切，却无法把真相带给死者的家属。数据公开之后，公众才有机会去审视这些技术背后的权力结构和问责机制。",
+        "ts": 221.9,
+        "startSec": 221.9
+      },
+      {
+        "speaker": "male",
+        "text": "从大模型的安全案例，到自主科研的伦理危机，再到边境监控的数据透明度，我们看到的是同一个核心：技术跑得太快，而制度、伦理和人类理解的速度远远没有跟上。",
+        "ts": 236.9,
+        "startSec": 236.9
+      },
+      {
+        "speaker": "female",
+        "text": "对于普通人而言，这意味着我们需要保持一种清醒的怀疑精神。无论是面对消费端的智能助手，还是科学界的宏大叙事，不要轻易放弃追问“为什么”的权利。",
+        "ts": 252.7,
+        "startSec": 252.7
+      },
+      {
+        "speaker": "male",
+        "text": "感谢收听本期的《晨间信号》。今天是星期日，祝大家拥有一个平静、有思考的周末。我们下期再见。",
+        "ts": 266.3,
+        "startSec": 266.3
+      },
+      {
+        "speaker": "female",
+        "text": "再见。",
+        "ts": 275.9,
+        "startSec": 275.9
+      }
+    ],
+    "audioUrl": "audio/2026-12-27.mp3",
+    "durationSec": 277.8,
+    "createdAt": "2026-12-27T04:25:44.270253+08:00"
+  },
+  {
     "id": "2026-12-26",
     "date": "2026-12-26",
     "ep": "EP 20",
