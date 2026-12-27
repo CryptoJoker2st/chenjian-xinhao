@@ -1,5 +1,168 @@
 [
   {
+    "id": "2026-12-28",
+    "date": "2026-12-28",
+    "ep": "EP 22",
+    "publishAt": "2026-12-28T08:00:00+08:00",
+    "audioBytes": 3764492,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 28 日 · 星期一",
+    "shortDate": "12.28",
+    "title": "晨间信号：GPT-6.3 赋能金融、密码学安全边界与年度科技复盘",
+    "summary": "本期节目聚焦 2026 年底的科技焦点。陈默与林清带你深度拆解：OpenAI 推出结合 GPT-6.3 Astra 的金融服务功能，谷歌 DeepMind 针对 Gemini 增加密码学安全防护，MIT 科技评论盘点的年度科技反思，以及物理学界如何借助 AI 突破数十年难题。我们将探讨这些前沿进展背后的工程逻辑、安全边界以及对现实生活与科研的深远影响。",
+    "topics": [
+      {
+        "title": "OpenAI 推出搭载 GPT-6.3 Astra 的金融服务升级",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/chatgpt-financial-services-updates"
+      },
+      {
+        "title": "GPT-Ada 助力物理学家攻克数十年难题",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/gpt-ada-physics"
+      },
+      {
+        "title": "谷歌为 Gemini 引入加密分析防护机制",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+      },
+      {
+        "title": "《麻省理工科技评论》盘点年度科技失误与生物学 AI 反思",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/22/1154532/the-download-worst-tech-2026-biology-ai-reckoning/"
+      },
+      {
+        "title": "沃达丰遭遇网络攻击泄露部分客户信息",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/27/vodafone-says-cyberattack-affected-limited-information-about-some-customers/"
+      },
+      {
+        "title": "亚太地区在年末拉响高规格网络安全警报",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二六年十二月二十八日，星期一。过去这一周，科技界迎来了年末的密集盘点与关键技术迭代。今天我们挑选了几条非常值得关注的动态，一起来聊聊它们的底层逻辑和现实影响。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "先来看 OpenAI 这边的最新动作。他们为金融服务领域推出了全新的 ChatGPT 版本，其中搭载了名为 GPT-6.3 Astra 的模型。这次升级强调了更强的金融推理能力、改进的搜索和公司筛选工具，以及更丰富的金融数据集。",
+        "ts": 20.0,
+        "startSec": 20.0
+      },
+      {
+        "speaker": "female",
+        "text": "在企业实际测试中，比如金融分析公司 Hebbia 提到，借助新模型的长链条推理，团队在处理复杂数据时，能以显著更少的步骤得到准确结果。这说明大模型在垂直领域的应用正在从简单的文本生成，走向深度的专业逻辑推演。",
+        "ts": 39.7,
+        "startSec": 39.7
+      },
+      {
+        "speaker": "male",
+        "text": "从工程架构上看，当模型深度接入特定行业的结构化数据后，如何保证推理结果的严谨性和可解释性是关键。金融场景容错率极低，更强大的推理能力意味着它能帮分析师承担更多底层数据筛查的工作，让人类有更多精力去权衡决策的意义。",
+        "ts": 58.8,
+        "startSec": 58.8
+      },
+      {
+        "speaker": "female",
+        "text": "除了金融，大模型在基础科学研究上的渗透也越来越深。根据 OpenAI 公布的预印本论文，物理学家们利用名为 GPT-Ada 的模型，在对加速宇宙建模以及实时模拟标准模型的研究上取得了实质性进展。",
+        "ts": 81.3,
+        "startSec": 81.3
+      },
+      {
+        "speaker": "male",
+        "text": "这是一个有趣的信号。过去我们认为大模型擅长处理人类语言和代码，但像 GPT-Ada 这样的模型，通过对复杂物理方程和数据的联合训练，已经开始协助科学家处理那些困扰了学术界几十年的理论难题。",
+        "ts": 97.9,
+        "startSec": 97.9
+      },
+      {
+        "speaker": "female",
+        "text": "虽然这并不意味着物理学立刻会被完全自动化，但它确实改变了科研的节奏。对于普通人来说，基础科学的加速突破，最终会在未来几年甚至几十年里，深刻改变我们的能源、材料和对世界的认知方式。",
+        "ts": 116.5,
+        "startSec": 116.5
+      },
+      {
+        "speaker": "male",
+        "text": "在能力边界不断拓展的同时，安全和防范措施也在同步收紧。谷歌 DeepMind 最近宣布为 Gemini 模型引入了专门的密码学安全防护机制。TechCrunch 的报道指出，科技公司在限制 AI 模型能力以确保安全时，往往需要做出艰难的权衡。",
+        "ts": 133.8,
+        "startSec": 133.8
+      },
+      {
+        "speaker": "female",
+        "text": "为什么要对密码学能力进行特别防护？因为随着模型推理能力的飙升，如果被恶意利用，它理论上有可能协助进行密码破解或减弱现有加密体系的安全性。提前增加防护网，正是为了堵住这种潜在的安全漏洞。",
+        "ts": 154.8,
+        "startSec": 154.8
+      },
+      {
+        "speaker": "male",
+        "text": "这是一场典型的技术攻防战。模型越强大，其潜在的破坏力也就越大。DeepMind 试图在开放模型的生产力和保障底层数字基础设施安全之间找到一个平衡点，这在当前的网络安全环境下尤为重要。",
+        "ts": 172.6,
+        "startSec": 172.6
+      },
+      {
+        "speaker": "female",
+        "text": "说到网络安全，年末的全球安全形势并不轻松。移动运营商沃达丰在十二月二十二日遭遇了一场网络攻击，导致部分客户的有限信息遭到泄露。虽然官方表示影响范围可控，但也再次暴露了现代通信基础设施的脆弱性。",
+        "ts": 190.8,
+        "startSec": 190.8
+      },
+      {
+        "speaker": "male",
+        "text": "与此同时，亚太地区也以高规格的网络安全警报结束了二零二六年。有报道显示，不仅有疑似由人工智能辅助的攻击锁定了支付行业，区域内的一系列数据泄露事件也让数百万人的个人信息面临风险。",
+        "ts": 209.4,
+        "startSec": 209.4
+      },
+      {
+        "speaker": "female",
+        "text": "当攻击手段开始借助 AI 变得更加自动化和隐蔽时，传统的防御手段显然有些捉襟见肘。这也逼迫整个行业必须在技术架构上引入更高级别的智能对抗机制。",
+        "ts": 228.0,
+        "startSec": 228.0
+      },
+      {
+        "speaker": "male",
+        "text": "在经历了一整年的狂飙突进后，《麻省理工科技评论》最近发表了对二零二六年的深度盘点，梳理了这一年里技术领域的种种失误、威胁以及生物学等领域的 AI 存在主义反思。",
+        "ts": 241.3,
+        "startSec": 241.3
+      },
+      {
+        "speaker": "female",
+        "text": "这份年度复盘非常清醒。技术没有自动带来乌托邦，反而放大了许多现实中的社会问题、隐私风险和安全隐患。无论是生物学研究面临的 AI 信任危机，还是各类数据泄露，都在提醒我们，审视技术边界和治理框架与发展技术本身同样重要。",
+        "ts": 257.8,
+        "startSec": 257.8
+      },
+      {
+        "speaker": "male",
+        "text": "回顾今天聊到的这些话题，从金融和科研的深度落地，到密码学防护与网络安全的拉锯，再到年底的行业反思，我们可以清晰地看到，二零二六年的科技主旋律正在从单纯追求模型参数的增长，转向对实用性、安全边界以及真实社会影响的深度审视。",
+        "ts": 278.3,
+        "startSec": 278.3
+      },
+      {
+        "speaker": "female",
+        "text": "是的，技术正在变得更加锋利，而我们对待它的态度也需要更加成熟。感谢收听本期的《晨间信号》，我们明天见。",
+        "ts": 301.6,
+        "startSec": 301.6
+      },
+      {
+        "speaker": "male",
+        "text": "再见。",
+        "ts": 311.5,
+        "startSec": 311.5
+      }
+    ],
+    "audioUrl": "audio/2026-12-28.mp3",
+    "durationSec": 313.6,
+    "createdAt": "2026-12-28T05:00:06.990605+08:00"
+  },
+  {
     "id": "2026-12-27",
     "date": "2026-12-27",
     "ep": "EP 21",

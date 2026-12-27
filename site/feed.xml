@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 22 | 晨间信号：GPT-6.3 赋能金融、密码学安全边界与年度科技复盘</title>
+      <guid isPermaLink="false">morning-signal-2026-12-28</guid>
+      <pubDate>Mon, 28 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期节目聚焦 2026 年底的科技焦点。陈默与林清带你深度拆解：OpenAI 推出结合 GPT-6.3 Astra 的金融服务功能，谷歌 DeepMind 针对 Gemini 增加密码学安全防护，MIT 科技评论盘点的年度科技反思，以及物理学界如何借助 AI 突破数十年难题。我们将探讨这些前沿进展背后的工程逻辑、安全边界以及对现实生活与科研的深远影响。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-28.mp3" length="3764492" type="audio/mpeg" />
+      <itunes:duration>05:14</itunes:duration>
+      <itunes:episode>22</itunes:episode>
+    </item>
+    <item>
       <title>EP 21 | AI 与科学前沿的深水区：监管边界、自主科研与危机审视</title>
       <guid isPermaLink="false">morning-signal-2026-12-27</guid>
       <pubDate>Sun, 27 Dec 2026 08:00:00 +0800</pubDate>
