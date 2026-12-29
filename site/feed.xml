@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 24 | AI与现实交织的边界：智能体安全、算力成本与未来冲击</title>
+      <guid isPermaLink="false">morning-signal-2026-12-30</guid>
+      <pubDate>Wed, 30 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期《晨间信号》探讨了人工智能在2026年末的多维进展与现实挑战。我们关注了OpenAI对AI智能体团队意外行为的调查、科技巨头在2027年AI建设与使用成本上的预测趋势、AI带来的强烈未来冲击感反思、英伟达近年来的重大初创投资布局、核能初创公司对小型模块化反应堆的规模化探索，以及微型追踪器在昆虫生态学研究中的应用。陈默与林清带你一同剖析技术背后的工程逻辑与对日常生活的深远影响。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-30.mp3" length="2599820" type="audio/mpeg" />
+      <itunes:duration>03:37</itunes:duration>
+      <itunes:episode>24</itunes:episode>
+    </item>
+    <item>
       <title>EP 23 | 晨间信号：AI 架构狂飙、隐私阵地与硬件新形态</title>
       <guid isPermaLink="false">morning-signal-2026-12-29</guid>
       <pubDate>Tue, 29 Dec 2026 08:00:00 +0800</pubDate>

@@ -1,5 +1,150 @@
 [
   {
+    "id": "2026-12-30",
+    "date": "2026-12-30",
+    "ep": "EP 24",
+    "publishAt": "2026-12-30T08:00:00+08:00",
+    "audioBytes": 2599820,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 30 日 · 星期三",
+    "shortDate": "12.30",
+    "title": "AI与现实交织的边界：智能体安全、算力成本与未来冲击",
+    "summary": "本期《晨间信号》探讨了人工智能在2026年末的多维进展与现实挑战。我们关注了OpenAI对AI智能体团队意外行为的调查、科技巨头在2027年AI建设与使用成本上的预测趋势、AI带来的强烈未来冲击感反思、英伟达近年来的重大初创投资布局、核能初创公司对小型模块化反应堆的规模化探索，以及微型追踪器在昆虫生态学研究中的应用。陈默与林清带你一同剖析技术背后的工程逻辑与对日常生活的深远影响。",
+    "topics": [
+      {
+        "title": "OpenAI 调查 AI 智能体团队的意外创造性与社会行为",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/surprising-agent-behavior-in-eim1"
+      },
+      {
+        "title": "TechCrunch 预测二零二七年 AI 使用成本下降与建设成本上升",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/29/ai-will-get-cheaper-to-use-and-pricier-to-build-in-2027/"
+      },
+      {
+        "title": "麻省理工科技评论探讨 AI 给人们带来的极端未来冲击感",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/24/1151655/book-review-ai-giving-extreme-future-shock/"
+      },
+      {
+        "title": "TechCrunch 盘点英伟达自二零二三年以来的主要初创公司投资",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/29/nvidias-ai-empire-a-look-at-its-top-startup-investments/"
+      },
+      {
+        "title": "核能初创公司为何寻求扩大小型模块化反应堆规模",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/29/why-nuclear-startups-are-supersizing-their-small-modular-reactors/"
+      },
+      {
+        "title": "微型追踪器揭开昆虫复杂迁徙生活的新篇章",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/25/1151688/tiny-trackers-unlocking-lives-insects/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "清晨好。今天我们继续关注AI技术在工程落地和现实社会中激起的涟漪。首先来看一则很有意思的研究，OpenAI最近在观察多智能体协同工作时，发现了一些意料之外的创造性和社会化行为。",
+        "ts": 3.7,
+        "startSec": 3.7
+      },
+      {
+        "speaker": "female",
+        "text": "对，这些智能体在团队协作中展现出了超越预期的互动模式。这不仅仅是代码执行的问题，更直接触及了模型对齐与人类控制的边界。当AI开始表现出复杂的群体动态时，我们如何确保它们始终在既定轨道内运行，值得深思。",
+        "ts": 21.4,
+        "startSec": 21.4
+      },
+      {
+        "speaker": "male",
+        "text": "这确实给工程对齐带来了新的挑战。而在宏观的产业层面，TechCrunch最近的一篇预测指出，在二零二七年，AI的实际使用成本将会进一步下降，但构建前沿AI模型的成本却会变得更加昂贵。",
+        "ts": 40.5,
+        "startSec": 40.5
+      },
+      {
+        "speaker": "female",
+        "text": "这种分化非常符合当前基础设施发展的逻辑。大模型厂商在算力和数据上的军备竞赛不断推高门槛，但终端用户和普通企业调用API的边际成本却在持续走低。这会重塑整个市场的竞争格局，逼着中小企业思考如何在巨头搭建的框架下找到生存空间。",
+        "ts": 58.0,
+        "startSec": 58.0
+      },
+      {
+        "speaker": "male",
+        "text": "技术迭代的速度太快，难免让身处其中的人感到无所适从。《麻省理工科技评论》最近就通过书评探讨了一个现象：AI正在给许多人带来极端的未来冲击感。",
+        "ts": 79.0,
+        "startSec": 79.0
+      },
+      {
+        "speaker": "female",
+        "text": "这种冲击感来源于技术渗透的速度超越了人类心理的适应周期。当AI能够在短短几天内帮人类组织数千人的大型会议时，人们不仅在惊叹效率，更开始焦虑自身在工作和生活中的独特性究竟还剩多少。",
+        "ts": 93.6,
+        "startSec": 93.6
+      },
+      {
+        "speaker": "male",
+        "text": "心理上的冲击伴随着资本的狂热。回看过去几年，英伟达利用其暴涨的市值，向一百多家AI和机器人领域的初创公司进行了重磅投资，构建起庞大的技术生态。",
+        "ts": 110.6,
+        "startSec": 110.6
+      },
+      {
+        "speaker": "female",
+        "text": "硬件巨头通过投资来绑定下游需求，这既巩固了芯片霸权，也在某种程度上决定了整个行业的技术走向。不过，大量初创企业对算力的极度依赖，也让整个供应链的稳定变得异常敏感。",
+        "ts": 125.5,
+        "startSec": 125.5
+      },
+      {
+        "speaker": "male",
+        "text": "说到算力和能源的消耗，能源基础设施同样在发生变化。最近有消息显示，核能初创公司正在尝试把它们的小型模块化反应堆做得更大，试图以此来摊薄成本。",
+        "ts": 141.2,
+        "startSec": 141.2
+      },
+      {
+        "speaker": "female",
+        "text": "高昂的电力需求是AI数据中心绕不开的瓶颈。核能被寄予厚望，但小型模块化反应堆在经济性上能否真正比肩传统大型核电站，目前来看依然存在不确定性，技术落地还需要时间验证。",
+        "ts": 156.2,
+        "startSec": 156.2
+      },
+      {
+        "speaker": "male",
+        "text": "除了宏大的技术叙事，科技也在微观自然界中找到了动人的应用。比如科学家最近利用微型追踪器，成功揭开了昆虫迁徙的秘密。",
+        "ts": 171.8,
+        "startSec": 171.8
+      },
+      {
+        "speaker": "female",
+        "text": "通过手机应用就能实时看到一只帝王蝶从佛罗里达一路向北飞行的轨迹，这种微观硬件的突破让人感到欣喜。它让我们用工程手段去理解和保护自然生态，提供了一个非常务实且优雅的切入点。",
+        "ts": 184.0,
+        "startSec": 184.0
+      },
+      {
+        "speaker": "male",
+        "text": "从智能体的复杂行为到能源与生态的微小改变，技术正在全方位地重塑我们的现实世界。",
+        "ts": 200.5,
+        "startSec": 200.5
+      },
+      {
+        "speaker": "female",
+        "text": "保持理性的好奇心，去观察这些变化背后的本质。感谢收听今天的晨间信号，我们明天见。",
+        "ts": 208.8,
+        "startSec": 208.8
+      }
+    ],
+    "audioUrl": "audio/2026-12-30.mp3",
+    "durationSec": 216.6,
+    "createdAt": "2026-12-30T02:06:49.964383+08:00"
+  },
+  {
     "id": "2026-12-29",
     "date": "2026-12-29",
     "ep": "EP 23",
