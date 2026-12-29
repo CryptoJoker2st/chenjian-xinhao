@@ -1,5 +1,150 @@
 [
   {
+    "id": "2026-12-29",
+    "date": "2026-12-29",
+    "ep": "EP 23",
+    "publishAt": "2026-12-29T08:00:00+08:00",
+    "audioBytes": 2438252,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 29 日 · 星期二",
+    "shortDate": "12.29",
+    "title": "晨间信号：AI 架构狂飙、隐私阵地与硬件新形态",
+    "summary": "本期节目聚焦 2026 年底前沿科技的密集动态。从 OpenAI 推出的全新全双工视频实时交互模型 GPT-Live-1.2，到针对大模型推理提速与硬件优化的新进展；从 MIT 科技评论关注的室内空气安全紫外线杀菌技术，到 TechCrunch 报道的语音与智能戒指等新一代便携录音硬件；同时探讨了 AI 时代下程序员与职场安全面临的新挑战，以及防范信息过载的数字生活新解法。",
+    "topics": [
+      {
+        "title": "OpenAI 推出具备全双工视频能力的 GPT-Live-1.2",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/introducing-gpt-live-1-2"
+      },
+      {
+        "title": "OpenAI 模型结合 Etched 芯片实现推理性能大幅提升",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/faster-inference-with-etched"
+      },
+      {
+        "title": "MIT 科技评论探讨远紫外线技术如何重塑室内空气安全",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/28/1151713/far-uvc-invisible-light-makes-indoor-air-safer/"
+      },
+      {
+        "title": "TechCrunch 盘点新一年六款语音记录与智能穿戴硬件",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/28/how-hinge-is-courting-an-ai-wary-gen-z/"
+      },
+      {
+        "title": "AI 时代下技术落地带来的安全挑战与职场新变局",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/28/ais-gift-to-workers-in-2027-could-be-more-security-holes-to-patch/"
+      },
+      {
+        "title": "摆脱信息茧房：用应用软件打破无休止的负面刷屏",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/27/apps-to-distract-you-from-the-endless-cycle-of-doomscrolling/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二六年十二月二十九日，星期二。过去几天，科技领域的更新节奏依然没有放缓，我们来一起梳理那些值得关注的技术本质和现实边界。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "先来看看大模型交互层面的新动作。OpenAI 最近推出了支持全双工视频的 GPT-Live-1.2 版本。这意味着它不仅能听懂你的声音，还能在对话过程中实时看懂你所分享的视觉画面，并给出即时响应。",
+        "ts": 16.4,
+        "startSec": 16.4
+      },
+      {
+        "speaker": "female",
+        "text": "从双向语音到现在的实时全双工视频，人机交互的带宽在被成倍放大。这固然让沟通变得更自然了，但对于隐私边界和注意力被持续占用的风险，我们同样需要保持警惕。",
+        "ts": 34.3,
+        "startSec": 34.3
+      },
+      {
+        "speaker": "male",
+        "text": "没错，底层算力的突破也在同步发生。根据相关技术披露，OpenAI 的模型最近在专用芯片初创公司 Etched 的硬件上跑出了极高的推理效率，在不到二十-八小时内就优化出了极其强劲的内核性能。",
+        "ts": 48.8,
+        "startSec": 48.8
+      },
+      {
+        "speaker": "female",
+        "text": "硬件架构和专用芯片的适配，正在决定下一代 AI 模型能走多快。不过，技术的落地不仅发生在云端，也正在深入我们的物理生活环境。",
+        "ts": 66.8,
+        "startSec": 66.8
+      },
+      {
+        "speaker": "male",
+        "text": "比如《麻省理工科技评论》最近关注到的一项室内空气安全技术——远紫外线杀菌灯。通过发射特定的不可见光，它能够在病毒通过气溶胶传播并被吸入之前，在空气中直接将其灭活。",
+        "ts": 78.4,
+        "startSec": 78.4
+      },
+      {
+        "speaker": "female",
+        "text": "相比于传统的通风和过滤，这种直接在空间中进行消杀的物理手段，如果能在安全性上得到长期验证，或许会改变我们在密闭公共空间里的防护方式。",
+        "ts": 95.7,
+        "startSec": 95.7
+      },
+      {
+        "speaker": "male",
+        "text": "而在消费硬件形态上，TechCrunch 盘点了几款即将在新一年露面的便携录音与交互设备，包括集成在戒指、小型按键和耳机等不同形态中的智能语音小工具。",
+        "ts": 108.5,
+        "startSec": 108.5
+      },
+      {
+        "speaker": "female",
+        "text": "人们对随身记录和语音交互的需求正在变得更加碎片化和场景化。硬件厂商在试图让 AI 变得更隐形，融入我们的日常穿戴中，而不只是死死盯着手机屏幕。",
+        "ts": 122.9,
+        "startSec": 122.9
+      },
+      {
+        "speaker": "male",
+        "text": "但技术的普及也伴随着摩擦。科技媒体分析指出，生成式 AI 在带来生产力提升的同时，也给开发者和企业留下了更多需要打补丁的安全漏洞，网络防御的需求在明显增加。",
+        "ts": 136.2,
+        "startSec": 136.2
+      },
+      {
+        "speaker": "female",
+        "text": "效率工具在帮我们写代码、做决策的时候，也把系统性风险的复杂度提高了。对于普通职场人来说，适应这种变化意味着我们不仅要学会使用工具，还要学会承担随之而来的漏洞排查压力。",
+        "ts": 152.3,
+        "startSec": 152.3
+      },
+      {
+        "speaker": "male",
+        "text": "面对铺天盖地的技术资讯和信息流，很多人也开始感到疲惫。近期也有应用层面的一些反思，比如尝试通过特定的替代工具来帮助人们抽离出无休止的负面信息滚动，也就是俗称的 doomscrolling。",
+        "ts": 168.4,
+        "startSec": 168.4
+      },
+      {
+        "speaker": "female",
+        "text": "在信息极度饱和的年末，主动为自己按下暂停键，或者选择更有建设性的应用内容，或许是保持心理韧性的一种必要练习。",
+        "ts": 186.4,
+        "startSec": 186.4
+      },
+      {
+        "speaker": "male",
+        "text": "感谢收听本期的《晨间信号》，我们明天见。",
+        "ts": 196.9,
+        "startSec": 196.9
+      },
+      {
+        "speaker": "female",
+        "text": "再见。",
+        "ts": 201.2,
+        "startSec": 201.2
+      }
+    ],
+    "audioUrl": "audio/2026-12-29.mp3",
+    "durationSec": 203.1,
+    "createdAt": "2026-12-29T11:37:37.265312+08:00"
+  },
+  {
     "id": "2026-12-28",
     "date": "2026-12-28",
     "ep": "EP 22",

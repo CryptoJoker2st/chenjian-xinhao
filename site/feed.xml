@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 23 | 晨间信号：AI 架构狂飙、隐私阵地与硬件新形态</title>
+      <guid isPermaLink="false">morning-signal-2026-12-29</guid>
+      <pubDate>Tue, 29 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期节目聚焦 2026 年底前沿科技的密集动态。从 OpenAI 推出的全新全双工视频实时交互模型 GPT-Live-1.2，到针对大模型推理提速与硬件优化的新进展；从 MIT 科技评论关注的室内空气安全紫外线杀菌技术，到 TechCrunch 报道的语音与智能戒指等新一代便携录音硬件；同时探讨了 AI 时代下程序员与职场安全面临的新挑战，以及防范信息过载的数字生活新解法。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-29.mp3" length="2438252" type="audio/mpeg" />
+      <itunes:duration>03:23</itunes:duration>
+      <itunes:episode>23</itunes:episode>
+    </item>
+    <item>
       <title>EP 22 | 晨间信号：GPT-6.3 赋能金融、密码学安全边界与年度科技复盘</title>
       <guid isPermaLink="false">morning-signal-2026-12-28</guid>
       <pubDate>Mon, 28 Dec 2026 08:00:00 +0800</pubDate>
