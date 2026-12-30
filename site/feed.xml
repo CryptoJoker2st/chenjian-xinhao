@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 25 | 当人形机器人与地热能源重塑未来：技术边界与落地现实的交织</title>
+      <guid isPermaLink="false">morning-signal-2026-12-31</guid>
+      <pubDate>Thu, 31 Dec 2026 08:00:00 +0800</pubDate>
+      <description>本期节目聚焦二零二六年岁末的科技与产业变革。陈默与林清共同探讨了小鹏汽车关于人形机器人盈利前景的预测、OpenAI针对AI创业者的生存指南、地热能源对未来电网的重塑、网络安全与黑客攻击的新动向、神经植入技术的临床进展，以及OpenAI在动画创作领域的最新进展。节目从工程逻辑和现实边界出发，解析这些前沿技术如何改变我们的工作与生活方式。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2026-12-31.mp3" length="2949164" type="audio/mpeg" />
+      <itunes:duration>04:06</itunes:duration>
+      <itunes:episode>25</itunes:episode>
+    </item>
+    <item>
       <title>EP 24 | AI与现实交织的边界：智能体安全、算力成本与未来冲击</title>
       <guid isPermaLink="false">morning-signal-2026-12-30</guid>
       <pubDate>Wed, 30 Dec 2026 08:00:00 +0800</pubDate>

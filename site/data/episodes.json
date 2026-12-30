@@ -1,5 +1,150 @@
 [
   {
+    "id": "2026-12-31",
+    "date": "2026-12-31",
+    "ep": "EP 25",
+    "publishAt": "2026-12-31T08:00:00+08:00",
+    "audioBytes": 2949164,
+    "ttsEngine": "f5",
+    "dateText": "2026 年 12 月 31 日 · 星期四",
+    "shortDate": "12.31",
+    "title": "当人形机器人与地热能源重塑未来：技术边界与落地现实的交织",
+    "summary": "本期节目聚焦二零二六年岁末的科技与产业变革。陈默与林清共同探讨了小鹏汽车关于人形机器人盈利前景的预测、OpenAI针对AI创业者的生存指南、地热能源对未来电网的重塑、网络安全与黑客攻击的新动向、神经植入技术的临床进展，以及OpenAI在动画创作领域的最新进展。节目从工程逻辑和现实边界出发，解析这些前沿技术如何改变我们的工作与生活方式。",
+    "topics": [
+      {
+        "title": "小鹏汽车CEO谈人形机器人盈利前景",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/29/xpeng-ceo-says-humanoid-robots-could-become-more-profitable-than-its-cars/"
+      },
+      {
+        "title": "AI创业者在巨头阴影下的生存法则",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/28/talk-softly-and-carry-a-smart-ring-six-dictation-gadgets-for-the-new-year/"
+      },
+      {
+        "title": "地热能源准备在二零二七年重塑电网",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/30/geothermal-promises-to-start-reshaping-the-grid-in-2027/"
+      },
+      {
+        "title": "二零二七年网络安全预测与漏洞警报",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/"
+      },
+      {
+        "title": "神经植入技术重塑失语者的沟通方式",
+        "sourceName": "MIT Technology Review",
+        "sourceUrl": "https://www.technologyreview.com/2026/12/30/1151811/job-titles-nicholas-card-neural-implant-trainer/"
+      },
+      {
+        "title": "OpenAI推出可编辑动画创作工具",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/animating-worlds"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二六年十二月三十一日，星期四。岁末年终，我们一起来看看最近几天科技界有哪些值得深思的信号。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "先来看看机器人领域的最新动态。根据TechCrunch的报道，小鹏汽车的创始人兼CEO何小鹏在采访中预测，在未来三到四年内，公司的人形机器人业务所带来的利润可能会超过其传统的汽车业务。",
+        "ts": 13.4,
+        "startSec": 13.4
+      },
+      {
+        "speaker": "female",
+        "text": "汽车厂商跨界去做人形机器人，听起来有些激进。不过从工程逻辑来看，自动驾驶积累的视觉感知、空间规划和实时决策能力，确实可以复用到通用机器人上。但汽车和机器人的商业化落地场景完全不同，盈利周期是否真能如期兑现，目前看还有很大的不确定性。",
+        "ts": 31.2,
+        "startSec": 31.2
+      },
+      {
+        "speaker": "male",
+        "text": "确实如此。对于AI和机器人领域的创业者来说，如何在巨头的阴影下生存也是个现实问题。TechCrunch最近总结了五条给AI创业者的生存建议，探讨了当OpenAI或Anthropic等巨头把你的产品路线图直接变成官方功能时，初创公司该如何保持竞争力。",
+        "ts": 53.6,
+        "startSec": 53.6
+      },
+      {
+        "speaker": "female",
+        "text": "这可以说是所有AI创业者最大的焦虑。大模型能力边界不断扩张，很多垂直功能瞬间被官方吞并。对普通人而言，这意味着市场上同质化的套壳应用会快速消亡，只有真正深入特定行业痛点、拥有独占数据的团队才能活下来。",
+        "ts": 75.8,
+        "startSec": 75.8
+      },
+      {
+        "speaker": "male",
+        "text": "除了软件和算法，底层能源供给也迎来了新变化。TechCrunch报道称，地热能源在过去一年取得了显著进展，预计将在二零二七年开始真正重塑电力电网。",
+        "ts": 94.9,
+        "startSec": 94.9
+      },
+      {
+        "speaker": "female",
+        "text": "无论是AI数据中心还是大规模算力集群，对电力的消耗都是天文数字。传统新能源受天气影响较大，而新型地热能如果能实现规模化突破，将为高耗能的技术产业提供稳定可靠的基荷电力。",
+        "ts": 109.1,
+        "startSec": 109.1
+      },
+      {
+        "speaker": "male",
+        "text": "能源在变，安全挑战也在升级。《麻省理工科技评论》发布了对二零二七年网络安全的四项预测，指出在刚过去的二零二六年年末，各种网络攻击、系统漏洞和软件更新导致的宕机频发，甚至连大型企业和政府机构也未能幸免。",
+        "ts": 125.1,
+        "startSec": 125.1
+      },
+      {
+        "speaker": "female",
+        "text": "技术越复杂，脆弱性就越高。无论是AI生成的漏洞还是供应链攻击，都在提醒我们，数字基础设施的安全边界比想象中更脆弱。对于普通职场人来说，这也意味着数据备份和隐私保护需要提到更高的优先级。",
+        "ts": 146.3,
+        "startSec": 146.3
+      },
+      {
+        "speaker": "male",
+        "text": "不过，技术在带来挑战的同时，也在治愈和改变人类的身体极限。《麻省理工科技评论》记录了一位渐冻症气候活动家接受神经植入训练的真实案例。通过在运动皮层植入微电极阵列，患者在经过数十次训练后，重新找回了通过大脑信号进行沟通的可能。",
+        "ts": 163.9,
+        "startSec": 163.9
+      },
+      {
+        "speaker": "female",
+        "text": "这类脑机接口和神经植入技术的临床进展，展示了科技最温情、也最具穿透力的一面。它不只是冰冷的算力竞赛，而是真正去修复那些被疾病夺走的尊严和生活能力。",
+        "ts": 187.7,
+        "startSec": 187.7
+      },
+      {
+        "speaker": "male",
+        "text": "在内容创作领域，OpenAI近期也发布了一个关于动画创作的深度预览，展示了艺术家如何利用AI来创建和精细化完全可编辑的动画。",
+        "ts": 201.9,
+        "startSec": 201.9
+      },
+      {
+        "speaker": "female",
+        "text": "这意味着生成式视频正在从早期的单纯“生成”走向更深度的“控制与编辑”。对于动画从业者而言，工具的迭代缩短了制作周期，但也对创作者提出了更高的叙事和审美要求。技术降低了门槛，但好故事依然稀缺。",
+        "ts": 213.9,
+        "startSec": 213.9
+      },
+      {
+        "speaker": "male",
+        "text": "回顾这一年的科技脉络，我们能清晰地看到边界在被不断打破。感谢收听今天的晨间信号，我是陈默。",
+        "ts": 232.4,
+        "startSec": 232.4
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。祝大家新年快乐，我们明天见。",
+        "ts": 242.0,
+        "startSec": 242.0
+      }
+    ],
+    "audioUrl": "audio/2026-12-31.mp3",
+    "durationSec": 245.7,
+    "createdAt": "2026-12-31T01:56:09.362166+08:00"
+  },
+  {
     "id": "2026-12-30",
     "date": "2026-12-30",
     "ep": "EP 24",
