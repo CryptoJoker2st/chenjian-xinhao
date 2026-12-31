@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 26 | 晨间信号：AI重塑前沿科学、网络安全与金融决策边界</title>
+      <guid isPermaLink="false">morning-signal-2027-01-01</guid>
+      <pubDate>Fri, 01 Jan 2027 08:00:00 +0800</pubDate>
+      <description>今天是二零二七年一月一日，星期五。本期节目我们重点关注人工智能在物理学、网络安全、金融分析以及电力电网调度等领域的最新进展。从OpenAI利用GPT-Ada推进物理模型模拟与游戏开发，到谷歌深蓝团队用AI毫秒级缓解电网拥堵；从金融分析工具的智能化演进，到安全模型在逆向工程中的应用。我们将拆解这些技术背后的工程逻辑，并探讨它们对现实边界的深远影响。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2027-01-01.mp3" length="4305932" type="audio/mpeg" />
+      <itunes:duration>05:59</itunes:duration>
+      <itunes:episode>26</itunes:episode>
+    </item>
+    <item>
       <title>EP 25 | 当人形机器人与地热能源重塑未来：技术边界与落地现实的交织</title>
       <guid isPermaLink="false">morning-signal-2026-12-31</guid>
       <pubDate>Thu, 31 Dec 2026 08:00:00 +0800</pubDate>
