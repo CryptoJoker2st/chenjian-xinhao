@@ -1,5 +1,198 @@
 [
   {
+    "id": "2027-01-02",
+    "date": "2027-01-02",
+    "ep": "EP 27",
+    "publishAt": "2027-01-02T08:00:00+08:00",
+    "audioBytes": 3509324,
+    "ttsEngine": "f5",
+    "dateText": "2027 年 1 月 2 日 · 星期六",
+    "shortDate": "01.02",
+    "title": "晨间信号：AI安全边界与新型数学探索",
+    "summary": "本期节目聚焦2027年1月2日的最新科技动态。我们讨论了OpenAI在模型训练安全性上的安全案例更新、谷歌深蓝推出的加密分析专用防护措施、AI生成令专家感到陌生的全新数学形态，以及社交媒体用户如何通过算法控制权夺回信息流的主动权。此外，节目还关注了机器人制造商利用特殊目的收购公司重返公开市场，以及FAA通过参股初创公司来解决空中交通管制难题的行业实践。通过拆解技术本质与工程逻辑，我们探讨这些前沿演进对现实边界与日常生活的深远影响。",
+    "topics": [
+      {
+        "title": "OpenAI更新模型训练安全案例评估机制",
+        "sourceName": "OpenAI",
+        "sourceUrl": "https://openai.com/index/openai-safety-cases-update"
+      },
+      {
+        "title": "谷歌深蓝为Gemini推出专用加密分析防护",
+        "sourceName": "Google DeepMind",
+        "sourceUrl": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+      },
+      {
+        "title": "AI正在创造连专家都感到陌生的全新数学",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/"
+      },
+      {
+        "title": "社交媒体迎来用户控制算法的新演进",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/"
+      },
+      {
+        "title": "SPAC模式回归，人形机器人制造商排队上市",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/"
+      },
+      {
+        "title": "美国联邦航空局参股AI空中交通初创公司",
+        "sourceName": "TechCrunch",
+        "sourceUrl": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/"
+      }
+    ],
+    "transcript": [
+      {
+        "speaker": "male",
+        "text": "这里是晨间信号，我是陈默。",
+        "ts": 0.0,
+        "startSec": 0.0
+      },
+      {
+        "speaker": "female",
+        "text": "我是林清。今天是二零二七年一月二日，星期六。",
+        "ts": 2.8,
+        "startSec": 2.8
+      },
+      {
+        "speaker": "male",
+        "text": "新年的第一天刚过，科技界并没有放慢脚步。今天我们挑了六条非常有意思的行业动态，从底层安全到数学前沿，再到资本市场的最新动向，我们一条条来拆解。",
+        "ts": 7.0,
+        "startSec": 7.0
+      },
+      {
+        "speaker": "female",
+        "text": "先来看看大模型底层的治理逻辑。OpenAI 最近更新了他们关于安全案例的方法论，用它来决定什么时候启动或者暂停一次模型训练。",
+        "ts": 22.2,
+        "startSec": 22.2
+      },
+      {
+        "speaker": "male",
+        "text": "对，工程团队现在需要通过安全案例来系统性地评估对齐、围堵和监控能力。这不仅是个技术问题，更是一种把主观经验转化为可验证工程指标的尝试。",
+        "ts": 33.3,
+        "startSec": 33.3
+      },
+      {
+        "speaker": "female",
+        "text": "说白了，就是大模型越来越强大之后，人类不能再靠盲目信任来推进了，必须有明确的硬性闸门。这对于普通用户来说，意味着我们未来使用的AI产品背后，有一套更严苛的刹车机制在起作用。",
+        "ts": 47.6,
+        "startSec": 47.6
+      },
+      {
+        "speaker": "male",
+        "text": "安全边界不仅在训练端，在应用端也是如此。谷歌深蓝最近为 Gemini 推出了专用的加密分析防护措施。",
+        "ts": 64.0,
+        "startSec": 64.0
+      },
+      {
+        "speaker": "female",
+        "text": "这说明大模型在密码学安全和对抗性防御上，已经开始进入专门的定制化防守阶段。随着模型能力向深水区推进，防止高级网络对抗变成了一个迫在眉睫的工程防御命题。",
+        "ts": 73.6,
+        "startSec": 73.6
+      },
+      {
+        "speaker": "male",
+        "text": "不仅是防御，AI 在基础科学上的探索也越来越抽象。有一则很有意思的报道提到，AI 现在开始搞出一些连数学专家都觉得十分陌生的数学形态了。",
+        "ts": 88.1,
+        "startSec": 88.1
+      },
+      {
+        "speaker": "female",
+        "text": "这种“陌生”挺耐人寻味的。过去我们认为AI是人类知识的加速器和归纳者，但现在它似乎在某些领域展现出了一种非人类直觉的推导方式。",
+        "ts": 101.8,
+        "startSec": 101.8
+      },
+      {
+        "speaker": "male",
+        "text": "从技术本质上看，大模型在庞大的参数空间里寻找低维流形时，确实可能绕过人类习惯的逻辑路径，找到某种极其高效但难以直观理解的解法。这对基础科学研究会产生深远冲击。",
+        "ts": 113.7,
+        "startSec": 113.7
+      },
+      {
+        "speaker": "female",
+        "text": "如果AI的数学推导连专家都觉得陌生，那我们在验证其正确性时就会遇到巨大的信任断层。科学界可能需要发展一套全新的形式化验证工具来跟上AI的步伐。",
+        "ts": 130.6,
+        "startSec": 130.6
+      },
+      {
+        "speaker": "male",
+        "text": "把目光从前沿科研拉回到日常数字生活。TechCrunch 最近有一篇讨论，讲的是如果你还没准备好卸载社交媒体，该如何通过用户控制的算法来重新掌控自己的信息流。",
+        "ts": 143.9,
+        "startSec": 143.9
+      },
+      {
+        "speaker": "female",
+        "text": "这简直是当代人的精神自救指南。我们被各大平台的推荐算法喂养了太久，信息茧房和焦虑感随之而来。能够重新拿回算法的主导权，是目前用户体验里最迫切的需求。",
+        "ts": 159.2,
+        "startSec": 159.2
+      },
+      {
+        "speaker": "male",
+        "text": "从工程角度看，这要求平台开放更多的过滤和定制接口，把黑盒变成白盒或灰盒。虽然各大公司推进这事的动力可能不足，但用户反弹正在逼迫他们做出改变。",
+        "ts": 173.5,
+        "startSec": 173.5
+      },
+      {
+        "speaker": "female",
+        "text": "聊完消费端，我们再看看资本市场的风向。SPAC，也就是特殊目的收购公司在今年又回来了，而且排队上市的主角换成了机器人制造商。",
+        "ts": 188.5,
+        "startSec": 188.5
+      },
+      {
+        "speaker": "male",
+        "text": "硬件和人形机器人是个典型的吞金兽，研发周期长、资本投入巨大。通过 SPAC 快速登陆公开市场，能帮这些硬件公司提前融到它们极为渴求的资金。",
+        "ts": 200.0,
+        "startSec": 200.0
+      },
+      {
+        "speaker": "female",
+        "text": "但这也伴随着风险。硬件落地和商业化变现不像软件那么快，当年 SPAC 热潮里的一些泡沫还历历在目，希望这回机器人赛道能踩出一条更扎实的商业路径。",
+        "ts": 213.9,
+        "startSec": 213.9
+      },
+      {
+        "speaker": "male",
+        "text": "最后一条新闻来自政府与初创公司的合作。美国联邦航空局最近不仅在花钱购买一家AI初创公司的服务来疏导空中交通，甚至还准备获得这家公司百分之十的股权。",
+        "ts": 227.1,
+        "startSec": 227.1
+      },
+      {
+        "speaker": "female",
+        "text": "政府直接通过股权投资来深度绑定技术供应商，这种模式在过去并不多见。空管系统的复杂度和安全性要求极高，传统IT系统已经很难应对未来的空中交通压力。",
+        "ts": 242.4,
+        "startSec": 242.4
+      },
+      {
+        "speaker": "male",
+        "text": "这反映出公共基础设施的升级正在向AI深度依赖转型。当核心基础设施的效率直接系于一家私营初创公司的AI算法时，公共管理与商业技术的边界也变得越来越模糊了。",
+        "ts": 256.1,
+        "startSec": 256.1
+      },
+      {
+        "speaker": "female",
+        "text": "今天的这几条信号，从底层的模型安全到抽象的数学探索，再到信息流夺权、机器人上市和空管投资，都在指向一个充满不确定性但也无比真实的科技新现实。",
+        "ts": 271.7,
+        "startSec": 271.7
+      },
+      {
+        "speaker": "male",
+        "text": "感谢收听本期的《晨间信号》，我们下期节目再见。",
+        "ts": 285.3,
+        "startSec": 285.3
+      },
+      {
+        "speaker": "female",
+        "text": "祝大家周末愉快，再见。",
+        "ts": 290.2,
+        "startSec": 290.2
+      }
+    ],
+    "audioUrl": "audio/2027-01-02.mp3",
+    "durationSec": 292.4,
+    "createdAt": "2027-01-02T10:13:57.965898+08:00"
+  },
+  {
     "id": "2027-01-01",
     "date": "2027-01-01",
     "ep": "EP 26",

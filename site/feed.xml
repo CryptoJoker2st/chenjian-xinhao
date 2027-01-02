@@ -11,6 +11,15 @@
     <itunes:category text="Technology" />
     <itunes:image href="https://cryptojoker2st.github.io/chenjian-xinhao/assets/cover.jpg" />
     <item>
+      <title>EP 27 | 晨间信号：AI安全边界与新型数学探索</title>
+      <guid isPermaLink="false">morning-signal-2027-01-02</guid>
+      <pubDate>Sat, 02 Jan 2027 08:00:00 +0800</pubDate>
+      <description>本期节目聚焦2027年1月2日的最新科技动态。我们讨论了OpenAI在模型训练安全性上的安全案例更新、谷歌深蓝推出的加密分析专用防护措施、AI生成令专家感到陌生的全新数学形态，以及社交媒体用户如何通过算法控制权夺回信息流的主动权。此外，节目还关注了机器人制造商利用特殊目的收购公司重返公开市场，以及FAA通过参股初创公司来解决空中交通管制难题的行业实践。通过拆解技术本质与工程逻辑，我们探讨这些前沿演进对现实边界与日常生活的深远影响。</description>
+      <enclosure url="https://cryptojoker2st.github.io/chenjian-xinhao/audio/2027-01-02.mp3" length="3509324" type="audio/mpeg" />
+      <itunes:duration>04:52</itunes:duration>
+      <itunes:episode>27</itunes:episode>
+    </item>
+    <item>
       <title>EP 26 | 晨间信号：AI重塑前沿科学、网络安全与金融决策边界</title>
       <guid isPermaLink="false">morning-signal-2027-01-01</guid>
       <pubDate>Fri, 01 Jan 2027 08:00:00 +0800</pubDate>
